@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 540" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="plum" x1=".5" x2=".45" y1="0" y2=".89">
+      <stop stop-color="#ac2a5d"/><stop offset=".44" stop-color="#532344"/><stop offset="1" stop-color="#180f28"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#plum)" d="M0 261C508 637 1014 156 1265 290C1495 411 1675 247 1800 186V540H0Z"/>
+  <path fill="#180f28" d="M0 438C581 220 1307 643 1800 332V540H0Z"/>
+</svg>

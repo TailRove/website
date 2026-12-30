@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remote desktop support — TailRove</title>
+  <meta name="description" content="Set up TailRove on Mac, troubleshoot a connection, find controls for iPhone and iPad, or contact the project.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffaf5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#190f25">
+  <link rel="canonical" href="https://tailrove.com/support/">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TailRove">
+  <meta property="og:url" content="https://tailrove.com/support/">
+  <meta property="og:title" content="Remote desktop support — TailRove">
+  <meta property="og:description" content="Set up TailRove on Mac, troubleshoot a connection, find controls for iPhone and iPad, or contact the project.">
+  <meta property="og:image" content="https://tailrove.com/assets/share.png">
+  <meta property="og:image:alt" content="TailRove for Mac showing two remote displays">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css?v=5d621da25fc8">
+  <script src="/downloads.js?v=a968a2fbe9f3" defer></script>
+  <link rel="stylesheet" href="/guide.css?v=f5a465f966de">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Remote desktop support — TailRove",
+  "url": "https://tailrove.com/support/",
+  "description": "Set up TailRove on Mac, troubleshoot a connection, find controls for iPhone and iPad, or contact the project.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://tailrove.com/#website"
+  }
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="pinned floating">
+  <nav aria-label="Main">
+    <a class="brand" href="/"><img alt="" src="/assets/mark.webp" width="39" height="39">TailRove</a>
+    <a href="/support/" aria-current="page">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+    <a class="nav-download" href="/#install">Mac setup</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="guide-intro">
+    <div>
+      <h1>TailRove support</h1>
+      <p>Start with the Mac you want to control. It runs <a href="/#remote-setup">TailRemote Server</a>. Open TailRove on the device you want to use as the viewer. <a href="#contact">Contact support</a>.</p>
+    </div>
+  </div>
+  <div class="guide">
+    <aside aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#connect">Connect safely</a></li>
+        <li><a href="#mac">Mac viewer</a></li>
+        <li><a href="#mobile">iPhone and iPad</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#contact">Contact support</a></li>
+      </ul>
+    </aside>
+    <div class="guide-text">
+      <section id="connect" aria-labelledby="connect-title">
+        <h2 id="connect-title">Connect to your Mac</h2>
+        <ol>
+          <li>Wake the remote Mac. Start TailRemote Server and grant the server screen recording and Accessibility access on that Mac.</li>
+          <li>Connect both devices to the same Tailscale network. Check that the server shows an HTTPS address. Copy the complete address, including its port.</li>
+          <li>Open the viewer on a different device. Enter that address using the <a href="#mac">Mac</a> or <a href="#mobile">mobile</a> steps below. Choose <strong>Tailscale only</strong> to keep setup and media on Tailscale.</li>
+        </ol>
+        <p><strong>Using Direct Network?</strong> Use a trusted LAN only. The link contains a passcode. Check the Mac’s address and port before pairing. HTTP can expose setup, passcodes, clipboard data and files to others on that network. <a href="/privacy/#network">Compare connection options</a>.</p>
+      </section>
+      <section id="mac" aria-labelledby="mac-title">
+        <h2 id="mac-title">On your Mac</h2>
+        <p>Use an Apple silicon Mac running macOS 14 or later. <a href="/#install">Verify and install the Mac app</a> before opening it. For TailRemote Client 1.7.2 or earlier, follow the <a href="/#migration">manual upgrade steps</a>.</p>
+        <p>Choose <strong>Quick Connect</strong> and enter the server’s HTTPS address. Or allow Local Network access and double-click the Mac in Discover. Use <strong>Options → Use Tailscale Only</strong> to skip a saved LAN pairing.</p>
+        <p>To send Mac shortcuts to the remote computer, use the keyboard button in the viewer. Grant TailRove Accessibility access on the viewing Mac if prompted. Press Control-Option-Shift-G to release capture if you use the default shortcut.</p>
+        <h3>Why does a preview show only a number?</h3>
+        <p>Open <a href="/#display-previews">Displays</a>. In Single, only one display has live video. Choose Combined or Separate Windows to preview multiple active streams. Low Power Mode and dropped frames slow preview updates.</p>
+        <p>For <a href="/#desktop-shortcuts">numbered desktops</a>, update TailRove on both Macs. Check Tailscale and enable <strong>Share desktop order and active Space</strong> for the approved viewer under <strong>Settings → Access</strong> on the remote Mac. The selected screen needs at least two confirmed desktops. Full-screen apps do not count.</p>
+        <p>Unvisited desktops normally show only numbers. <a href="/#desktop-previews">Inactive previews</a> require a separate opt-in and Screen Recording access for TailRove on the remote Mac. The server’s permission does not cover TailRove. If capture is unavailable, you can still use the numbers.</p>
+        <p><a href="/#tutorials">Browse the Mac tutorials</a> for displays, clipboard sharing, files and sound.</p>
+      </section>
+      <section id="mobile" aria-labelledby="mobile-title">
+        <h2 id="mobile-title">On iPhone and iPad</h2>
+        <p><strong>The mobile app is in testing.</strong> These instructions are for testers. Choose <strong>Try TailRove</strong> to practice without a Mac. Live access requires TailRemote Server on a Mac you control.</p>
+        <p>Tap <strong>Connect to a computer</strong>. Enter the Mac’s Tailscale HTTPS address, check the route and tap <strong>Connect</strong>. Allow Local Network access for nearby discovery. Only paste a Direct Network link on a trusted LAN. The link contains the passcode. Setup, clipboard requests and files use unencrypted HTTP on that route.</p>
+        <h3>Move the pointer</h3>
+        <p>Tap the cursor button to switch between direct touch and <strong>Virtual mouse</strong>. Direct touch clicks where you tap. With the virtual mouse, slide one finger to move the pointer and tap to click. Double-tap and hold to drag. Tap with two fingers for a right-click. At 100% zoom, slide two fingers to scroll.</p>
+        <h3>Fit the desktop on iPad</h3>
+        <p>In Displays, enable <strong>Match iPad in full screen</strong> on a supported Mac. Enter full screen to use a temporary desktop. Return to regular mode to use the main display. An existing desktop may stay open. A second viewer or unsupported host can prevent matching.</p>
+        <p>Under Mouse and gestures, turn on <strong>Capture pointer in full screen</strong> to keep a compatible trackpad focused on your Mac. Under Hardware keyboard, choose a Hyper key for that Mac. iPadOS can reserve some shortcuts.</p>
+        <h3>Move text and files</h3>
+        <p>Select text on the Mac and choose <strong>Copy from Mac</strong>, or use <strong>Paste on Mac</strong> to send text. In <strong>Clipboard and files</strong>, choose a file action and check its destination. Enable <strong>Sync clipboard text</strong> only when you want new text to replace the other clipboard. Check the destination before retrying an interrupted transfer.</p>
+        <h3>Sound and picture</h3>
+        <p>Use the speaker for playback. To silence the Mac while listening, Grab Audio also requires Tailscale and approval in the TailRove Mac companion. For uneven video, check the route and try H.264. HEVC and HDR depend on the host and device.</p>
+        <h3>Sync between devices</h3>
+        <p>Use the same iCloud account. Turn on saved Mac sync and control sync separately in Settings. Review the merge prompt. Pair each LAN connection on the device and approve remote control separately. Turning sync off keeps both copies.</p>
+      </section>
+      <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+        <h2 id="troubleshooting-title">If something goes wrong</h2>
+        <h3>The Mac is missing or offline</h3>
+        <p>Check that the server is awake and reachable. On Mac, <a href="/#availability">Discover and the sidebar</a> retain the last confirmed status while rechecking a missing route. Refresh discovery or enter the address manually. Check the port shown by the host. The defaults are 7443 for Tailscale HTTPS and 7444 for Direct Network.</p>
+        <h3>The picture freezes or input stops</h3>
+        <p>Stop typing until the picture updates. Check the host’s screen recording and Accessibility permissions. Disconnect and reconnect to one display first. If another viewer is active, check with its user before taking over.</p>
+        <h3>Sound comes from the wrong device</h3>
+        <p>Check the viewer’s speaker and your device’s audio output. Normal playback can leave the Mac audible. <a href="/#grab">Grab Audio</a> needs a compatible TailRove companion on the remote Mac and permission for this viewer. Release it to return sound to the Mac.</p>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact support</h2>
+        <p>For technical support or a feature request, email <a href="mailto:support@tailrove.com">support@tailrove.com</a>. For help setting up your first connection, email <a href="mailto:help@tailrove.com">help@tailrove.com</a>. Please omit passwords, passcodes and pairing links.</p>
+        <p>Send privacy requests to <a href="mailto:privacy@tailrove.com">privacy@tailrove.com</a> and confidential security reports to <a href="mailto:security@tailrove.com">security@tailrove.com</a>. Keep these requests out of public issues.</p>
+        <p>For product information, email <a href="mailto:info@tailrove.com">info@tailrove.com</a>. For other inquiries, use <a href="mailto:contact@tailrove.com">contact@tailrove.com</a>.</p>
+        <p><a href="https://github.com/TailRove/TailRove/issues">Search existing reports</a> or <a href="https://github.com/TailRove/TailRove/issues/new">open a public GitHub issue</a> for a bug or feature request. Include the app version, operating system version, connection type and steps to reproduce the problem.</p>
+        <p><strong>GitHub issues are public.</strong> Leave out names, addresses, pairing links, passcodes, private screenshots and raw logs. See <a href="/privacy/#delete">how to remove saved data</a>.</p>
+      </section>
+      <a class="back" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <a href="/" class="brand"><img src="/assets/mark.webp" width="36" height="36" alt="">TailRove</a>
+  <a href="/#tutorials">Tutorials</a>
+  <a href="/support/">Support</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="/terms/">Terms</a>
+  <a href="https://github.com/TailRove/TailRove">GitHub</a>
+  <p class="independent">TailRove is an independent project. Neither TailRemote nor Tailscale sponsors or endorses it.</p>
+</footer>
+</body>
+</html>

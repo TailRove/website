@@ -1,0 +1,67 @@
+/* Shared reading layout for support and policies. */
+body { background:var(--paper) }
+header { background:linear-gradient(var(--sky),transparent) }
+header + main { margin-top:-62px }
+nav .nav-download { min-height:44px }
+nav a[aria-current] { color:var(--accent); font-weight:700 }
+.guide-intro {
+  padding:clamp(113px,10vw,152px) 0 clamp(56px,6vw,90px);
+  background:linear-gradient(125deg,var(--sky) 12%,transparent 90%),
+    radial-gradient(ellipse at 92% 120%,var(--ridge),var(--horizon) 40%,var(--sky) 80%);
+}
+.guide-intro > div,.guide { width:min(88%,1040px); margin-inline:auto }
+.guide-intro h1 { font-size:clamp(2.35rem,5.5vw,4.2rem) }
+.guide-intro p { max-width:54ch; margin-top:20px; font-size:clamp(1.04rem,1.55vw,1.24rem) }
+.guide {
+  display:grid; grid-template-columns: minmax(13rem,1fr) minmax(0,2.75fr);
+  gap:clamp(40px,7vw,100px); padding-block:clamp(36px,5vw,72px);
+}
+aside { align-self:start; font-size:.94rem }
+aside strong { font:750 1rem var(--face) }
+aside ul { padding:0; margin:14px 0 0; list-style:none }
+aside li { padding:0; margin:0 }
+aside a,.back { display:inline-flex; align-items:center; min-height:44px }
+aside a { text-decoration:none; color:var(--text) }
+aside a:hover,.guide-text a:hover { color:var(--accent); text-decoration:underline }
+.guide-text { min-width:0; overflow-wrap:anywhere; line-height:1.68 }
+.guide-text h2 { font-size:clamp(1.65rem,3vw,2.2rem); line-height:1.2 }
+.guide-text h3 { margin-top:1.65em; font-size:1.19rem }
+.guide-text :is(p,ol) { color:var(--text); margin-top:1em; max-width:68ch }
+.guide-text h3 + p { margin-top:.5em }
+.guide-text li + li { margin-top:.6em }
+.guide-text li::marker { font-weight:700; color:var(--accent) }
+.guide-text strong { color:var(--ink); font-weight:650 }
+.guide-text section + section { margin-top:42px; border-top:1px solid var(--rule); padding-top:42px }
+.back { margin-top:32px }
+footer { border-top:1px solid var(--rule) }
+@media (min-width:861px) and (min-height:600px) {
+  aside { position:sticky; top:100px }
+}
+@media (max-width:860px) {
+  .guide { display:block }
+  aside { margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid var(--rule) }
+  aside ul { display:flex; flex-wrap:wrap; gap:0 20px; margin-top:6px }
+  aside a { color:var(--accent); text-decoration:underline }
+}
+@media (max-width:760px) {
+  header.pinned { position:relative; top:0 }
+  header + main { margin-top:0 }
+  header,header.pinned:has(.brand:focus-visible) { background:var(--sky) }
+  nav::before { display:none }
+  nav { gap:0 3vw; font-size:clamp(13px,3vw,15px) }
+  .guide-intro { padding:40px 0 }
+  :root { scroll-padding-top:16px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root { scroll-behavior:smooth }
+}
+
+.count-preference {
+  margin-top:1.25rem; padding:1.2rem; background:var(--tint); border-radius:18px;
+}
+.count-preference p { margin:0; color:var(--ink); font-weight:600 }
+.count-preference button {
+  min-height:44px; padding:8px 18px; margin-top:.85rem; border-radius:24px;
+  color:var(--paper); background:var(--accent); font-weight:650;
+}
+.count-preference button:hover { background:var(--ink) }

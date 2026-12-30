@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy — TailRove</title>
+  <meta name="description" content="Learn what TailRove sends to your Mac, how saved connections and passcodes work, and how to remove local data or request help.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffaf5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#190f25">
+  <link rel="canonical" href="https://tailrove.com/privacy/">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TailRove">
+  <meta property="og:url" content="https://tailrove.com/privacy/">
+  <meta property="og:title" content="Privacy policy — TailRove">
+  <meta property="og:description" content="Learn what TailRove sends to your Mac, how saved connections and passcodes work, and how to remove local data or request help.">
+  <meta property="og:image" content="https://tailrove.com/assets/share.png">
+  <meta property="og:image:alt" content="TailRove for Mac showing two remote displays">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css?v=5d621da25fc8">
+  <link rel="stylesheet" href="/guide.css?v=f5a465f966de">
+  <script src="/downloads.js?v=a968a2fbe9f3" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Privacy policy — TailRove",
+  "url": "https://tailrove.com/privacy/",
+  "description": "Learn what TailRove sends to your Mac, how saved connections and passcodes work, and how to remove local data or request help.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://tailrove.com/#website"
+  }
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="pinned floating">
+  <nav aria-label="Main">
+    <a class="brand" href="/"><img alt="" src="/assets/mark.webp" width="39" height="39">TailRove</a>
+    <a href="/support/">Support</a><a href="/privacy/" aria-current="page">Privacy</a><a href="/terms/">Terms</a>
+    <a class="nav-download" href="/#install">Mac setup</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="guide-intro">
+    <div>
+      <h1>Privacy policy</h1>
+      <p>TailRove connects your viewer to a Mac you choose. You don’t need a TailRove account. The viewer does not send your desktop session to the TailRove developer.</p>
+    </div>
+  </div>
+  <div class="guide">
+    <aside aria-label="On this page">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#session">Remote sessions</a></li>
+        <li><a href="#network">Discovery and network</a></li>
+        <li><a href="#sharing">Clipboard and files</a></li>
+        <li><a href="#delete">Storage and deletion</a></li>
+        <li><a href="#download-statistics">Download counts</a></li>
+        <li><a href="#services">Website and diagnostics</a></li>
+        <li><a href="#contact">Privacy requests</a></li>
+      </ul>
+    </aside>
+    <div class="guide-text">
+      <section id="session" aria-labelledby="session-title">
+        <h2 id="session-title">What the devices exchange</h2>
+        <p>This policy covers the public Mac viewer, the iPhone and iPad app, and this website. Last updated <time datetime="2026-12-28">December 28, 2026</time>.</p>
+        <p>The separate TailRemote Server sends the selected desktop and, when active, system audio to your viewer. Anyone who can see or hear the viewer may see notifications or hear private conversations playing on the Mac. The viewer uses WebRTC to display the stream and send controls such as keystrokes, pointer movements and gestures.</p>
+        <p>TailRove does not record the session for the developer or include advertising or analytics SDKs. The remote Mac and its apps can retain what you type, open or save. Disconnect to end a session. Hiding the viewer can leave the session active.</p>
+        <p>Optional companion features use an approved viewer connection over Tailscale. Depending on permissions, they can share display positions, move windows or mute the remote output. For window restoration, the Mac companion keeps window references and positions in memory. Quit the companion to clear that memory.</p>
+        <h3 id="previews">Display and desktop previews on Mac</h3>
+        <p>When you open the Displays grid, TailRove makes small previews from video already reaching your Mac. It starts no extra streams and writes no thumbnail files. Closing the grid stops sampling. The viewer can keep the last confirmed view of each visited desktop in memory until you disconnect, the desktop order changes or TailRove loses confirmation.</p>
+        <p>On the remote Mac, <strong>Settings → Access → Share desktop order and active Space</strong> lets the approved viewer read desktop positions and the active selection over Tailscale. This setting sends no screenshots or window names.</p>
+        <p><strong>Share inactive desktop previews</strong> is a separate opt-in. It also requires Screen Recording permission for TailRove on the remote Mac. Images can show private content on desktops you have not visited. During a verified session, the open grid can request up to four small JPEG images per second for the selected display. They travel over Tailscale even when video uses LAN.</p>
+        <p>These remote images stay in memory. Closing the grid stops requests and discards them. A pending request may finish. To stop sharing images, turn off <strong>Share inactive desktop previews</strong> for the approved viewer on the remote Mac. You can keep the <a href="/#desktop-shortcuts">numbered desktop shortcuts</a>.</p>
+      </section>
+      <section id="network" aria-labelledby="network-title">
+        <h2 id="network-title">How connections work</h2>
+        <p>Discovery uses Bonjour, saved addresses and available Tailscale peer information to find servers. The viewer contacts candidate computers to check availability. This can expose your device’s network address to those computers. Devices exchange connection addresses to establish the media path.</p>
+        <p><strong>Tailscale.</strong> HTTPS protects setup at the server’s Tailscale address. A direct media path can still be available. Choose Tailscale only to restrict both. <a href="https://tailscale.com/privacy-policy">Tailscale</a> processes network and device information under its own policy.</p>
+        <p><strong>Direct Network.</strong> On a LAN, setup and the passcode travel over unencrypted HTTP. Anyone monitoring that traffic could read them. This risk also applies to clipboard and file requests, including file names and contents. Use a trusted LAN only. The Mac viewer can <a href="/#secure-transfers">require HTTPS for transfers</a>. That setting does not protect the initial LAN setup.</p>
+      </section>
+      <section id="sharing" aria-labelledby="sharing-title">
+        <h2 id="sharing-title">What you choose to share</h2>
+        <p>On Mac, remote copy or cut can place text on the local clipboard. Pasting in the viewer can send text, links and optional formatting to the Mac. Change each direction in <strong>Settings → Privacy</strong>. File and image transfers require you to enable them and confirm the transfer.</p>
+        <p>On iPhone or iPad, copy and paste commands move text between the device and Mac. File transfers use the items or folder you select. A file provider you choose may sync those files to its own service.</p>
+        <p>Transfers may use temporary local copies. Completed files and clipboard contents can remain after disconnection. Clear the clipboard on each device and remove unwanted files at both ends. Check clipboard managers, backups and synced folders separately.</p>
+      </section>
+      <section id="delete" aria-labelledby="delete-title">
+        <h2 id="delete-title">Remove saved data</h2>
+        <p>The viewer keeps saved computer names, addresses, display layouts and preferences locally for reuse. They remain across sessions and updates until you change or remove them. If you configure Wake on LAN, the Mac viewer saves the hardware address to send wake requests. Removing a local entry does not revoke access on the host.</p>
+        <h3>Mac</h3>
+        <p>The Mac viewer encrypts saved LAN passcodes with a device-bound key. It uses network and computer fingerprints to check when it can reuse them. Software running as your user on an unlocked Mac can still pose a risk.</p>
+        <p>Use <strong>Manage Trusted Networks</strong> to forget a pairing. Removing the computer alone keeps the pairing. For the last saved entry, choose <strong>Remove and Clear Preferences</strong> when available to clear related settings and the wake address. Clear recent history in <strong>Settings → General</strong>.</p>
+        <h3>iPhone and iPad</h3>
+        <p>If you save a LAN passcode, TailRove stores it in this device’s Keychain without Keychain sync. It is accessible while the device is unlocked. Use <strong>Forget LAN passcode</strong> on the saved computer to remove the credential. Choose <strong>Forget</strong> to remove the entry and its associated pairing. Do this before deleting the app.</p>
+        <p><strong>Optional iCloud sync.</strong> Two separate switches in Settings control what reaches your private iCloud database. One shares saved Mac names, Tailscale addresses, favorites and display preferences. The other shares control layouts, pins and shortcuts, including their names and keys. Avoid sensitive text in shortcut names. TailRove uses encrypted fields. Neither switch shares LAN passcodes, desktop images, clipboard contents, files or control permissions.</p>
+        <p>Turning sync off stops updates and leaves both copies in place. To remove an eligible saved Mac from synced devices, forget it while sync is on and let the change finish. Check the other devices. Remove any separately saved LAN passcode on each device. Review app storage in iCloud settings before deleting cloud data.</p>
+        <p><strong>Connection books and shortcuts.</strong> A book you export or link can contain Mac names and network addresses. Anyone who can read that file can see them. Unlinking leaves the file with its provider. Delete unwanted copies there. Spotlight can show aliases you opt to index. Shortcuts and links can retain local references. Remove unwanted shortcuts and shared links separately.</p>
+        <p><strong>Clipboard and sharing.</strong> If you enable Sync clipboard text for a session, new text can replace the clipboard on either device. The app checks the initial Mac text for comparison. Use only a trusted network, especially on Direct Network. Stop sync before copying sensitive material. Screenshots, shared files and external displays may expose your desktop to other people.</p>
+        <p>Device authentication uses the system result. TailRove does not receive your fingerprint, face scan or device passcode. Practice notes are temporary. Apple handles the mobile purchase. TailRove does not ask for a payment card or a TailRove account.</p>
+        <h3>Revoke access</h3>
+        <p>Disconnect, then revoke Local Network, Accessibility or Screen Recording permissions in your device’s privacy settings as applicable. Review companion permissions under <strong>Settings → Access</strong> on the remote Mac. If someone else obtained a pairing link, change the passcode on the host and review Tailscale access.</p>
+      </section>
+      <section id="download-statistics" aria-labelledby="exclude-downloads">
+        <h2 id="exclude-downloads">Download counts</h2>
+        <div class="count-preference">
+          <p id="download-status" role="status">The counter needs JavaScript. If it does not load, the site skips counting.</p>
+          <button type="button" id="download-preference" hidden>Exclude this browser</button>
+        </div>
+        <p>When you click <strong>Download for Mac</strong> on the homepage, the site can send the release version to counts.tailrove.com. We use the totals to see which releases people choose. A click does not confirm a completed download or installation.</p>
+        <p>The counter stores only the UTC day, version and total clicks. It uses no cookies or visitor identifiers. The browser omits the referring page and credentials. Cloudflare processes normal network information, including your IP address, to handle the request. The counter does not save that information.</p>
+        <p>TailRove and its updater never send these counts. The buttons link directly to downloads.tailrove.com. The separate GitHub release link does not trigger this counter.</p>
+        <p>We save the exclusion in this browser’s local storage. Set it separately in each browser profile and on each device. Clearing site data or closing a private session can remove it. To exclude another browser, open <a href="#exclude-downloads">this exclusion link</a> there.</p>
+        <p>We also skip clicks when we cannot check your settings, when the browser sends Global Privacy Control or Do Not Track, and in recognized automated tests.</p>
+      </section>
+      <section id="services" aria-labelledby="services-title">
+        <h2 id="services-title">Website, updates and diagnostics</h2>
+        <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> hosts the site, release assets, public issues and Mac release information. GitHub Pages logs visitor IP addresses for security. The public Mac app contacts GitHub for update checks and downloads. You can turn off automatic checks in <strong>Settings → General</strong>.</p>
+        <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> provides DNS, old-domain redirects, and delivery of images, videos and Mac downloads. These services can process request information such as IP addresses and requested paths. Providers set their own log retention periods. The Ko-fi link opens a separate service if you choose it.</p>
+        <p>The tutorial player stores watched lesson identifiers in this browser. Use <strong>Reset progress</strong> in <a href="/#tutorials">Tutorials</a> or clear site data in the browser to remove them. TailRove does not upload that list to a user account.</p>
+        <p>Stream statistics help diagnose a connection. The Mac benchmark keeps its comparison in memory. Copying a report puts it on your clipboard. Review anything you choose to share. Your device’s system diagnostics and crash-sharing settings operate separately.</p>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Privacy questions and requests</h2>
+        <p>For questions or to request removal of information you shared with the project, email <a href="mailto:privacy@tailrove.com">privacy@tailrove.com</a>. Describe the request without including passcodes or private files.</p>
+        <p>When you email TailRove, Cloudflare forwards your address, message and attachments to a mailbox hosted by <a href="https://policies.google.com/privacy">Google</a>. We use this information to respond to your request. <a href="https://resend.com/legal/privacy-policy">Resend</a> processes outgoing replies. Messages can remain in the mailbox until deleted. You can request deletion at the address above.</p>
+        <p>The developer cannot remotely erase your local settings, host files or backups. GitHub issues and your account name are public. Use GitHub’s controls to edit or remove your own comments. Never publish credentials or private records.</p>
+      </section>
+      <a class="back" href="#main">Back to top ↑</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <a href="/" class="brand"><img src="/assets/mark.webp" width="36" height="36" alt="">TailRove</a>
+  <a href="/#tutorials">Tutorials</a>
+  <a href="/support/">Support</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="/terms/">Terms</a>
+  <a href="https://github.com/TailRove/TailRove">GitHub</a>
+  <p class="independent">TailRove is an independent project. Neither TailRemote nor Tailscale sponsors or endorses it.</p>
+</footer>
+</body>
+</html>

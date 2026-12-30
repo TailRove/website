@@ -1,0 +1,19 @@
+{
+  "name": "tailrove-downloads",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false, "logs": { "enabled": false }, "traces": { "enabled": false } },
+  "routes": [{ "pattern": "counts.tailrove.com", "custom_domain": true }],
+  "d1_databases": [{
+    "binding": "COUNTS",
+    "database_name": "tailrove-downloads",
+    "database_id": "00000000-0000-0000-0000-000000000000"
+  }],
+  "ratelimits": [{
+    "name": "BURST",
+    "namespace_id": "674391",
+    "simple": { "limit": 60, "period": 60 }
+  }]
+}
