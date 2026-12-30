@@ -11,7 +11,7 @@ Install the viewer only on the Mac the user selected. Do not change the remote M
 
 - Require macOS 14 or later (`sw_vers -productVersion`) and Apple silicon (`sysctl -n hw.optional.arm64` returns `1`). Stop on an unsupported Mac.
 - Check /Applications and ~/Applications for TailRove.app and TailRemote Client.app. Check the installed version and signing identity before choosing an update path. Leave active sessions alone. Never run the two copies together.
-- An existing public TailRove 1.8.0 or later may still have the old filename. If it is already current, report that and stop. Otherwise use **TailRove → Check for Updates…**. After the first launch of 1.9.4 or later, check for TailRove.app in the same folder. Verify the updated version and identity. The viewer may retain the old filename if the new name is occupied or a safe rename is unavailable. Leave any other copy alone.
+- An existing public TailRove 1.8.0 or later may still have the old filename. If it is already current, report that and stop. Otherwise use **TailRove → Check for Updates…**. Public versions 1.8.0 through 1.10.2 receive 1.10.3 from the original feed even if they skipped versions. After installing 1.10.3, check again if a newer stable release exists. Future checks use TailRove/TailRove. After the first launch of 1.9.4 or later, check for TailRove.app in the same folder. Verify the updated version and identity. The viewer may retain the old filename if the new name is occupied or a safe rename is unavailable. Leave any other copy alone.
 - For TailRemote Client 1.7.2 or earlier, follow the [manual migration](https://tailrove.com/#migration). Quit the old viewer including its menu bar item when idle. Install the verified TailRove.app in the same Applications directory. Preserve the older copy, saved computers, pairing files and settings. Verify the new copy before the user retires the old one.
 - TailRove Dev.app is a separate development build, not the public viewer. Keep development builds and user settings intact. If a development build occupies /Applications, use ~/Applications for the public build. Never overwrite a conflicting app.
 
@@ -19,11 +19,11 @@ Install the viewer only on the Mac the user selected. Do not change the remote M
 
 Confirm the latest stable release in [GitHub’s public release metadata](https://api.github.com/repos/TailRove/TailRove/releases/latest). Require the repository TailRove/TailRove and a published stable tag of the form `vX.Y.Z` with numeric components. Never downgrade an installed viewer.
 
-For v1.10.2, use the [Mac installer](https://downloads.tailrove.com/TailRove-1.10.2.dmg) and [matching checksum](https://downloads.tailrove.com/TailRove-1.10.2.dmg.sha256). If unavailable, use the [GitHub release](https://github.com/TailRove/TailRove/releases/tag/v1.10.2). For a newer stable release, use its GitHub assets.
+For v1.10.3, use the [Mac installer](https://downloads.tailrove.com/TailRove-1.10.3.dmg) and [matching checksum](https://downloads.tailrove.com/TailRove-1.10.3.dmg.sha256). If unavailable, use the [GitHub release](https://github.com/TailRove/TailRove/releases/tag/v1.10.3). For a newer stable release, use its GitHub assets.
 
 On GitHub, select only `TailRove-X.Y.Z-arm64-notarized.dmg` and `TailRove-X.Y.Z-arm64-notarized.dmg.sha256` for the selected version. The GitHub asset ending in `-arm64.dmg` is for the legacy updater. Never use it for a manual installation.
 
-For v1.10.2, both `TailRove-1.10.2.dmg` and `TailRove-1.10.2-arm64-notarized.dmg` must be exactly 10,235,398 bytes with SHA-256 `909662715201f41576434134b357285f3d1356da22d466e24d62818fa12c6980`. Verify either download against the size and digest of the corresponding notarized GitHub asset. Each checksum file must match the basename from its own host. Stop on any discrepancy.
+For v1.10.3, both `TailRove-1.10.3.dmg` and `TailRove-1.10.3-arm64-notarized.dmg` must be exactly 10,235,172 bytes with SHA-256 `0cb83464a2a212c64bce14e18245e2a1798822a1c1b818453fbfa0ef8bff0812`. Verify either download against the size and digest of the corresponding notarized GitHub asset. Each checksum file must match the basename from its own host. Stop on any discrepancy.
 
 Use a fresh private temporary directory. Download the installer and checksum from the same source over HTTPS, following only HTTPS redirects. Keep macOS quarantine metadata intact. Do not use a third-party mirror or run downloaded scripts.
 

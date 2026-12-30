@@ -10,13 +10,13 @@ The viewer supports keyboard capture, text and link sharing, audio, multiple mon
 
 ## Install and update
 
-- [TailRove 1.10.2 for Mac](https://github.com/TailRove/TailRove/releases/tag/v1.10.2): The folded R menu bar icon adapts to light and dark backgrounds. Enable saved computers in Settings → General.
+- [TailRove 1.10.3 for Mac](https://github.com/TailRove/TailRove/releases/tag/v1.10.3): With automatic checks enabled, the public app checks GitHub hourly while running. Restarting the same version preserves the remaining interval. Manual checks remain available under TailRove → Check for Updates…
 
-- [Optional Homebrew install](https://tailrove.com/#homebrew): Run `brew install --cask tailrove/tap/tailrove` on the viewing Mac. [View the tap](https://github.com/TailRove/homebrew-tap).
+- [Optional Homebrew install](https://tailrove.com/#homebrew): Run `brew install --cask tailrove/tap/tailrove` on the viewing Mac. Existing users can keep the original tap through GitHub’s redirect. [View the tap](https://github.com/TailRove/homebrew-tap).
 - [Installation skill](https://tailrove.com/SKILL.md): Instructions for an agent installing the viewer on a Mac.
-- [Mac installer](https://downloads.tailrove.com/TailRove-1.10.2.dmg) and [SHA-256 checksum](https://downloads.tailrove.com/TailRove-1.10.2.dmg.sha256).
+- [Mac installer](https://downloads.tailrove.com/TailRove-1.10.3.dmg) and [SHA-256 checksum](https://downloads.tailrove.com/TailRove-1.10.3.dmg.sha256).
 - [Manual setup](https://tailrove.com/#install): Install TailRove here, start TailRemote Server on the other Mac and double-click it in Discover.
-- [Upgrade to TailRove](https://tailrove.com/#migration): TailRemote Client is now TailRove. Version 1.7.2 or earlier needs a manual installation after the repository rename. Quit the old viewer first and keep your settings. Version 1.8.0 and later can update in place. Starting with 1.9.4, the viewer adopts the TailRove.app filename if available.
+- [Upgrade to TailRove](https://tailrove.com/#migration): TailRemote Client is now TailRove. Version 1.7.2 or earlier needs a manual installation after the repository rename. Quit the old viewer first and keep your settings. Public versions 1.8.0 through 1.10.2 can skip directly to 1.10.3 on the original feed. After installing it, check again for newer updates from TailRove/TailRove. Starting with 1.9.4, the viewer adopts the TailRove.app filename if available.
 - [Latest stable release](https://github.com/TailRove/TailRove/releases/latest): Apple silicon disk image and matching SHA-256 file.
 - [Release history](https://raw.githubusercontent.com/TailRove/TailRove/main/CHANGELOG.md): Changes by version.
 
