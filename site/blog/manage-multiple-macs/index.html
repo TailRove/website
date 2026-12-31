@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Managing several Macs in a home datacenter | TailRove</title>
-  <meta name="description" content="When several Macs offer the same service, start by making the machines easy to tell apart. Then test discovery, saved addresses and recovery separately.">
+  <title>Manage multiple Macs in TailRove</title>
+  <meta name="description" content="Save each Mac once, check its available routes and open independent sessions. Learn when an address change requires verification or a new pairing.">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffaf5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#190f25">
@@ -18,15 +18,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TailRove">
   <meta property="og:url" content="https://tailrove.com/blog/manage-multiple-macs/">
-  <meta property="og:title" content="Managing several Macs in a home datacenter | TailRove">
-  <meta property="og:description" content="When several Macs offer the same service, start by making the machines easy to tell apart. Then test discovery, saved addresses and recovery separately.">
-  <meta property="og:image" content="https://media.tailrove.com/web/images-8f38c94664f308a0/library-1024.webp">
+  <meta property="og:title" content="Manage multiple Macs in TailRove">
+  <meta property="og:description" content="Save each Mac once, check its available routes and open independent sessions. Learn when an address change requires verification or a new pairing.">
+  <meta property="og:image" content="https://tailrove.com/assets/journal/rack-1600.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/style.css?v=5d9a573f4f46">
-  <link rel="stylesheet" href="/guide.css?v=ede2a0026fc9">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tailrove.com/blog/manage-multiple-macs/#content","url":"https://tailrove.com/blog/manage-multiple-macs/","name":"Managing several Macs in a home datacenter","description":"When several Macs offer the same service, start by making the machines easy to tell apart. Then test discovery, saved addresses and recovery separately.","inLanguage":"en","image":"https://media.tailrove.com/web/images-8f38c94664f308a0/library-1024.webp","isPartOf":{"@id":"https://tailrove.com/#website"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"headline":"Managing several Macs in a home datacenter","author":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"mainEntityOfPage":"https://tailrove.com/blog/manage-multiple-macs/","datePublished":"2026-12-31"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TailRove","item":"https://tailrove.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tailrove.com/blog/"},{"@type":"ListItem","position":3,"name":"Managing several Macs in a home datacenter","item":"https://tailrove.com/blog/manage-multiple-macs/"}]}</script>
+  <link rel="stylesheet" href="/journal.css?v=232268ba69d1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tailrove.com/blog/manage-multiple-macs/#content","url":"https://tailrove.com/blog/manage-multiple-macs/","name":"Manage multiple Macs in TailRove","description":"Save each Mac once, check its available routes and open independent sessions. Learn when an address change requires verification or a new pairing.","inLanguage":"en","image":"https://tailrove.com/assets/journal/rack-1600.webp","isPartOf":{"@id":"https://tailrove.com/blog/#content"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"headline":"Manage multiple Macs in TailRove","author":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"mainEntityOfPage":"https://tailrove.com/blog/manage-multiple-macs/","datePublished":"2026-12-31","wordCount":485,"dateModified":"2026-12-31"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TailRove","item":"https://tailrove.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tailrove.com/blog/"},{"@type":"ListItem","position":3,"name":"Manage multiple Macs in TailRove","item":"https://tailrove.com/blog/manage-multiple-macs/"}]}</script>
   <script src="/downloads.js?v=a968a2fbe9f3" defer></script>
+  <script src="/journal.js?v=b916fcbce4a6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to instructions</a>
@@ -37,34 +38,84 @@
   </nav>
 </header>
 <main id="main">
-  <div class="guide-intro"><div>
-    <h1>Managing several Macs in a home datacenter</h1>
-    <p>When several Macs offer the same service, start by making the machines easy to tell apart. Then test discovery, saved addresses and recovery separately.</p><p class="byline">TailRove · <time datetime="2026-12-31">December 31, 2026</time></p>
-  </div></div>
-  <div class="guide">
-    <aside><strong>On this page</strong><ul><li><a href="#save">Give each Mac a role</a></li><li><a href="#route">After a network change</a></li><li><a href="#recover">Recover one host at a time</a></li></ul></aside>
-    <article class="guide-text">
+  <article class="longread">
+    <div class="headline">
+      <h1>Manage multiple Macs in TailRove</h1>
+      <p>Save each Mac once, check its available routes and open independent sessions. Learn when an address change requires verification or a new pairing.</p>
+      <div class="dateline"><a href="/blog/">By TailRove</a><span>Home lab</span>
+        <time datetime="2026-12-31">December 31, 2026</time><span>3 min read</span></div>
+    </div>
+    <figure class="cover"><span class="art"><img src="/assets/journal/rack-896.webp" srcset="/assets/journal/rack-480.webp 480w, /assets/journal/rack-896.webp 896w, /assets/journal/rack-1600.webp 1600w" sizes="(max-width: 1060px) 100vw, 1040px" alt="Two nearly identical computers labeled Build and Test with masking tape." width="1600" height="900" fetchpriority="high"></span></figure>
+    <div class="copy">
+      <div class="tools"><details><summary>In this article</summary><div class="story-links"><a href="#save">Identify each Mac by its server address</a><a href="#route">Interpret the sidebar indicators</a><a href="#windows">Connect to two hosts at once</a><a href="#recover">Recover an offline Mac</a><a href="#address">Handle a changed address or identity</a></div></details>
+      <button class="share" hidden>Copy link</button><span class="sr" role="status"></span></div>
       <section id="save">
-          <h2>Give each Mac a role</h2>
-          <p>Use distinct names for your build machine, media Mac and test host. Run TailRemote Server on each Mac you intend to control. Save the computers in Discover and <a href="/watch/saved-macs/">pin frequently used Macs</a>. Open a second viewer window with Command-N.</p>
-          <p>A green dot reports a response. It cannot tell you who is working on the machine. Check for active sessions before taking control.</p>
-
-        </section>
-        <section id="route">
-          <h2>After a network change</h2>
-          <p>If a Mac reappears at a different address, compare its saved details with the server. A matching device ID can help recognize the machine. It does not authorize a new address. Never paste a pairing link into public troubleshooting notes.</p>
-          <p>Use <a href="/watch/per-mac-settings/">separate preferences</a> for a text-heavy build host and a media computer. Test any <a href="/watch/wake-on-lan/">Wake on LAN</a> setup while you can still reach the rack.</p>
-
-        </section>
-        <section id="recover">
-          <h2>Recover one host at a time</h2>
-          <p>If all machines disappear together, check the viewer network first. If only one disappears, check power and the server on that Mac. For a reachable Mac with no display, see <a href="/blog/headless-mac-mini/">headless startup</a>.</p>
-
-        </section>
-
-      <a class="back" href="/blog/">All posts</a>
-    </article>
-  </div>
+    <h2>Identify each Mac by its server address</h2>
+    <p>Two Macs can advertise the same name. Before saving either one, compare the Tailscale HTTPS address with the address shown by TailRemote Server on that computer.</p>
+    <ol><li>In <strong>Discover</strong>, open the computer’s three-dot menu and choose <strong>Save as Computer…</strong>. If the host is missing, use <strong>Quick Connect → Save Computer</strong> with its verified HTTPS address.</li><li>Give each entry a distinct local name, such as Build or Test. Verify the destination before clicking <strong>Save</strong>.</li><li>Select the <a href="/watch/saved-macs/">saved computer</a> once to inspect its routes. Double-click to connect using its saved preferences.</li></ol>
+    <p>Different names for the same endpoint still share pairing, connection and playback preferences. Use separate entries for different computers. Quick Connect alone leaves the address out of recent history.</p>
+    <figure class="movie-inset">
+    <video aria-label="Save and pin Macs in the TailRove sidebar" width="1280" height="720" controls playsinline preload="none" poster="https://media.tailrove.com/web/images-8f38c94664f308a0/library-1024.webp">
+      <source src="https://media.tailrove.com/web/videos/library.mp4" type="video/mp4">
+      <source src="https://media.tailrove.com/web/videos/library.webm" type="video/webm">
+      <track kind="captions" label="English" srclang="en" src="/watch/saved-macs/captions.vtt">
+      <a href="/watch/saved-macs/">Watch the tutorial</a>
+    </video>
+    <figcaption>Save and pin Macs in the TailRove sidebar · 30 seconds · Illustrated demo with AI narration. <a href="/watch/saved-macs/#transcript">Transcript</a></figcaption>
+  </figure>
+  </section>
+<section id="route">
+    <h2>Interpret the sidebar indicators</h2>
+    <p>The sidebar reports which services responded during the last check. A green dot means at least one route answered. You may still need to authenticate or pair.</p>
+    <ul><li><strong>LAN + Tail</strong> means both routes responded. During a session, check the <a href="/watch/lan-or-tailscale/">toolbar badge</a> for the actual video route.</li><li><strong>LAN</strong> or <strong>Tail</strong> means only that route responded. A LAN entry can appear before you have paired on the current network.</li><li><strong>Checking…</strong> means the initial check is pending. <strong>Offline</strong> means neither route responded.</li></ul>
+    <p>With the sidebar visible, TailRove checks about every 25 seconds. It keeps the last confirmed result during a refresh and rechecks after six seconds before dropping a route. Refresh Discover after a network change. <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#connect">Status checks</a> use no passcode and start no session.</p>
+    <figure class="experiment rack">
+    <figcaption>Saved computer status</figcaption>
+    <div class="choices" hidden role="group" aria-label="Saved computer status"><button type="button" aria-pressed="true">At home</button><button type="button" aria-pressed="false">Away</button><button type="button" aria-pressed="false">One offline</button></div>
+    <div aria-live="polite"><div class="case">
+      <strong>At home</strong><div class="scene"><img width="708" height="381" alt="Build and Test both show LAN + Tail." src="/assets/journal/home.webp" loading="lazy"></div><p>Both servers respond on both routes. Open a session to check which route carries the video.</p>
+    </div><div class="case">
+      <strong>Away</strong><div class="scene"><img width="708" height="381" alt="Both Macs show Tail." src="/assets/journal/away.webp" loading="lazy"></div><p>Both still answer over Tailscale. You can keep using their saved entries.</p>
+    </div><div class="case">
+      <strong>One offline</strong><div class="scene"><img width="708" height="381" alt="Build shows Tail and Test shows Offline." src="/assets/journal/offline.webp" loading="lazy"></div><p>Build answers over Tailscale. Test has stopped answering. Check that Mac first.</p>
+    </div></div>
+    <small>TailRove 1.10.3 sidebar, rendered with example computers.</small>
+  </figure>
+  </section>
+<section id="windows">
+    <h2>Connect to two hosts at once</h2>
+    <p>From the library, choose <strong>File → New TailRove Window</strong> or press <strong>Command-N</strong>. Connect to another saved Mac in that window. Each session has its own keyboard state and playback controls. TailRove blocks a second connection when it identifies the same host through another address.</p>
+    <p>To change a single Mac, select it and open <strong>Settings</strong>. For example, choose Interactive for a development Mac and Smooth for a playback Mac. <strong>Use Defaults</strong> clears <a href="/watch/per-mac-settings/">that computer’s overrides</a>.</p>
+  </section>
+<section id="recover">
+    <h2>Recover an offline Mac</h2>
+    <p>If one Mac remains online, compare the two hosts on the same route. A working Tailscale connection to Build narrows the problem to Test or its access rules. It tells you nothing about whether Test has power.</p>
+    <p>If you configured <a href="/watch/wake-on-lan/">Wake on LAN</a> while the host was awake, use <strong>Options → Wake on LAN</strong> on the original network. Refresh and reconnect to verify the result. For a Mac that responds without showing a desktop, use the <a href="/blog/headless-mac-mini/#trouble">headless display checks</a>.</p>
+  </section>
+<section id="address">
+    <h2>Handle a changed address or identity</h2>
+    <p>Leave the LAN address blank in <strong>Edit Computer</strong> if you want TailRove to learn address changes from the Tailscale host. A manual address must match the host’s active Direct Network listener.</p>
+    <p>If a known device ID changes or disappears, TailRove stops the connection. Verify the host independently before replacing the profile. A familiar display name alone cannot establish identity.</p>
+    <p>Removing an entry preserves its LAN pairings. To revoke stored access for that destination and its aliases, choose <strong>Options → Forget LAN Pairings…</strong> before removing the last entry.</p>
+  </section>
+      <p class="author"><a href="/blog/">All articles</a> · <a href="/blog/feed.xml">Subscribe via RSS</a></p>
+    </div>
+  </article>
+  <aside class="more" aria-label="Related articles"><div><strong>Keep reading</strong><a href="/blog/">All articles <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="pair"><a class="teaser related" data-topic="Home lab" href="/blog/headless-mac-mini/">
+    <span class="art"><img src="/assets/journal/mini-896.webp" srcset="/assets/journal/mini-480.webp 480w, /assets/journal/mini-896.webp 896w, /assets/journal/mini-1600.webp 1600w" sizes="(max-width: 620px) 90vw, 415px" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+    <div class="standfirst">
+      <h2>Set up a headless Mac mini with TailRemote</h2>
+      <span class="credit">Home lab · 3 min read</span>
+    </div>
+  </a><a class="teaser related" data-topic="Getting started" href="/blog/first-tailremote-connection/">
+    <span class="art"><img src="/assets/journal/train-896.webp" srcset="/assets/journal/train-480.webp 480w, /assets/journal/train-896.webp 896w, /assets/journal/train-1600.webp 1600w" sizes="(max-width: 620px) 90vw, 415px" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+    <div class="standfirst">
+      <h2>Test your first TailRemote connection over Tailscale</h2>
+      <span class="credit">Getting started · 3 min read</span>
+    </div>
+  </a></div>
+  </aside>
 </main>
 <footer>
   <a class="brand" href="/"><img alt="" src="/assets/mark.webp" width="36" height="36">TailRove</a>

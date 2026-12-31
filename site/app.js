@@ -684,7 +684,15 @@ const reading = [
   ['/setup/#host','Screen Recording and Accessibility on the remote Mac'],
 ];
 const related = {
-  '/blog/from-browser-to-tailrove/':'bookmark switch from browser browser viewer web client',
+  '/blog/from-browser-to-tailrove/':'browser shortcut keyboard lock capture command tab',
+  '/tailremote-client/':'bookmark switch from browser migrate existing server',
+  '/compare/':'alternatives rustdesk teamviewer anydesk chrome remote desktop screens 5 splashtop parsec',
+  '/compare/tailremote-browser/':'browser web client compare safari chrome',
+  '/compare/apple-screen-sharing/':'high performance built in standard privacy',
+  '/compare/jump-desktop/':'fluid cost screens comparison',
+  '/blog/lan-vs-tailscale/':'network stuttering wifi lag benchmark performance latency compare connections',
+  '/blog/remote-file-transfer/':'upload download files clipboard paste images screenshot finder folders',
+  '/blog/tailremote-connection-troubleshooting/':'cannot connect server not found discovery certificate pairing passcode issue',
   '/platforms/':'iphone ipad ios ipados windows linux macos app client version availability',
   '/multi-monitor-remote-desktop/':'second screen dual displays 2 monitors',
   '/blog/headless-mac-mini/':'headless',
@@ -712,7 +720,15 @@ function readingResults(query, terms) {
     ['/support/', /^(help|support|contact|troubleshoot\w*)$/],
     ['/setup/#host', /^(permissions|screen recording|accessibility)$/],
     ['/platforms/', /^(iphone|ipad|ios|ipados|linux|windows)( app| client| version)?$/],
-    ['/blog/from-browser-to-tailrove/', /browser|bookmark/],
+    ['/compare/apple-screen-sharing/', /apple screen sharing|high performance/],
+    ['/compare/jump-desktop/', /\bjump desktop\b/],
+    ['/compare/', /^(compare|alternatives?|rustdesk|teamviewer|anydesk|chrome remote desktop|screens 5|splashtop|parsec)$/],
+    ['/blog/from-browser-to-tailrove/', /browser.*(tab|shortcut|keyboard|capture)|(tab|shortcut|keyboard|capture).*browser/],
+    ['/tailremote-client/', /bookmark|switch from browser|migrate/],
+    ['/compare/tailremote-browser/', /browser|web client/],
+    ['/blog/tailremote-connection-troubleshooting/', /cannot connect|can t connect|won t connect|not connecting|server not found|certificate|pairing failed|passcode rejected/],
+    ['/blog/remote-file-transfer/', /\b(upload|file transfer|transfer files?|copy files?|screenshot|send files?)\b/],
+    ['/blog/lan-vs-tailscale/', /lan.*tailscale|tailscale.*lan|compare routes|network benchmark/],
     ['/setup/', /^(install|installation|setup|set up|download)( tailrove| mac)?$/],
   ].find(([, pattern]) => pattern.test(query))?.[0];
   return reading.flatMap(([path, title]) => {

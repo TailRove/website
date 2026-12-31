@@ -4,22 +4,28 @@
   <url><loc>https://tailrove.com/privacy/</loc></url>
   <url><loc>https://tailrove.com/support/</loc></url>
   <url><loc>https://tailrove.com/terms/</loc></url>
-  <url><loc>https://tailrove.com/tailremote-client/</loc></url>
+  <url><loc>https://tailrove.com/tailremote-client/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://tailrove.com/remote-desktop-for-mac/</loc></url>
   <url><loc>https://tailrove.com/tailscale-remote-desktop/</loc></url>
   <url><loc>https://tailrove.com/multi-monitor-remote-desktop/</loc></url>
   <url><loc>https://tailrove.com/virtual-display/</loc></url>
   <url><loc>https://tailrove.com/remote-desktop-audio/</loc></url>
   <url><loc>https://tailrove.com/remote-desktop-keyboard/</loc></url>
-  <url><loc>https://tailrove.com/compare/</loc></url>
+  <url><loc>https://tailrove.com/compare/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://tailrove.com/platforms/</loc></url>
-  <url><loc>https://tailrove.com/blog/from-browser-to-tailrove/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://tailrove.com/blog/first-tailremote-connection/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://tailrove.com/blog/headless-mac-mini/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://tailrove.com/blog/office-mac-from-home/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://tailrove.com/blog/manage-multiple-macs/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/compare/tailremote-browser/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/compare/apple-screen-sharing/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/compare/jump-desktop/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/blog/lan-vs-tailscale/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/blog/tailremote-connection-troubleshooting/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/blog/remote-file-transfer/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://tailrove.com/blog/macbook-two-monitors/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/blog/first-tailremote-connection/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/blog/from-browser-to-tailrove/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://tailrove.com/blog/playback-buffer/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/blog/office-mac-from-home/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/blog/headless-mac-mini/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://tailrove.com/blog/manage-multiple-macs/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://tailrove.com/blog/</loc></url>
   <url><loc>https://tailrove.com/guides/</loc></url>
   <url><loc>https://tailrove.com/setup/</loc></url>

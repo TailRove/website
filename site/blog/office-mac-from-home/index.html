@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Connect to your office Mac from home | TailRove</title>
-  <meta name="description" content="Start by confirming that your employer allows remote access from your home Mac. Then check the connection, clipboard and sound before opening work documents.">
+  <title>Access your office Mac from home with TailRove</title>
+  <meta name="description" content="Connect over Tailscale, limit clipboard transfers and verify where audio plays. The viewer’s mute button and Grab Audio control different outputs.">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffaf5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#190f25">
@@ -18,15 +18,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TailRove">
   <meta property="og:url" content="https://tailrove.com/blog/office-mac-from-home/">
-  <meta property="og:title" content="Connect to your office Mac from home | TailRove">
-  <meta property="og:description" content="Start by confirming that your employer allows remote access from your home Mac. Then check the connection, clipboard and sound before opening work documents.">
-  <meta property="og:image" content="https://media.tailrove.com/web/images-8f38c94664f308a0/keyboard-1024.webp">
+  <meta property="og:title" content="Access your office Mac from home with TailRove">
+  <meta property="og:description" content="Connect over Tailscale, limit clipboard transfers and verify where audio plays. The viewer’s mute button and Grab Audio control different outputs.">
+  <meta property="og:image" content="https://tailrove.com/assets/journal/office-1600.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/style.css?v=5d9a573f4f46">
-  <link rel="stylesheet" href="/guide.css?v=ede2a0026fc9">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tailrove.com/blog/office-mac-from-home/#content","url":"https://tailrove.com/blog/office-mac-from-home/","name":"Connect to your office Mac from home","description":"Start by confirming that your employer allows remote access from your home Mac. Then check the connection, clipboard and sound before opening work documents.","inLanguage":"en","image":"https://media.tailrove.com/web/images-8f38c94664f308a0/keyboard-1024.webp","isPartOf":{"@id":"https://tailrove.com/#website"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"headline":"Connect to your office Mac from home","author":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"mainEntityOfPage":"https://tailrove.com/blog/office-mac-from-home/","datePublished":"2026-12-31"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TailRove","item":"https://tailrove.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tailrove.com/blog/"},{"@type":"ListItem","position":3,"name":"Connect to your office Mac from home","item":"https://tailrove.com/blog/office-mac-from-home/"}]}</script>
+  <link rel="stylesheet" href="/journal.css?v=232268ba69d1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tailrove.com/blog/office-mac-from-home/#content","url":"https://tailrove.com/blog/office-mac-from-home/","name":"Access your office Mac from home with TailRove","description":"Connect over Tailscale, limit clipboard transfers and verify where audio plays. The viewer’s mute button and Grab Audio control different outputs.","inLanguage":"en","image":"https://tailrove.com/assets/journal/office-1600.webp","isPartOf":{"@id":"https://tailrove.com/blog/#content"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"headline":"Access your office Mac from home with TailRove","author":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"mainEntityOfPage":"https://tailrove.com/blog/office-mac-from-home/","datePublished":"2026-12-31","wordCount":499,"dateModified":"2026-12-31"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TailRove","item":"https://tailrove.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tailrove.com/blog/"},{"@type":"ListItem","position":3,"name":"Access your office Mac from home with TailRove","item":"https://tailrove.com/blog/office-mac-from-home/"}]}</script>
   <script src="/downloads.js?v=a968a2fbe9f3" defer></script>
+  <script src="/journal.js?v=b916fcbce4a6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to instructions</a>
@@ -37,34 +38,83 @@
   </nav>
 </header>
 <main id="main">
-  <div class="guide-intro"><div>
-    <h1>Connect to your office Mac from home</h1>
-    <p>Start by confirming that your employer allows remote access from your home Mac. Then check the connection, clipboard and sound before opening work documents.</p><p class="byline">TailRove · <time datetime="2026-12-31">December 31, 2026</time></p>
-  </div></div>
-  <div class="guide">
-    <aside><strong>On this page</strong><ul><li><a href="#office">Before leaving the office</a></li><li><a href="#home">Keep work on the right Mac</a></li><li><a href="#finish">End the work session</a></li></ul></aside>
-    <article class="guide-text">
+  <article class="longread">
+    <div class="headline">
+      <h1>Access your office Mac from home with TailRove</h1>
+      <p>Connect over Tailscale, limit clipboard transfers and verify where audio plays. The viewer’s mute button and Grab Audio control different outputs.</p>
+      <div class="dateline"><a href="/blog/">By TailRove</a><span>Workspaces</span>
+        <time datetime="2026-12-31">December 31, 2026</time><span>3 min read</span></div>
+    </div>
+    <figure class="cover"><span class="art"><img src="/assets/journal/office-896.webp" srcset="/assets/journal/office-480.webp 480w, /assets/journal/office-896.webp 896w, /assets/journal/office-1600.webp 1600w" sizes="(max-width: 1060px) 100vw, 1040px" alt="Headphones hang on a chair in an empty editing studio with two speakers." width="1600" height="900" fetchpriority="high"></span></figure>
+    <div class="copy">
+      <div class="tools"><details><summary>In this article</summary><div class="story-links"><a href="#office">Configure the office Mac before leaving</a><a href="#rehearsal">Verify the route from outside the office LAN</a><a href="#home">Set clipboard and transfer permissions</a><a href="#headphones">Control the office speakers</a><a href="#finish">Check the output after disconnecting</a></div></details>
+      <button class="share" hidden>Copy link</button><span class="sr" role="status"></span></div>
       <section id="office">
-          <h2>Before leaving the office</h2>
-          <p>Ask which remote software, devices and network paths your workplace permits. Use the approved route. If it permits TailRemote Server and Tailscale, <a href="/setup/">set up the two Macs</a> and test your work account before leaving.</p>
-          <p>Avoid sharing a Direct Network link with colleagues. It contains a passcode. Confirm who can see the physical display and hear the speakers. A remote connection alone does not promise privacy.</p>
-
-        </section>
-        <section id="home">
-          <h2>Keep work on the right Mac</h2>
-          <p>Choose Use Tailscale Only on a shared network. Check the host identity and Tail badge before opening files. Review <a href="/watch/shared-clipboard/">clipboard directions</a> and leave file sharing off unless approved.</p>
-          <p>Open a blank document and check where Command-Tab goes. If switching between home and work apps is awkward, require a click to resume <a href="/remote-desktop-keyboard/">keyboard capture</a>.</p>
-
-        </section>
-        <section id="finish">
-          <h2>End the work session</h2>
-          <p>Save your work and follow your workplace’s lock procedure. Disconnect explicitly. Hiding remote windows leaves the connection running. If you enabled <a href="/watch/grab-audio/">Grab Audio</a>, check where sound will play when the session ends.</p>
-
-        </section>
-
-      <a class="back" href="/blog/">All posts</a>
-    </article>
-  </div>
+    <h2>Configure the office Mac before leaving</h2>
+    <p>Use this setup only on devices and networks your workplace approves. Keep TailRemote Server running on the office Mac. Install TailRove on the Mac you’ll use at home. The <a href="/setup/">setup guide</a> covers the permissions for each Mac.</p>
+    <p>Standard remote access includes video, keyboard, mouse and audio playback. To silence the office speakers remotely with <strong>Grab Audio</strong>, also run TailRove on the office Mac. You can configure that permission separately from window management.</p>
+  </section>
+<section id="rehearsal">
+    <h2>Verify the route from outside the office LAN</h2>
+    <ol><li>Connect both Macs to the approved Tailscale network. Save the office Mac in TailRove using the Tailscale HTTPS address and port shown by the server.</li><li>Open <strong>Computer Settings</strong> for the office Mac. Under <strong>Connection</strong>, select <strong>Tailscale only</strong> to keep setup and media on Tailscale. <strong>Options → Use Tailscale Only</strong> applies to just one connection.</li><li>Move the viewing Mac to another approved network and reconnect. Check for <strong>Tail</strong> beside the computer name. Click a performance reading to verify the setup and media routes.</li></ol>
+    <p>If the session works only in the office, check <a href="/tailscale-remote-desktop/">Tailscale connectivity</a> and the office Mac’s sleep settings before relying on unattended access.</p>
+  </section>
+<section id="home">
+    <h2>Set clipboard and transfer permissions</h2>
+    <p>Review <strong>Privacy</strong> for the saved Mac. Text and link transfers have separate controls for each direction. If you only need to paste into the office Mac, disable transfers back to the viewing Mac.</p>
+    <p>Test with a short, non-sensitive string in TextEdit. <a href="/watch/shared-clipboard/">Text copy and paste</a> works independently of <a href="/remote-desktop-keyboard/">keyboard capture</a>. A remote copy can take a moment to reach the local clipboard.</p>
+    <p>Files and images require a separate opt-in. If permitted, enable <strong>Allow file and image transfers with confirmation</strong> and reconnect. TailRove asks for confirmation on each transfer.</p>
+    <figure class="experiment office">
+    <figcaption>Which Mac plays audio?</figcaption>
+    <div class="choices" hidden role="group" aria-label="Which Mac plays audio?"><button type="button" aria-pressed="true">Standard audio</button><button type="button" aria-pressed="false">Grab Audio</button><button type="button" aria-pressed="false">Release</button></div>
+    <div aria-live="polite"><div class="case">
+      <strong>Standard audio</strong><div class="scene"><div class="speaker"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 12h6l8-7v22l-8-7H4z"/><path d="M22 10q6 6 0 12M26 6q10 10 0 20"/></svg>Home<small>Playing</small></div><div class="speaker"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 12h6l8-7v22l-8-7H4z"/><path d="M22 10q6 6 0 12M26 6q10 10 0 20"/></svg>Office<small>Playing</small></div></div><p>With viewer audio on and both outputs audible, someone at either desk can hear playback.</p>
+    </div><div class="case">
+      <strong>Grab Audio</strong><div class="scene"><div class="speaker"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 12h6l8-7v22l-8-7H4z"/><path d="M22 10q6 6 0 12M26 6q10 10 0 20"/></svg>Home<small>Playing</small></div><div class="speaker"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 12h6l8-7v22l-8-7H4z"/><path d="m22 12 8 8m0-8-8 8"/></svg>Office<small>Silent</small></div></div><p>When grabbing succeeds and the viewer is unmuted, the office output is silent.</p>
+    </div><div class="case">
+      <strong>Release</strong><div class="scene"><div class="speaker"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 12h6l8-7v22l-8-7H4z"/><path d="m22 12 8 8m0-8-8 8"/></svg>Home<small>Silent</small></div><div class="speaker"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 12h6l8-7v22l-8-7H4z"/><path d="M22 10q6 6 0 12M26 6q10 10 0 20"/></svg>Office<small>Restored</small></div></div><p>The office Mac returns to its earlier output state. Pause playback before releasing control.</p>
+    </div></div>
+    <small>Interactive example · Changes here stay on this page.</small>
+  </figure>
+  </section>
+<section id="headphones">
+    <h2>Control the office speakers</h2>
+    <p>With only the server on the office Mac, the <strong>speaker</strong> button starts or stops playback on the viewing Mac. The office speakers keep their current state. Turning down your local volume cannot silence them.</p>
+    <p>To use <a href="/watch/grab-audio/">Grab Audio</a>, both Macs need Tailscale and their local TailRemote addresses. The office output must support mute. Test with a short, non-sensitive clip while you can check both outputs.</p>
+    <ol><li>In TailRove on the office Mac, open <strong>Settings → Access</strong>. Select the approved viewer and enable <strong>Allow Grab Audio</strong>. For simultaneous displays, also enable <strong>Allow Grab Audio across multiple displays</strong>.</li><li>In the viewer, click the <strong>headphones</strong> button. Blue indicates active control. Confirm that the office output is silent and local playback is audible.</li><li>Click the <strong>speaker</strong> button to mute local playback while retaining control. Use the viewing Mac’s volume keys to adjust playback volume.</li><li>Pause the clip and click the headphones again. This releases control and restores the office output’s previous mute state.</li></ol>
+    <figure class="movie-inset">
+    <video aria-label="Use Grab Audio to silence the remote Mac" width="1280" height="720" controls playsinline preload="none" poster="https://media.tailrove.com/web/images-8f38c94664f308a0/grab-1024.webp">
+      <source src="https://media.tailrove.com/web/videos/grab.mp4" type="video/mp4">
+      <source src="https://media.tailrove.com/web/videos/grab.webm" type="video/webm">
+      <track kind="captions" label="English" srclang="en" src="/watch/grab-audio/captions.vtt">
+      <a href="/watch/grab-audio/">Watch the tutorial</a>
+    </video>
+    <figcaption>Use Grab Audio to silence the remote Mac · 32 seconds · Illustrated demo with AI narration. <a href="/watch/grab-audio/#transcript">Transcript</a></figcaption>
+  </figure>
+  </section>
+<section id="finish">
+    <h2>Check the output after disconnecting</h2>
+    <p>With Grab Audio available, the speaker button stays disabled until you take control. If the headphones button is missing, check the approved viewer, the output device and the <a href="/remote-desktop-audio/#trouble">remote audio requirements</a>.</p>
+    <p>After an interruption, check the remote output separately from the stream status. The companion normally restores the output after four seconds without renewal. If the output device changed or the companion stopped, verify mute directly on the office Mac.</p>
+  </section>
+      <p class="author"><a href="/blog/">All articles</a> · <a href="/blog/feed.xml">Subscribe via RSS</a></p>
+    </div>
+  </article>
+  <aside class="more" aria-label="Related articles"><div><strong>Keep reading</strong><a href="/blog/">All articles <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="pair"><a class="teaser related" data-topic="Workspaces" href="/blog/macbook-two-monitors/">
+    <span class="art"><img src="/assets/journal/desk-896.webp" srcset="/assets/journal/desk-480.webp 480w, /assets/journal/desk-896.webp 896w, /assets/journal/desk-1600.webp 1600w" sizes="(max-width: 620px) 90vw, 415px" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+    <div class="standfirst">
+      <h2>How to use two monitors with a remote Mac</h2>
+      <span class="credit">Workspaces · 3 min read</span>
+    </div>
+  </a><a class="teaser related" data-topic="Getting started" href="/blog/first-tailremote-connection/">
+    <span class="art"><img src="/assets/journal/train-896.webp" srcset="/assets/journal/train-480.webp 480w, /assets/journal/train-896.webp 896w, /assets/journal/train-1600.webp 1600w" sizes="(max-width: 620px) 90vw, 415px" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+    <div class="standfirst">
+      <h2>Test your first TailRemote connection over Tailscale</h2>
+      <span class="credit">Getting started · 3 min read</span>
+    </div>
+  </a></div>
+  </aside>
 </main>
 <footer>
   <a class="brand" href="/"><img alt="" src="/assets/mark.webp" width="36" height="36">TailRove</a>

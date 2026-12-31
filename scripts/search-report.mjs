@@ -70,8 +70,44 @@ export function report(csv) {
   );
   return out.join('\n');
 }
+
+// One known page, language and query group per row. Do not sum overlapping
+// dimensions or assume that unreported search queries have no impressions.
+export function segments(csv) {
+  const [header,...lines]=csv.trim().split(/\r?\n/);
+  assert.equal(header,'start,end,path,language,query_group,google_impressions,google_clicks,google_ai_impressions,bing_ai_citations');
+  assert.ok(lines.length,'Add a segment');
+  const rows=lines.map(line=>{
+    const [start,end,path,language,group,...values]=line.split(',');
+    assert.equal(values.length,4);
+    assert.match(path,/^\/(?:[a-z0-9-]+\/)*$/);
+    assert.match(language,/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/);
+    assert.match(group,/^(all|tailrove|tailremote|other)$/);
+    const days=date(end)-date(start)+1;
+    assert.ok(days>0);
+    return {start,end,days,key:[path,language,group].join(' · '),values:values.map(count)};
+  }).sort((a,b)=>a.key.localeCompare(b.key)||a.start.localeCompare(b.start));
+  const prior=new Map();
+  const out=[
+    '# Visibility by landing page',
+    '',
+    '| Page · language · query group | Period | Google web | Change | Clicks | Google AI | Change | Bing citations | Change |',
+    '|---|---|---:|---:|---:|---:|---:|---:|---:|',
+  ];
+  for (const row of rows) {
+    const last=prior.get(row.key);
+    if(last) assert.ok(row.start>last.end,'Overlapping periods for '+row.key);
+    const previous=last && last.days===row.days && date(row.start)===date(last.end)+1 ? last.values : [];
+    const [web,clicks,ai,bing]=row.values;
+    out.push('| '+[row.key,row.start+' to '+row.end,web,change(web,previous[0]),clicks,ai,change(ai,previous[2]),bing,change(bing,previous[3])].map(shown).join(' | ')+' |');
+    prior.set(row.key,row);
+  }
+  return out.concat('','A dash means unknown. Compare each segment with itself. Do not add query groups, AI impressions or citations to web totals.').join('\n');
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const path = process.argv[2];
+  const grouped = process.argv[2] === '--segments';
+  const path = process.argv[grouped ? 3 : 2];
   assert.ok(path, 'Pass the private aggregate CSV path');
-  console.log(report(readFileSync(path, 'utf8')));
+  console.log((grouped ? segments : report)(readFileSync(path, 'utf8')));
 }

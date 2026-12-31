@@ -15,7 +15,13 @@ The viewer supports keyboard capture, text and link sharing, audio, multiple mon
 - [Setup](https://tailrove.com/setup/): Instructions in eight languages. Videos have English narration and captions.
 - [Remote desktop guides](https://tailrove.com/guides/): Connections, virtual displays, dual monitors, audio and keyboard capture.
 - [Compare viewers](https://tailrove.com/compare/): Documented differences in host requirements and workflows.
-- [TailRove blog](https://tailrove.com/blog/): First connections and playback research. [RSS](https://tailrove.com/blog/feed.xml).
+- [TailRove blog](https://tailrove.com/blog/): Technical articles on remote access, keyboard capture, displays, audio and playback diagnostics. [RSS](https://tailrove.com/blog/feed.xml).
+- [TailRove vs. TailRemote browser](https://tailrove.com/compare/tailremote-browser/): Same server, different viewers. Compare installation, input and display controls.
+- [TailRove vs. Apple Screen Sharing](https://tailrove.com/compare/apple-screen-sharing/): Standard and High Performance modes, host visibility and display limits.
+- [LAN vs. Tailscale](https://tailrove.com/blog/lan-vs-tailscale/): 20 same-network sessions with one and two displays. Compare direct Tailscale with LAN. See [30 stream measurements](https://tailrove.com/blog/lan-vs-tailscale/runs.csv).
+- [Jump Desktop vs. TailRove](https://tailrove.com/compare/jump-desktop/): Physical and virtual screens, plan requirements and reconnection.
+- [Troubleshoot a connection](https://tailrove.com/blog/tailremote-connection-troubleshooting/): Distinguish discovery, address, pairing, video and control failures.
+- [Transfer files between Macs](https://tailrove.com/blog/remote-file-transfer/): Opt-in, transfer routes, Finder, screenshots and safe retries.
 - [Playback experiments](https://tailrove.com/blog/playback-buffer/): Synthetic scheduling results are separate from historical compatibility checks. Neither tested route sustained 120 FPS.
 - [Long-form reference](https://tailrove.com/llms-full.txt): English guides, articles and tutorial transcripts.
 
@@ -90,9 +96,11 @@ For a new connection, start with [setup on both Macs](https://tailrove.com/setup
 
 ### How do I switch from the browser?
 
-Finish any file transfers and close the browser session. Open Quick Connect and enter the same Tailscale HTTPS address. For a trusted LAN, use the saved computer’s pairing window instead. Keep any link containing a passcode private.
+Finish file transfers and disconnect the browser viewer. Leave TailRemote Server running. If your bookmark uses Tailscale HTTPS, copy the server address including its port into [Quick Connect](https://tailrove.com/watch/quick-connect/). Remove any page fragment. Check the name and choose Save Computer if you want to reconnect from the sidebar.
 
-Save the computer in Discover. Open it again from the sidebar and check the route in the toolbar. [Follow the browser migration](https://tailrove.com/blog/from-browser-to-tailrove/) if a saved bookmark no longer connects.
+For a Direct Network link on a trusted LAN, open Discover and double-click the verified host. Use the [pairing window](https://tailrove.com/watch/lan-pairing/) only when the displayed address and port match the server. A pairing link contains a secret. Direct Network sends the passcode over plain HTTP.
+
+Check the video route in the toolbar. If a saved address fails, [check the last successful step](https://tailrove.com/blog/tailremote-connection-troubleshooting/). To go back, disconnect TailRove and reopen your browser bookmark. [Compare both viewers](https://tailrove.com/compare/tailremote-browser/).
 
 ### When is a native viewer useful?
 
@@ -140,7 +148,7 @@ On your own trusted LAN, [optional pairing](https://tailrove.com/watch/lan-pairi
 
 Confirm that the host is awake and TailRemote Server is listening. A Tailscale peer alone will not appear in Discover. Check the server address, certificate and network permissions before retrying. Keep certificate verification enabled.
 
-If video starts and stops, [inspect the session](https://tailrove.com/watch/connection-details/) before changing quality. A low frame count on an idle desktop is normal.
+If video starts and stops, [inspect the session](https://tailrove.com/watch/connection-details/) before changing quality. A low frame count on an idle desktop is normal. During motion, [compare frame gaps on LAN and Tailscale](https://tailrove.com/blog/lan-vs-tailscale/#measurements).
 
 ## [Use two remote Mac displays](https://tailrove.com/multi-monitor-remote-desktop/)
 
@@ -210,7 +218,7 @@ Press Control-Option-Shift-G or click the keyboard in TailRove to send system sh
 
 On the viewing Mac, grant TailRove the requested input permission in Privacy & Security. Look for Device Control and Data Access or Accessibility, depending on macOS. The server’s permission on the remote Mac is separate.
 
-Enable capture and hold Command while tapping Tab. The app switcher should appear on the remote desktop. Release Command to choose the app. [See the shortcut demonstration](https://tailrove.com/watch/keyboard-shortcuts/).
+Enable capture and hold Command while tapping Tab. The app switcher should appear on the remote desktop. Release Command to choose the app. [See the shortcut demonstration](https://tailrove.com/watch/keyboard-shortcuts/) or [verify capture after switching from the browser](https://tailrove.com/blog/from-browser-to-tailrove/#check).
 
 ### Switch back to local apps
 
@@ -230,11 +238,11 @@ Already running TailRemote Server? Use a browser for occasional access. Choose T
 
 The [TailRemote project](https://tailremote.com/apps) offers its browser viewer free of charge. For a quick connection from a computer where you cannot install software, use the [TailRemote browser viewer](https://tailremote.com/). TailRove is an independent, free Mac download. Both approaches can reach the same TailRemote host.
 
-Choose [TailRove](https://tailrove.com/tailremote-client/) for a saved Mac sidebar, system shortcut capture and separate full-screen windows. Start with [the browser migration checklist](https://tailrove.com/blog/from-browser-to-tailrove/) to keep your existing host.
+Choose [TailRove](https://tailrove.com/tailremote-client/) for a saved Mac sidebar, system shortcut capture and separate full-screen windows. Start with [the browser migration checklist](https://tailrove.com/tailremote-client/#switch) to keep your existing host. [Compare browser and Mac controls](https://tailrove.com/compare/tailremote-browser/).
 
 ### Apple Screen Sharing
 
-If both Macs already use Apple’s built-in Screen Sharing, try that first. [Apple’s High Performance mode](https://support.apple.com/guide/mac-help/mchl1883115d/mac) supports stereo audio and high frame rates on compatible hardware. Check Apple’s virtual display limits if you need a second screen. For an existing TailRemote host, TailRove avoids changing sharing systems.
+If both Macs already use Apple’s built-in Screen Sharing, try that first. [Apple’s High Performance mode](https://support.apple.com/guide/mac-help/mchl1883115d/mac) supports stereo audio and high frame rates on compatible hardware. Check Apple’s virtual display limits if you need a second screen. For an existing TailRemote host, TailRove avoids changing sharing systems. [Compare Apple’s modes with TailRove](https://tailrove.com/compare/apple-screen-sharing/).
 
 ### Screens 5
 
@@ -242,7 +250,7 @@ If both Macs already use Apple’s built-in Screen Sharing, try that first. [App
 
 ### Jump Desktop
 
-[Jump Desktop’s Fluid workflow](https://changelog.jumpdesktop.com/new-multi-monitor-experience-for-fluid-4aUVfq) lets you dedicate selected local monitors to remote screens. Jump documents [system shortcuts](https://docs.jumpdesktop.com/viewer/session/system-shortcuts/) and [remote audio](https://docs.jumpdesktop.com/viewer/session/audio/). Check [which plan covers your devices](https://jumpdesktop.com/pricing-plans.html). If your host already runs Fluid, use a compatible client. With TailRemote, choose Separate Windows in TailRove.
+[Jump Desktop’s Fluid workflow](https://changelog.jumpdesktop.com/new-multi-monitor-experience-for-fluid-4aUVfq) lets you dedicate selected local monitors to remote screens. Jump documents [system shortcuts](https://docs.jumpdesktop.com/viewer/session/system-shortcuts/) and [remote audio](https://docs.jumpdesktop.com/viewer/session/audio/). Check [which plan covers your devices](https://jumpdesktop.com/pricing-plans.html). If your host already runs Fluid, use a compatible client. With TailRemote, choose Separate Windows in TailRove. [Compare virtual display limits](https://tailrove.com/compare/jump-desktop/).
 
 ### AnyDesk
 
@@ -256,9 +264,21 @@ For an existing AnyDesk connection, [session controls](https://support.anydesk.c
 
 [RustDesk](https://rustdesk.com/docs/en/) offers a free open-source server and a paid professional server for people managing their own infrastructure. On Macs, review [RustDesk’s control and input permissions](https://rustdesk.com/docs/en/client/mac/). TailRove uses a separate TailRemote host on the Mac you control. It does not connect to RustDesk servers.
 
+### Chrome Remote Desktop
+
+For a one-time support call, [Chrome Remote Desktop](https://support.google.com/chrome/answer/1649523?hl=en) lets someone generate a single-use code and approve the person connecting. A support code grants broad control. Only share it with someone you trust. For occasional access to an existing TailRemote host, open the TailRemote browser viewer. For ongoing access from your own Mac, save the host in TailRove.
+
+### Parsec
+
+Need three screens from one host at the same time? [Parsec documents Add Screens](https://support.parsec.app/hc/en-us/articles/32381733729044-Multiple-Monitors-and-Virtual-Displays) for Teams and Warp, with per-screen quality settings. Adding a window for an existing monitor and creating a new virtual monitor are separate actions. For a Mac laptop with one built-in screen and one extra desktop, see [TailRove’s physical and virtual layout](https://tailrove.com/virtual-display/).
+
+### Splashtop
+
+If your company already manages Macs through Splashtop, ask which [multi-monitor views](https://www.splashtop.com/features/multi-monitor-remote-desktop) your plan includes. To create a display on the host, check the [Mac Virtual Display requirements](https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/43559930853275-Mac-Virtual-Display), including the Streamer version. TailRove requires a separate TailRemote Server installation. Check with the administrator before adding remote access software.
+
 ### Compare on the same task
 
-The [TailRove tour](https://tailrove.com/watch/product-tour/) shows the Mac workflow. Support for sound and special keys can vary with the host operating system, permissions and plan. Omitted features are unverified. Use the same pair of computers and network. Try switching apps, reading small text, playing speech and recovering after disconnecting. Check licensing for your use directly with each provider. See [what our playback test measures](https://tailrove.com/blog/playback-buffer/) before comparing numbers.
+TailRove publishes this guide using the linked providers’ documentation. The [TailRove tour](https://tailrove.com/watch/product-tour/) shows the Mac workflow. Support for sound and special keys can vary with the host operating system, permissions and plan. Omitted features are unverified. Use the same pair of computers and network. Try switching apps, reading small text, playing speech and recovering after disconnecting. Check licensing for your use directly with each provider. See [what our playback test measures](https://tailrove.com/blog/playback-buffer/) before comparing numbers.
 
 ## [Where can I use TailRove?](https://tailrove.com/platforms/)
 
@@ -282,161 +302,653 @@ There is no public TailRove installer for Windows yet. If your remote computer a
 
 Work on the Linux viewer is planned after Windows. No Linux package or release date is available. Follow the [TailRove blog](https://tailrove.com/blog/) for project news.
 
-## [From a TailRemote browser tab to a Mac window](https://tailrove.com/blog/from-browser-to-tailrove/)
+## [TailRove vs. the TailRemote browser viewer](https://tailrove.com/compare/tailremote-browser/)
 
-Already have a TailRemote bookmark? You can keep the same host. Here’s how to switch viewers, check the route and send Command-Tab to the right Mac.
+Both viewers use the same TailRemote Server. Use the browser for occasional access. Choose TailRove for windowed shortcut capture and separate Mac windows for remote displays.
 
-### Start with the address that works
+### At a glance
 
-Open your existing bookmark on a trusted computer. Confirm the desktop belongs to the Mac you expect. A Tailscale HTTPS address can go into Quick Connect. A Direct Network link can contain a passcode. Treat it like a password and keep it out of shared notes.
+Installation — TailRemote in a browser: Open the server URL on a trusted device. No viewer installation. TailRove for Mac: Install the free app on an Apple silicon Mac with macOS 14 or later.
 
-Finish any transfers and close your browser session. If another viewer is connected, check who is using the machine before taking over. Leave TailRemote Server running.
+Session setup — TailRemote in a browser: Use the server’s HTTPS URL or its Direct Network link on a trusted network. TailRove for Mac: Paste the HTTPS address into Quick Connect. Use the pairing window for Direct Network.
 
-### Make your first connection repeatable
+System shortcuts — TailRemote in a browser: Full-screen keyboard locking depends on browser support, permissions and the operating system. TailRove for Mac: Use Control-Option-Shift-G in a window or full screen. The viewing Mac must allow capture.
 
-Install [TailRove on the Mac in front of you](https://tailrove.com/#install). Open Discover, find the remote Mac and choose Save as Computer from the three-dot menu. If the list is empty, try [Quick Connect](https://tailrove.com/watch/quick-connect/) with the server’s Tailscale address.
+Displays — TailRemote in a browser: Use the browser’s Displays menu to manage supported virtual displays. TailRove for Mac: View one desktop, combine displays or open a window per display. Add one virtual display on a compatible Mac.
 
-On a trusted private LAN, select the saved computer and choose Options → Pair with LAN. Match the IP address and port before pasting the Direct Network link or entering the passcode. Pairing uses unencrypted HTTP. On a shared network, use [Tailscale Only](https://tailrove.com/tailscale-remote-desktop/) instead.
+Audio — TailRemote in a browser: The host can stream system sound to the browser. TailRove for Mac: Play the stream locally. To mute the remote output with Grab Audio, also run the approved TailRove companion.
 
-### Give the connection a two-minute test
+Cost — TailRemote in a browser: Free browser viewer. TailRove for Mac: Free, open-source Mac viewer. Both options need an accessible host.
 
-Open a blank document remotely. Type a line. Click the toolbar keyboard and try Command-Tab. If the local app switcher appears, check [input permission and capture](https://tailrove.com/remote-desktop-keyboard/). Turn capture off again.
+### What worked on the same Mac
 
-Disconnect and double-click your saved Mac. Check the LAN or Tail badge. Now try a second display or audio, one change at a time. The browser remains available if you need to isolate a connection problem.
+We opened the official browser viewer through the Tailscale HTTPS address on TailRemote Server 2.5.1. It showed the same moving pattern used in [our two-Mac test](https://tailrove.com/blog/lan-vs-tailscale/#measurements). We kept sound off. When we closed the tab, the server reported zero sessions.
 
-## [Your first TailRemote connection, before leaving home](https://tailrove.com/blog/first-tailremote-connection/)
+The server reported 3456 × 2234 for the browser. Our TailRove 1.10.3 test program received 1920 × 1242. That difference alone makes a speed comparison misleading. We did not measure the browser’s frame timing, media route or shortcut behavior.
 
-A working connection on home Wi-Fi tells you little about tomorrow’s office connection. Test both paths while you can still reach the other Mac.
+### Switch viewers without replacing the host
 
-### Make the host easy to identify
+Finish any transfers, then disconnect the browser viewer. Keep TailRemote Server running. For a Tailscale connection, enter the same HTTPS address and port in [Quick Connect](https://tailrove.com/watch/quick-connect/). Save the computer only if you want a persistent entry.
 
-Start [TailRemote Server](https://tailremote.com/) on the Mac that stays home. Grant Screen Recording and Accessibility there. Note its name and Tailscale HTTPS address privately. Check that it stays awake and connected.
+A Direct Network link can contain a passcode. Use the [pairing instructions](https://tailrove.com/tailremote-client/#switch) on a trusted LAN. Direct Network sends setup and passcodes over plain HTTP. If you need encrypted setup, use the Tailscale HTTPS address.
 
-On the Mac you take with you, [install TailRove](https://tailrove.com/setup/). Allow Local Network access for discovery. Save the host. Confirm that you can see its screen and move a window. Seeing the picture alone does not test input.
+The switch is reversible. Disconnect TailRove and open the original browser bookmark. If another viewer appears connected, check who is using the Mac before taking over.
 
-### Rehearse the trip
+### Check where Command-Tab goes
 
-Connect both Macs to your Tailscale network. With permission, move the viewing Mac to a different network, such as a personal hotspot. Choose Use Tailscale Only. Open the saved host and look for Tail in the toolbar.
+Open different applications on the two Macs. In the browser, try Command-Tab in a tab and again in full screen. The [TailRemote changelog](https://tailremote.com/changelog) describes full-screen shortcut locking. Check the switcher on your own browser and macOS version.
 
-If Discover is empty, try the HTTPS address in Quick Connect. Check that the server is reachable and the network allows the connection. A gray dot can also mean the first check is still running.
+In TailRove, activate capture while the viewer is windowed. Keep the pointer over the remote desktop and repeat the shortcut. Then move outside the window to verify that local shortcuts resume. The [keyboard walkthrough](https://tailrove.com/blog/from-browser-to-tailrove/) covers approval and recovery.
 
-### Before you close the lid
+### Test a second screen and remote sound
 
-Disconnect and reconnect once. Confirm the host you plan to leave behind stays awake under the conditions you expect. Do not assume a closed laptop lid, a reboot or a locked disk will leave the same desktop available.
+A virtual display alone is a weak reason to switch. [TailRemote documents browser-based virtual display creation](https://tailremote.com/docs). The decision is how you want to arrange and control the desktops.
 
-For the reverse trip, follow the same test with the office Mac as the host. Check workplace policy before enabling remote access. [Troubleshoot a dropped connection](https://tailrove.com/watch/reconnect/).
+For two local monitors, try [Separate Windows](https://tailrove.com/blog/macbook-two-monitors/) and move each viewer to its own monitor. Test window movement independently. Cross-display dragging needs permissions on a second copy of TailRove on the remote Mac.
 
-## [A Mac mini without a monitor](https://tailrove.com/blog/headless-mac-mini/)
+If you need audio only at the viewing end, check [Grab Audio requirements](https://tailrove.com/remote-desktop-audio/#grab). Hearing a stream locally does not establish that the speakers at the host are silent.
 
-A Mac mini can respond on the network without offering a screen to share. Test a headless TailRemote desktop before putting the Mac in a home rack.
+### Scope and sources
 
-### Keep a way back in
+TailRove publishes this comparison. It covers the [free browser viewer](https://tailremote.com/) and [TailRove 1.10.3](https://github.com/TailRove/TailRove/tree/v1.10.3). Browser features can change with the host release. A control listed in current documentation may be absent on an older installation.
 
-While a monitor and keyboard are still available, set up the host, grant permissions and confirm access from a second Mac. Keep local recovery available during the test. Remote access cannot replace a required local unlock.
+The procedures above let you compare behavior. They do not establish a speed advantage for either viewer. For network tests, [check the actual media route](https://tailrove.com/blog/lan-vs-tailscale/) before comparing results.
 
-In a [home datacenter](https://tailrove.com/blog/manage-multiple-macs/), give the Mac a recognizable name. Save its Tailscale address privately. Keep Direct Network pairing off shared networks.
+## [TailRove vs. Apple Screen Sharing](https://tailrove.com/compare/apple-screen-sharing/)
 
-### Test without the monitor
+Start with Screen Sharing if both Macs already use Apple’s built-in service. Choose TailRove to keep TailRemote Server and extend a physical desktop with a virtual second screen.
 
-Disconnect the monitor, then reconnect from TailRove. If the server reports no display, the viewer can ask to create a 1920 × 1080 virtual desktop. Approve it once. If the request fails, reconnect and inspect Displays before retrying.
+### At a glance
 
-Open a normal window, type a line and disconnect. This initial headless desktop stays available after disconnect. Reconnect to check it. A [temporary second display](https://tailrove.com/virtual-display/) next to a physical screen behaves differently.
+Host — Apple Screen Sharing: Enable Screen Sharing on the remote Mac and authorize access. TailRove for Mac: Run TailRemote Server. A Screen Sharing address alone cannot start a TailRove session.
 
-### Separate reachability from video
+Cost — Apple Screen Sharing: Included with macOS. High Performance has hardware and network requirements. TailRove for Mac: The Mac viewer is free. You supply the host and network access.
 
-If the host disappears, check power, sleep and the network first. If the server responds but sends no picture, check display availability and screen permission locally. A picture with no input points to Accessibility or the viewer’s input checks.
+Display model — Apple Screen Sharing: Standard adapts to the connection. High Performance offers one or two virtual displays. TailRove for Mac: Keep physical displays in use. Add one virtual display and view the desktops together or separately.
 
-TailRemote Server provides one virtual display. Plan for a single virtual desktop on this headless setup. See [connection help](https://tailrove.com/support/#connect).
+Local visibility — Apple Screen Sharing: High Performance blanks connected hardware displays when you sign in as the current user. TailRove for Mac: Assume the physical screen remains visible. A virtual display does not establish privacy.
 
-## [Connect to your office Mac from home](https://tailrove.com/blog/office-mac-from-home/)
+Audio — Apple Screen Sharing: High Performance supports stereo audio. TailRove for Mac: Receive WebRTC audio. Muting the host output separately requires the approved companion.
 
-Start by confirming that your employer allows remote access from your home Mac. Then check the connection, clipboard and sound before opening work documents.
+Network — Apple Screen Sharing: High Performance requires low latency and adequate bandwidth between both Macs. TailRove for Mac: Use Tailscale HTTPS or a trusted local network. Check the selected video route during the session.
 
-### Before leaving the office
+### Separate Standard from High Performance
 
-Ask which remote software, devices and network paths your workplace permits. Use the approved route. If it permits TailRemote Server and Tailscale, [set up the two Macs](https://tailrove.com/setup/) and test your work account before leaving.
+Apple’s [Screen Sharing options](https://support.apple.com/guide/mac-help/mchl1883115d/mac) describe two different modes. Standard adapts resolution and frame rate to the network. High Performance requires Apple silicon and macOS 14 or later on both Macs.
 
-Avoid sharing a Direct Network link with colleagues. It contains a passcode. Confirm who can see the physical display and hear the speakers. A remote connection alone does not promise privacy.
+Apple specifies 75 Mbps for one 4K display and recommends a wired connection for High Performance. Check its network requirements before testing. A result from Standard cannot establish what High Performance would deliver.
 
-### Keep work on the right Mac
+### Decide which screens should stay active
 
-Choose Use Tailscale Only on a shared network. Check the host identity and Tail badge before opening files. Review [clipboard directions](https://tailrove.com/watch/shared-clipboard/) and leave file sharing off unless approved.
+For a private session, Apple documents hardware blanking in High Performance when you sign in as the user already logged in. This also prevents someone at the host from using that Mac during the session. Check the signed-in user and mode before relying on blanking.
 
-Open a blank document and check where Command-Tab goes. If switching between home and work apps is awkward, require a click to resume [keyboard capture](https://tailrove.com/remote-desktop-keyboard/).
+If you need one physical screen plus a separate desktop, choose [Separate Windows in TailRove](https://tailrove.com/blog/macbook-two-monitors/). On a Mac with one screen, the viewer can create a second virtual desktop. The remote Mac keeps its physical display. Verify both window positions after reconnecting.
 
-### End the work session
+If you need two virtual displays, use Apple’s supported High Performance configuration. TailRove supports one virtual display. Selecting two viewer windows does not raise that limit.
 
-Save your work and follow your workplace’s lock procedure. Disconnect explicitly. Hiding remote windows leaves the connection running. If you enabled [Grab Audio](https://tailrove.com/watch/grab-audio/), check where sound will play when the session ends.
+### Compare on the same two Macs
 
-## [Managing several Macs in a home datacenter](https://tailrove.com/blog/manage-multiple-macs/)
+In [Apple Screen Sharing](https://support.apple.com/guide/mac-help/mh14066/mac), connect to the authorized host, record the mode and choose the display count where offered. Check the physical screen, open a document and listen to a short clip. Disconnect before changing viewers.
 
-When several Macs offer the same service, start by making the machines easy to tell apart. Then test discovery, saved addresses and recovery separately.
+Connect to the same Mac through [TailRemote Server](https://tailrove.com/setup/). Match the delivered pixel dimensions as closely as possible. Repeat the document, keyboard and audio checks. Record any mismatched resolution or display type before comparing motion.
 
-### Give each Mac a role
+Test recovery by disconnecting normally and opening the session again. In TailRove, restoring the viewer layout and [restoring application windows](https://tailrove.com/watch/restore-workspace/) are separate features.
 
-Use distinct names for your build machine, media Mac and test host. Run TailRemote Server on each Mac you intend to control. Save the computers in Discover and [pin frequently used Macs](https://tailrove.com/watch/saved-macs/). Open a second viewer window with Command-N.
+### Scope and sources
 
-A green dot reports a response. It cannot tell you who is working on the machine. Check for active sessions before taking control.
+Our test Mac was not listening for Screen Sharing. We left its sharing settings unchanged. We did not test an Apple session, host blanking or audio on that Mac.
 
-### After a network change
+TailRove publishes this guide. It compares Apple’s documented modes with the [TailRove 1.10.3 display controls](https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#multiple-monitors). It does not rank throughput or latency. A frame-rate target and an observed presentation rate measure different things.
 
-If a Mac reappears at a different address, compare its saved details with the server. A matching device ID can help recognize the machine. It does not authorize a new address. Never paste a pairing link into public troubleshooting notes.
+## [TailRove vs. Jump Desktop for multiple monitors](https://tailrove.com/compare/jump-desktop/)
 
-Use [separate preferences](https://tailrove.com/watch/per-mac-settings/) for a text-heavy build host and a media computer. Test any [Wake on LAN](https://tailrove.com/watch/wake-on-lan/) setup while you can still reach the rack.
+Two monitors on your desk may need only one virtual display. Count the usable screens on the remote Mac before you choose a viewer or pay for a plan.
 
-### Recover one host at a time
+### At a glance
 
-If all machines disappear together, check the viewer network first. If only one disappears, check power and the server on that Mac. For a reachable Mac with no display, see [headless startup](https://tailrove.com/blog/headless-mac-mini/).
+Host software — Jump Desktop with Fluid: Jump Desktop Connect 10 or later for these Fluid controls. TailRove for Mac: TailRemote Server on the Mac you control.
 
-## [Use a MacBook as a two-monitor remote workstation](https://tailrove.com/blog/macbook-two-monitors/)
+Physical monitors — Jump Desktop with Fluid: Host Displays shows the existing screens in separate windows. TailRove for Mac: Switch displays, combine them in one viewer or open separate windows.
 
-A MacBook at your desk can put one remote desktop on each connected monitor. The host can supply its built-in screen plus a virtual second display.
+Virtual displays — Jump Desktop with Fluid: One on all plans. Two to four require Teams Enterprise. Intel Mac hosts support up to three. TailRove for Mac: Add one virtual display to a compatible host. Combine it with a physical display.
 
-### Check the desk first
+Resolution — Jump Desktop with Fluid: Use a fixed layout or match the local screens. Matched Virtual Displays disables Retina when matching multiple screens. TailRove for Mac: Choose a virtual resolution or match the local monitor in full screen. Physical display resolution can stay unchanged.
 
-Confirm that macOS can extend your local desktop across both monitors. Mirrored screens show the same picture. If you cannot move a local window from one monitor to the other, fix the local arrangement first.
+Disconnect — Jump Desktop with Fluid: Keep After Disconnect can retain the virtual screens, subject to host policy. TailRove for Mac: A temporary second screen closes. The initial desktop on a headless Mac can stay available.
 
-Connect in Single and open Displays. If the remote Mac has only a built-in screen, [add one virtual display](https://tailrove.com/watch/virtual-display/). If two remote desktops already exist, select those instead.
+Viewer cost — Jump Desktop with Fluid: Individual Mac viewer sold as a one-time purchase. Check plan requirements for multiple virtual displays. TailRove for Mac: Free and open source. Advanced window restoration needs the optional helper in TailRove on the host.
 
-### Put each window where it belongs
+### One laptop at home, two monitors at work
 
-Choose [Separate Windows](https://tailrove.com/watch/multiple-monitors/). Move a viewer to each local screen and enter full screen. Use Match local monitor for the virtual screen when its size differs. Check the resolution of each selected display.
+If the remote MacBook already reports a built-in display, one extra desktop gives you two. In TailRove, add a virtual display, choose [Separate Windows](https://tailrove.com/blog/macbook-two-monitors/) and move the two viewers to different monitors. Check text size on each before entering full screen.
 
-If text looks soft, inspect the delivered pixels. The option to optimize multiple displays for motion can lower stream resolution without changing the host desktop.
+In Jump Desktop, first decide whether you want the existing host displays or a new virtual layout. The [Fluid display menu](https://docs.jumpdesktop.com/viewer/virtual-displays/windows-mac/) offers separate presets. Matching a pair of local monitors creates two virtual screens and requires the appropriate plan.
 
-### Pack up the MacBook
+### What if the host has no monitor?
 
-Enable Remember display layout. Return to Single when working from the laptop screen. Keeping the virtual display until disconnect lets you return to it in the same session. [Restoring app windows](https://tailrove.com/watch/restore-workspace/) after a reconnect needs the companion and host permissions.
+With zero physical screens, a single virtual desktop gives you one independent workspace. Two local windows looking at that desktop still share the same content. For two independent virtual screens, review the Jump Desktop Enterprise option.
 
-## [When does a smoother remote desktop feel slower?](https://tailrove.com/blog/playback-buffer/)
+For one remote workspace, [TailRove’s headless setup](https://tailrove.com/blog/headless-mac-mini/) explains how to prepare a Mac mini and test reconnection before removing the monitor.
 
-In our 60 FPS simulation, Smooth cut the longest gap between frames from 57 to 24 ms. It added 36 ms of waiting per frame on average.
+### Check what survives a disconnect
 
-### What changed at 60 frames per second?
+Put a document on the second display and disconnect. Inspect what remains on the host, then reconnect. A persistent display, a restored viewer layout and an application window returning to its previous position are three different outcomes.
 
-We delayed six arrivals by 40 ms in a simulated 30-second video. Interactive left a longest scheduled interval of 56.67 ms. Smooth reduced that interval to 23.67 ms and added 35.64 ms of average waiting time.
+Jump Desktop offers a setting to retain virtual displays. In TailRove, [workspace restoration](https://tailrove.com/watch/restore-workspace/) can return supported windows to a recreated display. Check permissions on the remote Mac before relying on that behavior.
 
-Balanced scheduled a longest interval of 55.67 ms with 12.31 ms of mean added wait. When the interruptions reached 150 ms, all three modes still had six gaps longer than two frames. These are scheduling intervals, not measured input latency or delivered FPS.
+### Scope and sources
 
-### Repeat the simulation
+TailRove publishes this documentation comparison. It covers [TailRove 1.10.3](https://github.com/TailRove/TailRove/tree/v1.10.3) and [Jump Desktop’s Fluid display options](https://docs.jumpdesktop.com/viewer/virtual-displays/windows-mac/). Check [current plans](https://jumpdesktop.com/pricing-plans.html) before purchasing. We did not run a Jump Desktop session. Our test Mac had no standard installation of Jump Desktop Connect.
 
-The test used [TailRove 1.10.3 frame scheduling](https://github.com/TailRove/TailRove/blob/v1.10.3/Packages/TailRoveCore/Sources/TailRoveCore/Media.swift#L63), Apple M5 Pro, macOS 27.0.1 and optimized Swift 6.4.4. We simulated 60 and 120 source FPS, three modes and delays of 0, 40 and 150 ms. No network, decoder, audio or display participated.
+## [LAN vs. Tailscale for Mac remote desktop](https://tailrove.com/blog/lan-vs-tailscale/)
 
-Append the [Swift simulation](https://tailrove.com/blog/playback-buffer/simulation.swift.txt) to the definitions from PlaybackMode up to, but excluding, FrameIntervals in that source. Compile as main.swift with swiftc -O. Delays occur at seconds 2, 7, 12, 17, 22 and 27. Jitter is fixed at 6 ms and arrivals stay at least 1 ms apart.
+We measured 20 sessions between two Macs. Both routes averaged about 60 FPS on one screen. Both also had gaps long enough to interrupt motion.
 
-Read the [18 test results](https://tailrove.com/blog/playback-buffer/results.csv). The mean includes the first wait. The longest interval excludes startup. Every timestamp advanced across all 48,600 scheduled frames.
+### What we saw on the same network
 
-### What happened on real Macs?
+On a trusted network, try LAN first and check the gaps during motion. If access rules require Tailscale, our results give little reason to change them for smoother video.
 
-In earlier Mac-to-Mac compatibility checks, one and two displays worked over both LAN and Tailscale. Separate checks received 3456 × 2234 video in H.264 SDR and HEVC HDR10 on both routes. Neither route sustained 120 FPS in our [earlier testing](https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#L446).
+Every single-display run had a gap longer than 160 ms between decoded frames. At 60 FPS that covers more than nine frame intervals. A burst of frames can bring the average back up without making the pause disappear.
 
-Those checks used different sessions and workloads. They cannot establish which route or viewer is faster. A requested frame rate is an upper limit.
+We took the longest gap in each run. The median of those five gaps was **171.5 ms on LAN** and **177.0 ms on direct Tailscale**. The ranges overlap. The longest single gap across those ten runs was 304.1 ms on Tailscale. Those results give us no clear winner for smoothness.
 
-### Measure your own connection
+With two streams, the physical display recorded a median of **13 WebRTC freezes on LAN** and **16 on Tailscale** per 30 seconds. The virtual display recorded 14 and 11. WebRTC counted at least one freeze on every stream and zero dropped frames.
 
-Use [Connection details](https://tailrove.com/watch/connection-details/) → Diagnostics and benchmark. Repeat the same 30-second motion sequence at least five times per route after warmup. Hold resolution, display count, refresh rate, codec and sound constant. Document retries and whether Tailscale used a relay.
+We measured when decoded frames reached the viewer, before final presentation. These gaps cannot tell us exactly how long the screen froze or what caused the pause. The [playback simulation](https://tailrove.com/blog/playback-buffer/) isolates what buffering can change.
 
-Compare displayed FPS, decoded FPS, freezes, network round trip and traffic per display. Start with Interactive for typing. Try Smooth for uneven video without sound. Grouped audio and video let WebRTC handle sync, which can change the effect of your [playback choice](https://tailrove.com/watch/playback-modes/).
+Single display (1920 × 1242 pixels). LAN / direct Tailscale, median [minimum–maximum] of five runs. Longest gap (ms) 171.5 [167.6–224.5] / 177.0 [167.5–304.1]. 95th percentile gap (ms) 20.3 [19.9–34.1] / 20.5 [19.7–23.5]. Displayed FPS 60.4 [60.3–60.8] / 60.6 [60.3–60.8]. Decoded FPS 60.4 [60.3–60.8] / 60.7 [60.3–60.9]. Decode per frame (ms) 2.13 [2.05–2.23] / 2.17 [2.07–2.18]. Median RTT (ms) 8 [8–32] / 9 [9–22]. 95th percentile RTT (ms) 135 [121–154] / 148 [109–157]. Traffic (Mbps) 6.81 [6.71–6.83] / 6.85 [6.80–6.85]. WebRTC freezes 4 [3–10] / 6 [1–9].
+
+Dual · physical (1920 × 1242 pixels). LAN / direct Tailscale, median [minimum–maximum] of five runs. Longest gap (ms) 175.1 [172.7–271.4] / 175.1 [174.6–191.4]. 95th percentile gap (ms) 21.5 [21.4–22.3] / 21.8 [21.4–22.2]. Displayed FPS 64.1 [63.7–64.3] / 64.5 [63.9–64.7]. Decoded FPS 64.1 [63.7–64.4] / 64.5 [63.9–64.7]. Decode per frame (ms) 2.15 [2.01–2.31] / 2.23 [2.08–2.33]. Median RTT (ms) 10 [10–13] / 10 [9–13]. 95th percentile RTT (ms) 137 [94–153] / 145 [128–161]. Traffic (Mbps) 7.03 [7.02–7.07] / 7.05 [7.02–7.10]. WebRTC freezes 13 [12–16] / 16 [11–18].
+
+Dual · virtual (1920 × 1242 pixels). LAN / direct Tailscale, median [minimum–maximum] of five runs. Longest gap (ms) 177.0 [173.5–179.4] / 177.6 [173.9–186.9]. 95th percentile gap (ms) 23.0 [22.9–24.0] / 23.3 [22.9–23.5]. Displayed FPS 59.9 [59.7–60.0] / 60.1 [59.8–60.2]. Decoded FPS 59.9 [59.7–60.0] / 60.1 [59.8–60.2]. Decode per frame (ms) 2.19 [2.04–2.37] / 2.29 [2.13–2.43]. Median RTT (ms) 12 [10–12] / 10 [8–12]. 95th percentile RTT (ms) 154 [115–167] / 134 [93–155]. Traffic (Mbps) 8.16 [6.96–8.19] / 8.21 [8.18–8.24]. WebRTC freezes 14 [12–18] / 11 [8–15].
+
+### Why 60 FPS can still look uneven
+
+In runs 101 and 102, we tested Interactive mode for 30 seconds on each route. We logged every decoded-frame gap over 80 ms. Both runs had **57 gaps**. The median interval between the start of one gap and the next was 521 ms on LAN and 522 ms on Tailscale.
+
+After a gap, the next five frame intervals took a median of **44.33 ms on LAN** and **44.84 ms on Tailscale**. Five evenly spaced intervals at 60 FPS would take 83.33 ms. Faster delivery after the gap kept the averages at 60.05 and 59.98 decoded FPS.
+
+We also pinged the host’s LAN address every 100 ms during both runs. Median ping during gaps rose to 45.8 ms on LAN and 42.3 ms on Tailscale, compared with 7.8 and 7.9 ms outside gaps. Local scheduling can shift the estimated ping times. The overlap alone cannot isolate Wi-Fi, the network equipment or either Mac.
+
+These two runs polled statistics every 50 ms and are separate from the comparison table. Neither recorded a WebRTC freeze. The 80 ms cutoff is our own. In the [timing CSV](https://tailrove.com/blog/lan-vs-tailscale/timing.csv), a blank means the measurement was unavailable. The last Tailscale gap ended too late to observe five more intervals.
+
+### Did the measurements cause the pauses?
+
+To check whether the pings mattered, we removed them and ran two more 30-second LAN sessions. Run 103 used Interactive. Run 104 used Smooth. Median spacing was 518 ms with Interactive and 522 ms with Smooth. Smooth still showed interruptions.
+
+We saw different packet loss in the two runs. Each mode had only one sample here, and the test program supplied a fixed 6 ms jitter value to the render meter. These runs cannot establish which playback mode works better. Try the [controlled buffer simulation](https://tailrove.com/blog/playback-buffer/#result) for that narrower question.
+
+### How we measured it
+
+On December 31, 2026, we used an M4 Pro Mac with macOS 27.2.1 and TailRemote Server 2.5.1. The viewing Mac had an M5 Pro and macOS 27.0.1. A test program used [TailRove 1.10.3’s receiver and renderer](https://github.com/TailRove/TailRove/tree/v1.10.3/Sources) with WebRTC M158. The toolbar, Discovery and automatic profile selection were outside the test.
+
+The host moved 18 rows of ten colored blocks across the screen. Adjacent rows moved in opposite directions, crossing in four, five or six seconds. The animation continued between trials. Each stream had its own 640 × 414 point AVFoundation view. We requested H.264 SDR, a 1920-pixel long edge, Interactive playback, 60 FPS and 15 Mbps per stream. Audio was off.
+
+Each fresh connection warmed up for six seconds. We alternated LAN and Tailscale, starting with LAN for one screen and Tailscale for two. Tailscale reported a direct peer at each check, approximately every three seconds. Both Macs used Wi-Fi on the same network. We did not test a relay or an internet connection between locations.
+
+One early connection failed the route check before sampling. We allowed up to three seconds to confirm the route before starting subsequent runs. An earlier follow-up attempt ended before video started and contributed no data. We kept only stable paths and fixed video dimensions. Motion started at different phases. Other activity on the Macs was not controlled.
+
+The [per-stream CSV](https://tailrove.com/blog/lan-vs-tailscale/runs.csv) contains ten single-display rows and twenty rows from ten simultaneous sessions. Pane 1 was physical and pane 2 virtual. The physical panel reported 120 Hz and the virtual one reported 60 Hz. Compare like panes across routes.
+
+### How to read the data
+
+- **Decoded and displayed FPS** use WebRTC decoded frames and AVFoundation total frames minus drops over each timed interval. Counters can exceed the target briefly. They do not count unique source images or physical panel refreshes.
+- **Gap** measures the interval between decoded-frame callbacks. We timed every callback without copying pixels. The 95th percentile uses nearest rank within each run. The table reports the median of five run percentiles.
+- **Round-trip time (RTT)** uses 30 samples at about one-second intervals. Readings can repeat. Decode time divides total decoding time by the number of decoded frames in the interval.
+- **Traffic** uses bytes sent and received by the selected WebRTC connection. For two displays, add both streams within the same run before summarizing. This excludes HTTP and link overhead.
+- **Freezes** use changes in the [WebRTC freeze counter](https://www.w3.org/TR/webrtc-stats/#dom-rtcinboundrtpstreamstats-freezecount). The separate drop and queue-skip columns count different events. A gap can occur even with zero drops.
+
+### Which connection are you measuring?
+
+The address you enter starts the session. The video can follow a different path. For example, a Tailscale HTTPS connection can negotiate a local WebRTC stream. In that case the toolbar shows **LAN**.
+
+Click a measurement in [Connection details](https://tailrove.com/watch/connection-details/) and check both setup and media. Wait for the ellipsis beside the computer name to resolve. If the video badge stays the same between tests, you have not isolated a change of route.
+
+The **Tail** badge means the stream runs through Tailscale. It does not tell you whether the peers communicate directly. Check for a direct or relayed path in diagnostics when available. [Tailscale describes three connection types](https://tailscale.com/kb/1257/connection-types), including peer relays and DERP. A route can change mid-session.
+
+### Compare one change at a time
+
+Start with both Macs on the same trusted network. Use one remote display, a fixed quality profile and a repeatable clip stored on the host. Keep the viewer visible. Pause unrelated network traffic and leave audio in the same state for each run.
+
+1. On the saved Mac, allow direct media with HTTPS setup. Confirm **LAN** beside the host name. If the badge says Tail, record that outcome and check the [route settings](https://tailrove.com/tailscale-remote-desktop/#verify).
+2. Open **Diagnostics and benchmark**. Start a 30-second benchmark while the clip plays. Record the codec, delivered pixels, frame rates, round-trip time and bandwidth.
+3. Disconnect and choose **Options → Use Tailscale Only**. Confirm **Tail** and note whether the connection is direct or relayed. Play the same segment and repeat the measurement.
+4. Alternate the order until you have five complete runs per route. Repeat mixed or incomplete runs. Keep direct Tailscale results separate from relay results.
+
+You can allow local video while keeping setup on HTTPS. TailRemote Direct Network pairing sends setup and passcodes over plain HTTP. Only use it on a trusted LAN.
+
+### Read the numbers together
+
+- **RTT** measures a round trip on the media path. A 5 ms RTT does not mean a keystroke appears on screen in 5 ms. Capture, encoding, decoding and display timing add delay.
+- **FPS** in the toolbar counts decoded frames. Compare host, decoded and displayed rates during motion. When the host slows down, changing the network may have little effect.
+- **Delivery gap** measures time between incoming frame callbacks. Check the 95th percentile and maximum. A short pause can disappear in a 30-second average.
+- **Mbps** measures traffic on the active media path. At lower resolution or during still frames, a smaller number can be entirely normal.
+
+Use the median across comparable runs and keep the range. If the difference between routes is smaller than the variation within each route, repeat the test before changing your defaults.
+
+### Repeat with two displays
+
+Choose [Separate Windows](https://tailrove.com/blog/macbook-two-monitors/#place) and put motion on both screens. Record the delivered size for each stream. TailRove can reduce the video dimensions on large desktops. A smoother second run at a smaller frame size answers a different question.
+
+Compare each display’s frame rate separately. In our dual runs, we added the two streams’ traffic within each session. Median combined traffic was **15.18 Mbps on LAN** and **15.27 Mbps on Tailscale**. If your tool already combines streams, use that total once.
+
+If only the second stream slows down on both paths, repeat in Single. Check encoder load and rendering before changing the route. For uneven arrivals, compare [playback buffers](https://tailrove.com/blog/playback-buffer/) with the route held fixed.
+
+### Which route should you keep?
+
+On a trusted LAN, direct media is worth keeping if it consistently reduces delay or visible pauses at the same image quality. If both routes perform similarly, choose the connection policy that fits your network requirements.
+
+For a shared or unfamiliar network, use **Tailscale only**. A same-network measurement cannot predict an office-to-home connection. [Test from a second network](https://tailrove.com/blog/first-tailremote-connection/#outside) before relying on it.
+
+The method uses [TailRove 1.10.3 diagnostics](https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#video-performance). Check reports for identifying details before sharing any results.
+
+## [TailRemote won’t connect? Find the failing step](https://tailrove.com/blog/tailremote-connection-troubleshooting/)
+
+An empty Discover list, a rejected passcode and a black screen have different causes. Start with the last thing that worked on the remote Mac.
+
+### The Mac is missing from Discover
+
+First, check the Mac you want to control. Is it awake? Open TailRemote Server there. Copy its current Tailscale HTTPS address, including the port. A computer can be online in Tailscale while the server is closed.
+
+On the viewing Mac, paste that address into [Quick Connect](https://tailrove.com/watch/quick-connect/). If the desktop appears, the server and the viewer can already communicate. Save the address. You can investigate discovery without changing a working connection.
+
+For local discovery, check that TailRove has Local Network access in System Settings → Privacy & Security. On a guest network, devices may have internet access without being able to reach each other. If you use a managed network, ask its administrator which connections it allows.
+
+### The address fails in Quick Connect
+
+Open the same HTTPS address in the browser on the viewing Mac. If the server page also fails there, compare the entire address, especially the port, with the URL on the host. Check that both devices can reach each other through Tailscale.
+
+If the browser warns about the certificate, stop. Check the Tailscale hostname and the server’s HTTPS status. An IP address in place of the hostname can cause a name mismatch. The [Tailscale HTTPS guide](https://tailscale.com/docs/how-to/set-up-https-certificates) explains how certificates relate to device names.
+
+If the browser reaches the server, close any session you started there. Try the current address in Quick Connect again. When that works but a saved entry fails, compare its addresses in **Edit Computer** before changing any pairing.
+
+### The passcode worked yesterday
+
+On a trusted LAN, open **Options → Pair with LAN…**. Compare the address and port with the Direct Network link on the remote Mac. Paste that link in the pairing window only after both match. A new device at an old address must never receive the old passcode.
+
+TailRove checks the network as well as the computer. A pairing can stop working after a network change. If you see an identity warning, verify the computer independently before saving anything. Treat the full link as a password.
+
+If you have a working Tailscale address, try **Options → Use Tailscale Only** for one connection. Direct Network sends the passcode and setup over HTTP. The [route guide](https://tailrove.com/tailscale-remote-desktop/) explains how to keep setup encrypted while allowing local video.
+
+### The server answers but there is no desktop
+
+- **Another viewer is active.** Check who is connected before taking over. If it is your own browser session, disconnect there first.
+- **The Mac has no displays.** On a headless Mac, review the prompt to create a desktop. If creation fails, reconnect and inspect the display list before trying again. See [headless setup](https://tailrove.com/blog/headless-mac-mini/).
+- **The image is black.** On the host, check [Screen Recording access](https://support.apple.com/guide/mac-help/control-access-to-screen-and-system-audio-recording-mchld6aa7d23/mac) for TailRemote Server. Follow any macOS restart prompt. Test one physical display before adding another.
+- **Video startup stalls.** Try one connection over Tailscale only. If video still fails, try H.264 in place of Automatic. Restore the original setting before testing another change.
+
+### Video works but the Mac ignores input
+
+Click a Finder window on the remote desktop. If ordinary clicks and typing fail, check Accessibility for TailRemote Server on the Mac you control. If typing works but Command-Tab switches local apps, check [shortcut capture on the viewing Mac](https://tailrove.com/remote-desktop-keyboard/). These permissions belong to different apps on different computers.
+
+For [support](https://tailrove.com/support/), include the last successful step, the exact error without private details, both app versions and whether the browser reached the server. If you connected, include the setup and media route names from Connection details. Remove hostnames, addresses, passcodes and personal files from any example.
+
+## [Transfer files between two Macs with TailRove](https://tailrove.com/blog/remote-file-transfer/)
+
+Use Finder to send a file to a specific folder, or use the clipboard to paste into an app. TailRove asks you to confirm each transfer.
+
+### Check the connection before enabling transfers
+
+Start with a small, non-sensitive file. On the viewing Mac, open **Settings → Privacy** or the saved Mac’s **Computer Settings**. Enable **Allow file and image transfers with confirmation**, then reconnect. Ordinary text copying can work even when this setting is off.
+
+Click a toolbar measurement to check [Connection details](https://tailrove.com/watch/connection-details/). The LAN badge describes the video path. File names and contents follow the request path, which can be different.
+
+Use Tailscale HTTPS for setup and transfers. Direct Network uses unencrypted HTTP by default. With a saved Tailscale address, **Require HTTPS for clipboard and file requests** checks that the HTTPS endpoint belongs to the active session. If verification fails, requests stop. This setting leaves Direct Network setup and the passcode on HTTP.
+
+### Send a file to a remote folder
+
+1. Open the destination folder in remote Finder. Keep the folder visible on the display where you want to drop the file.
+2. Drag a local file onto that window. Read the destination in the confirmation sheet. If it names an app or a different folder, cancel and check the target.
+3. Confirm the upload. Check that the file appears in the intended folder before repeating a drop. An app can receive a paste instead of a file on disk.
+
+For a local folder, TailRove skips hidden items and rejects links and packages. Compress a package in Finder first. Leave enough temporary space on the viewing Mac for the largest file in the batch. If a file changes during preparation, select it again.
+
+### Why pasting a screenshot can take two presses
+
+With local paste enabled, copy an image locally. In the viewer, press **Command-V** and approve the transfer. The first press prepares the remote clipboard. It does not give an app that gains focus during the upload permission to receive the image.
+
+Wait for the clipboard to be ready, select the intended remote document and press **Command-V** again. For a screenshot that starts on the remote Mac, save it as a file there and use Finder instead.
+
+### Copy from remote Finder to your Mac
+
+With remote copy enabled, select up to **16 nonempty files** in remote Finder. Press **Command-C**. Review the selection and choose a local folder. To bring back a folder, compress it on the remote Mac first.
+
+The viewer does not overwrite a local file or open the download. It adds the macOS quarantine marker before saving. If an external volume cannot preserve that marker, choose a local folder and retry.
+
+### Recover without uploading a second copy
+
+Cancel stops the remaining work. Completed items stay in place. Retry starts the failed item again. If a connection dropped during the final step, check the destination first. The upload might have finished before the confirmation reached the viewer.
+
+When you finish, turn off transfers and reconnect if you only need text and links. See [file and image controls in TailRove 1.10.3](https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#files-and-images) and [what crosses the connection](https://tailrove.com/privacy/).
+
+## [How to use two monitors with a remote Mac](https://tailrove.com/blog/macbook-two-monitors/)
+
+Put one remote desktop on each local monitor. If the remote Mac has only one screen, add a virtual display and keep the built-in display active.
+
+### Count local and remote displays separately
+
+Two local monitors give TailRove space for two windows. The remote Mac also needs two desktops if you want each window to show different content.
+
+On the viewing Mac, drag a Finder window between monitors. If both screens show the same window in the same position, switch from mirroring to an extended desktop. A MacBook display and one external monitor work too.
+
+After you [connect to the host](https://tailrove.com/setup/), click the arrow beside the resolution to open **Displays**. Each number identifies a screen the remote Mac reports. A numbered placeholder can mean that screen has no active video stream.
+
+### Open one viewer per monitor
+
+1. Move the main viewer to the monitor that should show the remote Mac’s main desktop. For two full-screen viewers, take this window full screen first.
+2. Open **Displays → Separate Windows**. With one physical screen on the host, TailRove can create one [virtual display](https://tailrove.com/virtual-display/) for the second window. With two physical screens, use the existing pair.
+3. Position the second viewer on the other monitor. To resize a virtual desktop, select its preview, open **Display settings**, choose a size and click **Apply Resolution**.
+4. Put a different app on each remote desktop. Confirm that typing follows the selected viewer. Use **Control-Command-1** and **Control-Command-2** to bring each window forward.
+
+Use **Combined** to fit both desktops into one window. Switching between [Combined and Separate Windows](https://tailrove.com/watch/multiple-monitors/) reuses both video streams. **Single** keeps just the selected stream.
+
+### Align the screens and move windows
+
+**Workspace settings → Arrangement → Arrange** changes how TailRove positions the screens in Combined view. The host keeps its own macOS display arrangement.
+
+If a dragged window stops at the display boundary, check the remote companion. Viewing two desktops works with TailRemote Server alone. [Dragging a window between them](https://tailrove.com/multi-monitor-remote-desktop/#move) also needs TailRove running on the remote Mac.
+
+On that Mac, grant TailRove Accessibility access and enable **Settings → Access → Move windows on this Mac**. For the approved viewer, enable **Allow workspace restore and cross-display dragging**. Both clients use Tailscale for this control even when video uses LAN.
+
+### Check why text looks softer on two screens
+
+Open [Connection details](https://tailrove.com/watch/connection-details/) and compare **Native pixels** with **Delivered pixels** for each display. The first value describes the desktop. The second tells you how many pixels the video carries.
+
+Two 2560 × 1600 displays total 8,192,000 pixels. That exceeds the [eight-million-pixel threshold in TailRove 1.10.3](https://github.com/TailRove/TailRove/blob/v1.10.3/Sources/DisplayGroup.swift#L97-L106). With motion optimization enabled, TailRove requests smaller video frames while keeping the remote desktop resolution unchanged.
+
+For sharper text, return to **Single**. In **Workspace settings → Streaming settings**, turn off **Optimize multiple displays for motion**. Reopen both screens and compare delivered pixels and displayed FPS during the same activity. [Higher detail](https://tailrove.com/watch/motion-and-detail/) can increase bandwidth and decoding work.
+
+### Choose what persists after disconnect
+
+- **Keep virtual display until disconnect** keeps the second desktop available when you switch to Single. Reopen the second stream to see its windows again.
+- **Remember display layout** restores the viewer arrangement on reconnect when compatible displays are available.
+- **Restore window positions on reconnect** uses the approved remote companion to move eligible, still-open windows back to the recreated desktop.
+
+Disconnect from the main viewer to close the group. After a normal disconnect, TailRove removes the temporary extension it created. If the network fails during cleanup, inspect **Displays** before adding another screen. The [workspace tutorial](https://tailrove.com/watch/restore-workspace/) shows the reconnect sequence.
+
+## [Test your first TailRemote connection over Tailscale](https://tailrove.com/blog/first-tailremote-connection/)
+
+Verify remote access before you leave the local network. Check the server address, the video route and keyboard input from a second network.
+
+### Prepare the two Macs
+
+The host runs [TailRemote Server](https://tailremote.com/). The viewing Mac runs [TailRove](https://tailrove.com/setup/). Use two different computers for this test. TailRemote refuses a connection back to the same Mac.
+
+1. Start the server and grant it Screen Recording and Accessibility on the host. Leave the host awake.
+2. Connect both Macs to the same Tailscale network. Confirm that the viewing Mac has permission to reach the host.
+3. Copy the Tailscale HTTPS address shown by the server. Include its port, normally 7443. Keep any Direct Network link private because it can contain a passcode.
+
+### Save the HTTPS endpoint
+
+On the viewing Mac, open [Quick Connect](https://tailrove.com/watch/quick-connect/), paste the HTTPS address and choose **Save Computer**. Verify the name and address, then click **Save**.
+
+If you already have a saved entry, select it once to inspect its addresses. An entry marked **Local network only** needs the Tailscale address before you can use it remotely. Edit the existing entry to add that address.
+
+Choose **Options → Use Tailscale Only** and connect. This overrides the saved route for one connection. Confirm that you can open an app on the host and type into a blank document.
+
+### Check setup and video separately
+
+Click a performance reading in the toolbar to open [Connection details](https://tailrove.com/watch/connection-details/). The setup route describes how the session started. The [LAN or Tail badge](https://tailrove.com/watch/lan-or-tailscale/) beside the computer name describes the current WebRTC media path.
+
+- **Tail** means the video travels over Tailscale. Check this when testing access from another network.
+- **LAN** means the video travels over the local network. HTTPS setup can still allow direct media.
+- **…** means WebRTC hasn’t identified the path yet. Wait for a reading before drawing conclusions.
+
+Direct Network uses plain HTTP for the passcode, session setup, clipboard and file transfers. Limit pairing to a trusted LAN. You can run this entire test without pairing.
+
+### Repeat from a separate network
+
+1. Disconnect the session. Leave the host on its original network.
+2. Switch the viewing Mac to a cellular hotspot. Confirm Tailscale is connected again.
+3. Select the same saved Mac and choose **Use Tailscale Only** again. Verify the **Tail** badge, a live desktop and a successful keystroke.
+
+A successful second connection shows that access works independently of the original LAN. A green sidebar dot alone only confirms that the service answered.
+
+### Diagnose a failed connection
+
+**The server disappears from Discover.** Try the saved HTTPS address directly. Check the host’s power, Tailscale access rules and the port shown by TailRemote. Local discovery can disappear when you change networks.
+
+**The server answers but video never starts.** Check host permissions and active sessions. If WebRTC is still checking paths after seven seconds and neither video nor controls has started, TailRove can retry once within the original 15-second setup window.
+
+**The stream drops after a network change.** [Automatic recovery](https://tailrove.com/watch/reconnect/) can retry after one, two and four seconds. If it fails, use the [route checks](https://tailrove.com/tailscale-remote-desktop/#diagnose) before changing a working LAN pairing.
+
+## [How to send Command-Tab to a remote Mac](https://tailrove.com/blog/from-browser-to-tailrove/)
+
+In TailRove, press Control-Option-Shift-G to enable keyboard capture. Keep the pointer over the remote desktop and press Command-Tab.
+
+### Why typing works but Command-Tab stays local
+
+Ordinary typing and system shortcuts follow different paths. You can type into a remote document while Command-Tab still opens the app switcher on your local Mac.
+
+TailRove keeps system shortcuts local by default. Enable **keyboard capture** to send them to the remote Mac while the viewer has focus. If you use the TailRemote browser viewer, you can switch to the native Mac app without changing the server.
+
+### Connect with the same TailRemote Server
+
+Install [TailRove for Mac](https://tailrove.com/#install) on the computer you’re using. It requires Apple silicon and macOS 14 or later. Finish any transfers and disconnect the browser session before connecting from TailRove.
+
+- **Tailscale HTTPS address.** Paste the server’s address, including the port, into [Quick Connect](https://tailrove.com/watch/quick-connect/). Choose **Use Tailscale Only** to keep this session on Tailscale.
+- **Direct Network link.** On a trusted private network, double-click the server in [Discover](https://tailrove.com/watch/discover-a-mac/). Check the address and port in the [pairing window](https://tailrove.com/watch/lan-pairing/) before pasting the link there. It contains a passcode and Direct Network uses plain HTTP.
+
+If the server reports an active session, confirm who’s connected before taking over. You can switch back to the browser after disconnecting TailRove.
+
+### Verify shortcut capture
+
+Use different apps on each Mac so you can identify the switcher. For example, open Calculator locally and TextEdit remotely.
+
+1. Click inside the remote desktop. Hold Command and tap Tab. With capture off, look for Calculator in the local switcher.
+2. Return to TailRove. Click the keyboard icon or press **Control-Option-Shift-G**, the default shortcut.
+3. If macOS asks for permission, allow TailRove on the viewing Mac under **Privacy & Security → Device Control and Data Access**. Earlier versions call this **Accessibility**. Activate capture again.
+4. Check that the keyboard icon is blue. Keep the pointer over the remote desktop and repeat Command-Tab. Select TextEdit and confirm that its window comes forward on the remote Mac.
+
+The [keyboard capture demo](https://tailrove.com/watch/keyboard-shortcuts/) shows the toolbar in both viewing modes. Entering or leaving full screen clears capture. Enable it again after the transition.
+
+### Pause, resume or release capture
+
+Move the pointer outside the viewer to [pause capture](https://tailrove.com/watch/pause-keyboard-capture/). Move it back over the remote desktop to resume. If another window covers that area, click the remote desktop to restore focus.
+
+To require a click each time, disable **Settings → Input → Resume capture on pointer entry**. To release capture completely, click the blue keyboard icon or use the capture shortcut again.
+
+If the icon is blue but a particular shortcut still acts locally, check for **Limited capture**, Secure Input or another utility handling that key first. The [keyboard troubleshooting guide](https://tailrove.com/remote-desktop-keyboard/) covers these cases.
+
+## [Why a 60 FPS remote desktop can still stutter](https://tailrove.com/blog/playback-buffer/)
+
+Compare Interactive, Balanced and Smooth with repeatable frame delays. Then use TailRove’s diagnostics to distinguish delivery gaps from slow decoding.
+
+### Measure the gap between frames
+
+At 60 FPS, evenly spaced frames arrive about 16.67 ms apart. A burst of frames after a pause can bring the average back to 60 FPS while leaving a visible interruption.
+
+In [our two-Mac measurements](https://tailrove.com/blog/lan-vs-tailscale/#measurements), all ten single-display runs had gaps longer than 160 ms. The simulation below asks a narrower question. What happens if only the viewer’s scheduling policy changes?
+
+TailRove’s **Playback** setting controls how long the viewer can hold decoded frames before presenting them. The quality profile sets a different limit on frame rate and bitrate. Keep the profile fixed when comparing playback modes.
+
+### What a 40 ms delay costs
+
+In a 30-second simulation at 60 FPS, delaying one frame every five seconds by 40 ms produced these results in TailRove 1.10.3.
+
+- **Interactive** scheduled frames immediately. The longest interval was 56.67 ms, with no added wait.
+- **Balanced** reduced the longest interval to 55.67 ms. Its mean wait was 12.31 ms.
+- **Smooth** reduced the longest interval to 23.67 ms. Its mean wait was 35.64 ms.
+
+Smooth cut the worst gap by 33 ms compared with Interactive. It did so by holding frames longer, which can make pointer feedback feel delayed. The chart compares scheduled presentation times. It cannot predict total input latency.
+
+### Choose a mode for each display
+
+**Interactive** is a useful baseline for typing and pointer work. **Balanced** adapts to recent frame arrivals and allows up to 50 ms of extra buffering. **Smooth** allows up to 115 ms and can absorb larger bursts during video playback.
+
+Select the **0 ms** test above. At 60 FPS all three modes now have the same 16.67 ms maximum gap. Smooth still adds 33 ms of average wait in this simulation. If delivery is already steady, that extra wait buys no improvement here.
+
+Open **Displays**, select a numbered screen and choose **Playback**. You can keep an editing timeline on Interactive while a second screen uses Smooth for preview. Enable **Display settings → Remember on this display** to retain the choice.
+
+### When buffering cannot compensate
+
+Set the simulated delay to **150 ms** at 60 FPS. Every mode produces six intervals longer than two frame periods. Even Smooth leaves a 133.67 ms maximum gap. The delay exceeds its reserve.
+
+Changing the source rate also changes the comparison. At 120 FPS, two frame periods total 16.67 ms. With a 40 ms delay, Smooth’s longest interval is 15.33 ms. That figure assumes the source actually generates 120 frames per second.
+
+In [live Mac tests over LAN and Tailscale](https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#L446), both routes accepted a 120 FPS target. Neither sustained it. The simulation isolates the viewer’s scheduler, so it cannot tell you which network is faster.
+
+### Identify where frames slow down
+
+Click a toolbar measurement to open [Connection details](https://tailrove.com/watch/connection-details/). Compare readings during continuous motion. A still desktop can produce long intervals because the host has little to send.
+
+- **Host FPS falls first.** Check the source refresh rate and encoder load. Try one display at a lower resolution.
+- **Host FPS stays steady but decoded FPS falls.** Check packet loss, jitter and decode time. Compare the same activity on another route before blaming the decoder.
+- **Decoded FPS stays steady but displayed FPS falls.** Check presentation timing and local display load. Displayed FPS requires the native renderer on macOS 14.4 or later.
+
+With AVFoundation, compare **Delivery gap · raw max** with **Scheduled gap · max**. The first measures intervals between WebRTC callbacks. The second measures the timing requested after buffering. Neither measures physical panel refreshes.
+
+### Run a controlled comparison
+
+1. Pick one display and a repeatable clip. Keep the route, resolution, codec, profile and refresh rate fixed. Disable viewer audio for the first comparison.
+2. Select Interactive. In **Diagnostics and benchmark**, choose **Start 30-second benchmark** and play the same segment for the full run.
+3. Repeat with Balanced and Smooth. Let the queue settle between modes. Repeat any run marked mixed or incomplete.
+4. Compare the gap readings and test pointer response. Choose the lowest delay that gives acceptable motion. Repeat with audio enabled.
+
+When audible tracks share a WebRTC stream, TailRove lets WebRTC synchronize playback and drains its extra video queue. Separate streams can leave audio ahead of buffered video.
+
+### Reproduce the simulation
+
+The [test harness](https://tailrove.com/blog/playback-buffer/simulation.swift.txt) uses a simulated clock and a fixed jitter input of 6 ms. It delays one frame at seconds 2, 7, 12, 17, 22 and 27. Later arrivals remain ordered and at least 1 ms apart.
+
+1. Copy the definitions from PlaybackMode through FramePacing in [Media.swift for TailRove 1.10.3](https://github.com/TailRove/TailRove/blob/v1.10.3/Packages/TailRoveCore/Sources/TailRoveCore/Media.swift#L56). Stop before FrameIntervals.
+2. Append the harness and save the combined file as main.swift. Compile with `swiftc -O main.swift -o playback` and run `./playback`.
+3. Compare the output with the [18 reference rows](https://tailrove.com/blog/playback-buffer/results.csv). The longest interval excludes startup. Mean wait includes the first frame.
+
+The simulation checks scheduling across 48,600 frames. It runs without a network, video decoder or physical display.
+
+## [Access your office Mac from home with TailRove](https://tailrove.com/blog/office-mac-from-home/)
+
+Connect over Tailscale, limit clipboard transfers and verify where audio plays. The viewer’s mute button and Grab Audio control different outputs.
+
+### Configure the office Mac before leaving
+
+Use this setup only on devices and networks your workplace approves. Keep TailRemote Server running on the office Mac. Install TailRove on the Mac you’ll use at home. The [setup guide](https://tailrove.com/setup/) covers the permissions for each Mac.
+
+Standard remote access includes video, keyboard, mouse and audio playback. To silence the office speakers remotely with **Grab Audio**, also run TailRove on the office Mac. You can configure that permission separately from window management.
+
+### Verify the route from outside the office LAN
+
+1. Connect both Macs to the approved Tailscale network. Save the office Mac in TailRove using the Tailscale HTTPS address and port shown by the server.
+2. Open **Computer Settings** for the office Mac. Under **Connection**, select **Tailscale only** to keep setup and media on Tailscale. **Options → Use Tailscale Only** applies to just one connection.
+3. Move the viewing Mac to another approved network and reconnect. Check for **Tail** beside the computer name. Click a performance reading to verify the setup and media routes.
+
+If the session works only in the office, check [Tailscale connectivity](https://tailrove.com/tailscale-remote-desktop/) and the office Mac’s sleep settings before relying on unattended access.
+
+### Set clipboard and transfer permissions
+
+Review **Privacy** for the saved Mac. Text and link transfers have separate controls for each direction. If you only need to paste into the office Mac, disable transfers back to the viewing Mac.
+
+Test with a short, non-sensitive string in TextEdit. [Text copy and paste](https://tailrove.com/watch/shared-clipboard/) works independently of [keyboard capture](https://tailrove.com/remote-desktop-keyboard/). A remote copy can take a moment to reach the local clipboard.
+
+Files and images require a separate opt-in. If permitted, enable **Allow file and image transfers with confirmation** and reconnect. TailRove asks for confirmation on each transfer.
+
+### Control the office speakers
+
+With only the server on the office Mac, the **speaker** button starts or stops playback on the viewing Mac. The office speakers keep their current state. Turning down your local volume cannot silence them.
+
+To use [Grab Audio](https://tailrove.com/watch/grab-audio/), both Macs need Tailscale and their local TailRemote addresses. The office output must support mute. Test with a short, non-sensitive clip while you can check both outputs.
+
+1. In TailRove on the office Mac, open **Settings → Access**. Select the approved viewer and enable **Allow Grab Audio**. For simultaneous displays, also enable **Allow Grab Audio across multiple displays**.
+2. In the viewer, click the **headphones** button. Blue indicates active control. Confirm that the office output is silent and local playback is audible.
+3. Click the **speaker** button to mute local playback while retaining control. Use the viewing Mac’s volume keys to adjust playback volume.
+4. Pause the clip and click the headphones again. This releases control and restores the office output’s previous mute state.
+
+### Check the output after disconnecting
+
+With Grab Audio available, the speaker button stays disabled until you take control. If the headphones button is missing, check the approved viewer, the output device and the [remote audio requirements](https://tailrove.com/remote-desktop-audio/#trouble).
+
+After an interruption, check the remote output separately from the stream status. The companion normally restores the output after four seconds without renewal. If the output device changed or the companion stopped, verify mute directly on the office Mac.
+
+## [Set up a headless Mac mini with TailRemote](https://tailrove.com/blog/headless-mac-mini/)
+
+Verify remote control with a monitor attached, then disconnect it and test the virtual desktop. Isolate display problems from sleep and network failures.
+
+### Establish a working connection first
+
+TailRove can request a 1920 × 1080 virtual desktop when TailRemote Server reports no displays. First confirm that the mini accepts video and input connections with a monitor attached.
+
+1. Sign in on the mini, start [TailRemote Server](https://tailremote.com/) and grant it Screen Recording and Accessibility. Leave the mini awake.
+2. [Install TailRove](https://tailrove.com/setup/) on the viewing Mac. Connect both Macs to the same Tailscale network.
+3. In **Quick Connect**, enter the mini’s Tailscale HTTPS address and port. Choose **Save Computer** so you can repeat the test against the same host.
+
+### Check video and control independently
+
+Select the saved mini and choose **Options → Use Tailscale Only**. Keep the viewer windowed. Full-screen display matching can create a virtual screen, which would change the conditions of this test.
+
+Open TextEdit on the mini. Type a few characters through the viewer and confirm they appear on both screens. A live desktop with no input points to a different problem from a missing picture. Check the server’s Accessibility permission before removing the monitor.
+
+### Connect with no monitor attached
+
+1. Disconnect the viewer using the red power button. Keep the mini signed in and running.
+2. Unplug the monitor from the mini. Reconnect using **Use Tailscale Only** again.
+3. If TailRove offers to create a virtual desktop, confirm the request. Open **Displays** and verify that it lists the virtual screen.
+4. Type in TextEdit again. Disconnect and reconnect once more to check that the desktop remains available.
+
+### Why the virtual display stays active
+
+Removing the mini’s only desktop would leave the next session without a display. TailRove therefore leaves this initial virtual desktop available after a normal disconnect.
+
+A [temporary second display](https://tailrove.com/virtual-display/) works differently. If the remote Mac has a physical screen, the viewer can remove the extension it created at disconnect. Keep that distinction in mind when comparing two Macs in the same library.
+
+### If the creation prompt never appears
+
+- **The mini is offline.** Check power, network access and whether TailRemote Server is running. TailRove must receive the host’s display list before it can offer a desktop.
+- **A display already appears.** Select its number and test it. A display adapter or an existing virtual desktop can keep the list populated.
+- **No displays appear.** Confirm both server permissions, end competing sessions and check that the session is unlocked. The host must support virtual displays.
+- **Creation could not be confirmed.** Reconnect and inspect the display list before trying again. The screen may already exist.
+
+The [eligibility checks](https://github.com/TailRove/TailRove/blob/v1.10.3/Packages/TailRoveCore/Sources/TailRoveCore/Protocol.swift#L132-L137) run before the prompt. After approval, the [session code](https://github.com/TailRove/TailRove/blob/v1.10.3/Sources/Session.swift#L496-L514) checks the host again and looks for the new display.
+
+### Test sleep and restart separately
+
+Repeat the connection after the mini has been idle long enough to sleep. If you use [Wake on LAN](https://tailrove.com/watch/wake-on-lan/), confirm that the server responds after the request. Sending a wake packet alone cannot confirm that the mini woke up.
+
+Test a restart while you still have physical access. A successful reconnect after sleep does not establish that you can unlock the Mac after a restart. Keep a local recovery option until you’ve verified both cases.
+
+## [Manage multiple Macs in TailRove](https://tailrove.com/blog/manage-multiple-macs/)
+
+Save each Mac once, check its available routes and open independent sessions. Learn when an address change requires verification or a new pairing.
+
+### Identify each Mac by its server address
+
+Two Macs can advertise the same name. Before saving either one, compare the Tailscale HTTPS address with the address shown by TailRemote Server on that computer.
+
+1. In **Discover**, open the computer’s three-dot menu and choose **Save as Computer…**. If the host is missing, use **Quick Connect → Save Computer** with its verified HTTPS address.
+2. Give each entry a distinct local name, such as Build or Test. Verify the destination before clicking **Save**.
+3. Select the [saved computer](https://tailrove.com/watch/saved-macs/) once to inspect its routes. Double-click to connect using its saved preferences.
+
+Different names for the same endpoint still share pairing, connection and playback preferences. Use separate entries for different computers. Quick Connect alone leaves the address out of recent history.
+
+### Interpret the sidebar indicators
+
+The sidebar reports which services responded during the last check. A green dot means at least one route answered. You may still need to authenticate or pair.
+
+- **LAN + Tail** means both routes responded. During a session, check the [toolbar badge](https://tailrove.com/watch/lan-or-tailscale/) for the actual video route.
+- **LAN** or **Tail** means only that route responded. A LAN entry can appear before you have paired on the current network.
+- **Checking…** means the initial check is pending. **Offline** means neither route responded.
+
+With the sidebar visible, TailRove checks about every 25 seconds. It keeps the last confirmed result during a refresh and rechecks after six seconds before dropping a route. Refresh Discover after a network change. [Status checks](https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#connect) use no passcode and start no session.
+
+### Connect to two hosts at once
+
+From the library, choose **File → New TailRove Window** or press **Command-N**. Connect to another saved Mac in that window. Each session has its own keyboard state and playback controls. TailRove blocks a second connection when it identifies the same host through another address.
+
+To change a single Mac, select it and open **Settings**. For example, choose Interactive for a development Mac and Smooth for a playback Mac. **Use Defaults** clears [that computer’s overrides](https://tailrove.com/watch/per-mac-settings/).
+
+### Recover an offline Mac
+
+If one Mac remains online, compare the two hosts on the same route. A working Tailscale connection to Build narrows the problem to Test or its access rules. It tells you nothing about whether Test has power.
+
+If you configured [Wake on LAN](https://tailrove.com/watch/wake-on-lan/) while the host was awake, use **Options → Wake on LAN** on the original network. Refresh and reconnect to verify the result. For a Mac that responds without showing a desktop, use the [headless display checks](https://tailrove.com/blog/headless-mac-mini/#trouble).
+
+### Handle a changed address or identity
+
+Leave the LAN address blank in **Edit Computer** if you want TailRove to learn address changes from the Tailscale host. A manual address must match the host’s active Direct Network listener.
+
+If a known device ID changes or disappears, TailRove stops the connection. Verify the host independently before replacing the profile. A familiar display name alone cannot establish identity.
+
+Removing an entry preserves its LAN pairings. To revoke stored access for that destination and its aliases, choose **Options → Forget LAN Pairings…** before removing the last entry.
 
 ## [Set up TailRove on two Macs](https://tailrove.com/setup/)
 

@@ -1,0 +1,27 @@
+.compare-back { display:inline-flex; align-items:center; min-height:44px; margin-bottom:8px; font-weight:650 }
+.pick-comparison { margin:0 0 3rem; border-top:1px solid var(--rule) }
+.pick-comparison a { display:grid; gap:4px; padding-block:1.15rem; border-bottom:1px solid var(--rule); text-decoration:none; line-height:1.45 }
+.pick-comparison a > span { color:var(--text); font-size:.94rem }
+.pick-comparison a strong { color:var(--accent); font-size:clamp(1.1rem,2vw,1.35rem) }
+.pair-names,.difference dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,44px); margin:0 }
+.pair-names { padding-block:14px; margin-top:1.2rem; background:var(--paper); border-block:1px solid var(--rule); z-index:1 }
+.pair-names strong,.difference dt { color:var(--accent); font-weight:750 }
+.difference { padding-block:1.2rem }
+.difference + .difference { border-top:1px solid var(--rule) }
+.difference h3 { margin:0 0 .45rem; font-size:1.03rem }
+.difference dd { margin:0; color:var(--text); line-height:1.55 }
+@media (min-width:761px) and (min-height:640px) {
+  .pair-names { position:sticky; top:70px }
+}
+@media (min-width:600px) {
+  .difference dt { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+}
+@media (max-width:599px) {
+  .pair-names { display:none }
+  .difference dl { grid-template-columns:1fr; gap:.75rem }
+  .difference dt { font-size:.92rem }
+  .difference h3 { font-size:1.16rem }
+}
+@media (min-width:861px) and (max-height:855px) {
+  .guide aside:has(a[href="#splashtop"]) { position:static }
+}

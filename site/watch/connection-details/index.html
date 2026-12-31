@@ -32,7 +32,7 @@
   <meta property="video:duration" content="29">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/style.css?v=5d9a573f4f46">
-  <link rel="stylesheet" href="/watch.css?v=ba6a9e69241a">
+  <link rel="stylesheet" href="/watch.css?v=1b8c4b67b1eb">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,9 +132,13 @@
           <p>The panel shows a 60-sample history, packet loss, jitter and freezes. Decode time measures local work. RTT measures the network round trip. Mbps combines sent and received traffic. Select a display to compare native and delivered pixels, host, decoded and displayed FPS, idle periods and per-stream bandwidth. The main panel shows total throughput. Displayed FPS requires macOS 14.4 or later and the native renderer.</p>
           <h3>Compare two connections</h3>
           <p>Open <b>Diagnostics and benchmark</b> and choose <b>Start 30-second benchmark</b>. Play the same 30-second clip on each connection. Wait for the first run to finish before switching routes. You can close Connection details during the test.</p>
-          <p>The report separates idle time, playback stalls and missing measurements. The time-weighted decoded frame rate includes measured pauses. The report keeps the longest gap between frames even after the sample buffer fills.</p>
+          <p>The report separates idle time, playback stalls and missing measurements. The time-weighted decoded frame rate includes measured pauses. The report keeps the longest gap between frames even after the sample buffer fills. <a href="/blog/lan-vs-tailscale/#measurements">See the measurements from two Macs</a>.</p>
           <p>If a run shows <b>Incomplete benchmark</b>, repeat with continuous video. The viewer needs measurements for at least 24 seconds and 80% of the test. For a <b>Mixed benchmark</b>, keep the same route, display, resolution and profile throughout the run. Neither result replaces your last valid comparison in memory.</p>
           <p>Choose <b>Preview Diagnostics</b> to review the report before copying it locally. It omits names, addresses, device and session IDs, files, clipboard content and original error messages.</p>
+        <figure class="reference">
+        <a href="/assets/controls/connection.webp" aria-label="Enlarge Connection details with Tailscale setup, LAN media and HTTPS transfers."><img src="/assets/controls/connection.webp" width="410" height="254" loading="lazy" decoding="async" alt="Connection details with Tailscale setup, LAN media and HTTPS transfers."></a>
+        <figcaption>Read Session setup and Media route separately. Here the server uses Tailscale for setup and the LAN for video. <small>TailRove 1.10.3 controls with example settings. Select to enlarge.</small></figcaption>
+      </figure>
         <h3>What to check</h3><p>A network round trip does not measure click-to-picture delay. Record the route, screen count and workload alongside every reading. <a href="/blog/playback-buffer/">Run a repeatable comparison</a>.</p>
       </section>
       <a class="guide" href="/#diagnostics">Open in the tutorial library <svg aria-hidden="true"><use href="#next-icon"/></svg></a>

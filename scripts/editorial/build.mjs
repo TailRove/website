@@ -1,5 +1,8 @@
+import { summarize, measurementsText } from './measurements.mjs';
 import { guides, platforms, compare } from './guides.mjs';
-import { posts } from './blog.mjs';
+import { article, artwork as coverArt, journalIndex } from './journal.mjs';
+import { comparisons, comparisonRows, comparisonTable, comparisonLinks } from './comparisons.mjs';
+import { posts, features } from './blog.mjs';
 import { locales, practice, pairing } from './setup.mjs';
 
 export function buildEditorial({ home, escape, output, version, catalog, read, mkdir }) {
@@ -36,7 +39,10 @@ export function buildEditorial({ home, escape, output, version, catalog, read, m
     extra = '',
     toc,
     artwork,
+    comparison,
+    modified = date,
   }) {
+    const journal = type === 'Blog' || type === 'BlogPosting';
     const url = home + path;
     const translated = lang !== 'en';
     const [download, help, language, , other, skip] = (setup || locales[0]).slice(-6);
@@ -55,9 +61,33 @@ export function buildEditorial({ home, escape, output, version, catalog, read, m
     };
     if (['BlogPosting', 'Article'].includes(type))
       Object.assign(main, { headline: title, author: publisher, mainEntityOfPage: url });
-    if (date) main.datePublished = date;
+    if (date) {
+      main.datePublished = date;
+      main.wordCount = sections.flatMap(([, , ...text]) => text).join(' ').split(/\s+/).length;
+      main.isPartOf = { '@id': home + '/blog/#content' };
+    }
+    if (path === '/blog/lan-vs-tailscale/') {
+      main.hasPart = {
+        '@type': 'Dataset',
+        '@id': url+'#measurements',
+        url,
+        name: 'TailRove 1.10.3 on LAN and direct Tailscale with one and two Mac displays',
+        description: 'Thirty per-stream records from 20 sessions between the same two Macs. Each run used continuous synthetic motion, H.264 SDR, a 60 FPS target, Interactive playback and no audio. Includes five runs per route and layout. Tailscale reported a direct peer at each check.',
+        creator: publisher,
+        datePublished: date,
+        temporalCoverage: '2026-12-31',
+        isAccessibleForFree: true,
+        measurementTechnique: url+'#method',
+        variableMeasured: ['Decoded FPS', 'Displayed FPS', 'Decode time', 'Round-trip time', 'WebRTC traffic', 'Decoded frame delivery gaps', 'WebRTC freezes'],
+        distribution: {
+          '@type': 'DataDownload', contentUrl: url+'runs.csv', encodingFormat: 'text/csv'
+        }
+      };
+    }
+    if (modified) main.dateModified = modified;
     const trail = [['/', 'TailRove']];
     if (date) trail.push(['/blog/', 'Blog']);
+    else if (comparison) trail.push(['/compare/', 'Compare']);
     else if (type === 'Article') trail.push(['/guides/', 'Guides']);
     trail.push([path, title]);
     const pageData = {
@@ -76,32 +106,7 @@ export function buildEditorial({ home, escape, output, version, catalog, read, m
         headline: name,
         url: home + '/blog/' + slug + '/',
       }));
-    const results =
-      path === '/blog/playback-buffer/'
-        ? read('blog/playback-buffer/results.csv')
-            .trim()
-            .split('\n')
-            .slice(1)
-            .map((row) => row.split(','))
-            .filter(([rate, delay]) => rate === '60' && delay === '40')
-        : [];
-    const table = results.length
-      ? '<table><caption>60 FPS with six 40 ms delays</caption><thead><tr><th scope="col">Mode</th><th scope="col">Longest gap</th><th scope="col">Mean wait</th></tr></thead><tbody>' +
-        results
-          .map(
-            ([, , mode, gap, wait]) =>
-              '<tr><th scope="row">' +
-              escape(mode) +
-              '</th><td>' +
-              escape(gap) +
-              ' ms</td><td>' +
-              escape(wait) +
-              ' ms</td></tr>'
-          )
-          .join('') +
-        '</tbody></table>'
-      : '';
-    const body = sections
+    const body = journal ? '' : (comparison ? comparison.sections : sections)
       .map(
         ([id, label, ...paras]) => `<section id="${id}">
           <h2>${escape(label)}</h2>
@@ -109,7 +114,7 @@ export function buildEditorial({ home, escape, output, version, catalog, read, m
             const route = setup && id === 'connect' ? ['Tailscale', 'LAN'][index] : '';
             return (route ? '<h3>' + route + '</h3>' : '') + '<p>' + render(p) + '</p>';
           }).join('\n          ')}
-${id === 'result' ? table : ''}
+
         </section>`
       )
       .join('\n        ');
@@ -123,7 +128,8 @@ ${id === 'result' ? table : ''}
       : (toc || sections.map(([id, text]) => ['#' + id, text]))
           .map(([target, label]) => '<li>' + link(target, label) + '</li>')
           .join('');
-    const listing = path === '/blog/' || path === '/guides/';
+    const reviewed = comparison || path === '/compare/';
+    const listing = path === '/guides/';
     const skipLabel = path === '/blog/' ? 'Skip to articles' : path === '/guides/' ? 'Skip to guides' : skip;
     const contents = `<strong>${setup ? language : listing ? 'Explore' : 'On this page'}</strong><ul>${menu}</ul>`;
     const compact = !setup && !listing && sections.length >= 4;
@@ -140,9 +146,6 @@ ${id === 'result' ? table : ''}
         link('/support/', 'Support') +
         link('/privacy/', 'Privacy') +
         link('/terms/', 'Terms');
-    const byline = date
-      ? `<p class="byline">TailRove · <time datetime="${date}">${dateLabel(date)}</time></p>`
-      : '';
     mkdir(path);
     output(
       '.' + path + 'index.html',
@@ -171,14 +174,16 @@ ${setup ? alternatives : ''}
   <meta property="og:image" content="${main.image}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/${version('style.css')}">
-  <link rel="stylesheet" href="/${version('guide.css')}">
+  <link rel="stylesheet" href="/${version(journal ? 'journal.css' : 'guide.css')}">
+  ${reviewed ? '<link rel="stylesheet" href="/'+version('compare.css')+'">' : ''}
   <script type="application/ld+json">${JSON.stringify(main).replaceAll('<', '\\u003c')}</script>
   <script type="application/ld+json">${JSON.stringify(pageData).replaceAll('<', '\\u003c')}</script>
-  <script src="/${version('downloads.js')}" defer></script>${listing ? `
+  <script src="/${version('downloads.js')}" defer></script>${journal ? `
+  <script src="/${version('journal.js')}" defer></script>` : ''}${listing ? `
   <script src="/${version('directory.js')}" defer></script>` : ''}
 </head>
 <body>
-<a class="skip" href="${listing ? '#directory' : '#main'}">${skipLabel}</a>
+<a class="skip" href="${listing || type === 'Blog' ? '#directory' : '#main'}">${skipLabel}</a>
 <header class="pinned floating">
   <nav aria-label="TailRove">
     <a class="brand" href="/"><img alt="" src="/assets/mark.webp" width="39" height="39">TailRove</a>
@@ -186,18 +191,21 @@ ${setup ? alternatives : ''}
   </nav>
 </header>
 <main id="main">
-  <div class="guide-intro"><div>
+  ${journal ? (date ? article({ slug: path.split('/')[2], title, intro, date, sections, escape, render, catalog, read, dateLabel }) : journalIndex(escape)) : `<div class="guide-intro"><div>
+    ${comparison ? '<a class="compare-back" href="/compare/">← Compare viewers</a>' : ''}
     <h1>${escape(title)}</h1>
-    <p>${escape(intro)}</p>${byline}
+    <p>${escape(intro)}</p>
+    ${reviewed ? '<p class="byline">By TailRove · '+(comparison?.handsOn?'Connection check and documentation':'Documentation review')+' · <time datetime="'+modified+'">'+dateLabel(modified)+'</time></p>' : ''}
   </div></div>
   <div class="guide${listing ? ' directory' : ''}">
     <aside${compact ? ' class="long-contents"' : ''}>${contents}${compact ? `<details><summary>On this page</summary><ul>${menu}</ul></details>` : ''}</aside>
     <article class="guide-text"${listing ? ' id="directory" tabindex="-1"' : ''}>
+      ${comparison ? comparisonTable(comparison,escape) : reviewed ? comparisonLinks(escape) : ''}
       ${body}
-      ${extra}
-      ${listing ? '' : `<a class="back" href="${setup ? '/#install' : date ? '/blog/' : '/guides/'}">${setup ? download : date ? 'All posts' : 'All guides'}</a>`}
+${extra ? "      " + extra : ""}
+      ${comparison ? '<a class="back" href="/compare/">Compare all viewers</a>' : listing ? '' : `<a class="back" href="${setup ? '/#install' : '/guides/'}">${setup ? download : 'All guides'}</a>`}
     </article>
-  </div>
+  </div>`}
 </main>
 <footer>
   <a class="brand" href="/"><img alt="" src="/assets/mark.webp" width="36" height="36">TailRove</a>
@@ -205,9 +213,9 @@ ${setup ? alternatives : ''}
 </footer>
 </body>
 </html>
-`.replace(/^ +$/gm, "")
+`.replace(/^ +\n/gm, '')
     );
-    records.push({ path, title, intro, sections, lang, date });
+    records.push({ path, title, intro, sections, lang, date, modified });
   }
   const covers = {
     'tailremote-client': 'cover',
@@ -217,13 +225,6 @@ ${setup ? alternatives : ''}
     'virtual-display': 'virtual',
     'remote-desktop-audio': 'audio',
     'remote-desktop-keyboard': 'keyboard',
-    'from-browser-to-tailrove': 'quick',
-    'first-tailremote-connection': 'pair',
-    'office-mac-from-home': 'keyboard',
-    'manage-multiple-macs': 'library',
-    'macbook-two-monitors': 'layouts',
-    'headless-mac-mini': 'screens',
-    'playback-buffer': 'playback',
   };
   const cover = (slug) => catalog.find((f) => f.artwork === covers[slug]);
   for (const [slug, title, intro, ...sections] of [...guides, compare, platforms]) {
@@ -233,28 +234,41 @@ ${setup ? alternatives : ''}
       intro,
       sections,
       artwork: cover(slug)?.poster,
+      modified: ['compare','tailremote-client'].includes(slug) ? '2026-12-31' : undefined,
       type: slug === 'platforms' ? 'WebPage' : 'Article',
+    });
+  }
+  for (const comparison of comparisons) {
+    add({
+      path: '/compare/' + comparison.slug + '/',
+      title: comparison.title,
+      intro: comparison.intro,
+      sections: [comparisonRows(comparison), ...comparison.sections],
+      artwork: home + '/assets/journal/' + comparison.cover + '-1600.webp',
+      modified: '2026-12-31',
+      comparison,
     });
   }
   for (const [date, slug, title, intro, ...sections] of posts) {
     add({
       date,
+      modified: features[slug].revised || date,
       path: '/blog/' + slug + '/',
       title,
       intro,
       sections,
       type: 'BlogPosting',
-      artwork: cover(slug).poster,
+      artwork: home + coverArt(slug),
     });
   }
-  const list = (entries, blog = false) =>
+  const list = (entries) =>
     entries
       .map((entry, index) => {
-        const [slug, title, intro] = entry.slice(blog ? 1 : 0);
+        const [slug, title, intro] = entry;
         const img = cover(slug);
         return `<section class="story">
-        <a href="${blog ? '/blog/' : '/'}${slug}/">${img ? `<img alt="" src="${img.preview}" width="416" height="234" ${index ? 'loading="lazy"' : 'fetchpriority="high"'}>` : ''}<h2>${escape(title)}</h2></a>
-        ${blog ? `<time datetime="${entry[0]}">${dateLabel(entry[0])}</time>` : ''}
+        <a href="/${slug}/">${img ? `<img alt="" src="${img.preview}" width="416" height="234" ${index ? 'loading="lazy"' : 'fetchpriority="high"'}>` : ''}<h2>${escape(title)}</h2></a>
+
         <p>${escape(intro)}</p>
       </section>`;
       })
@@ -263,16 +277,10 @@ ${setup ? alternatives : ''}
     path: '/blog/',
     title: 'TailRove blog',
     intro:
-      'Field notes on setting up TailRemote, moving from the browser to a native viewer and testing what makes a remote Mac feel responsive.',
+      'Technical guides for TailRemote and TailRove on Mac. Set up remote access, configure multiple displays and diagnose video, input and audio issues.',
     sections: [],
     type: 'Blog',
-    extra: list(posts, true),
-    toc: [
-      ['/setup/', 'First connection'],
-      ['/guides/', 'All guides'],
-      ['/platforms/', 'Available platforms'],
-      [feed, 'Subscribe via RSS'],
-    ],
+    artwork: home + coverArt(posts[0][1]),
   });
   add({
     path: '/guides/',
@@ -322,6 +330,7 @@ ${posts
 </channel></rss>
 `
   );
+  const measured = summarize(read('blog/lan-vs-tailscale/runs.csv'));
   const english = records.filter((r) => r.lang === 'en' && r.sections.length);
   output(
     'llms-full.txt',
@@ -340,8 +349,9 @@ ${posts
             '\n\n' +
             sections
               .map(
-                ([, label, ...paras]) =>
-                  '### ' + label + '\n\n' + paras.join('\n\n').replaceAll('](/', '](' + home + '/')
+                ([id, label, ...paras]) =>
+                  (label ? '### ' + label + '\n\n' : '') + paras.join('\n\n').replaceAll('](/', '](' + home + '/') +
+                  (path === '/blog/lan-vs-tailscale/' && id === 'measurements' ? '\n\n'+measurementsText(measured) : '')
               )
               .join('\n\n')
         )

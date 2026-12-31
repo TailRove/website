@@ -16,8 +16,8 @@ const checks = {
     'Use the server address, including its port. Keep a Direct Network pairing link out of the machine-name field and use it only on a trusted LAN.',
   ],
   pair: [
-    'blog/from-browser-to-tailrove',
-    'Switch from the browser',
+    'compare/tailremote-browser',
+    'Compare the two viewers',
     'If the address or port differs, stop and verify the host. A new address is a reason to check the computer before reusing a passcode.',
   ],
   routes: [
@@ -131,6 +131,41 @@ const checks = {
     'Check the installed version before upgrading. The oldest TailRemote Client builds need a manual installation.',
   ],
 };
+// Crops of the tagged Mac controls with inert example data, never session evidence.
+const examples = {
+  pair: ['pair',656,330,'Pairing sheet with an example Studio Mac and an empty passcode field.',
+    'Compare the address and port with the host before pasting a Direct Network link. Choose HTTPS + direct media to avoid sending a LAN passcode.'],
+  screens: ['display',224,64,'The display strip with display 1 selected and display 2 available.',
+    'The resolution belongs to the selected display. The arrow opens display options.'],
+  diagnostics: ['connection',410,254,'Connection details with Tailscale setup, LAN media and HTTPS transfers.',
+    'Read Session setup and Media route separately. Here the server uses Tailscale for setup and the LAN for video.'],
+  grab: ['access',468,180,'Allow Grab Audio enabled for one display. Multiple displays have a separate switch.',
+    'On the remote Mac, open Settings → Access and select an approved viewer. Grant only the permissions you need.'],
+  clipboard: ['files',500,318,'Privacy controls for clipboard directions, HTTPS and transfers with confirmation.',
+    'Check both clipboard directions. File transfers have their own switch. Reconnect after changing transfer settings.'],
+};
+function controlExample(id) {
+  if (!examples[id]) return '';
+  const [name,width,height,alt,caption]=examples[id];
+  const path='/assets/controls/'+name+'.webp';
+  return `<figure class="reference">
+        <a href="${path}" aria-label="Enlarge ${alt}"><img src="${path}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${alt}"></a>
+        <figcaption>${caption} <small>TailRove 1.10.3 controls with example settings. Select to enlarge.</small></figcaption>
+      </figure>`;
+}
+
+
+const further = {
+  recovery: ['tailremote-connection-troubleshooting','Find the failing connection step'],
+  clipboard: ['remote-file-transfer','Transfer files with confirmation'],
+  discover: ['tailremote-connection-troubleshooting','Check a missing Mac'],
+  library: ['manage-multiple-macs','Manage independent sessions'],
+  preferences: ['manage-multiple-macs','Choose settings for each Mac'],
+  layouts: ['macbook-two-monitors','Use a remote Mac with two monitors'],
+  grab: ['office-mac-from-home','Check the office speakers'],
+  keyboard: ['from-browser-to-tailrove','Verify which Mac receives Command-Tab'],
+  routes: ['lan-vs-tailscale','Compare routes on the same network'],
+};
 export function lesson(page, id) {
   const [path, label, check] = checks[id];
   let body =
@@ -148,6 +183,8 @@ export function lesson(page, id) {
   }
   return `<section class="instructions"><h2>${id === 'pitch' ? 'Start your first session' : 'On your Mac'}</h2>
         ${body}
+        ${controlExample(id)}
         <h3>What to check</h3><p>${check} <a href="/${path}/">${label}</a>.</p>
-      </section>`;
+        ${further[id] ? '<p><a href="/blog/'+further[id][0]+'/">'+further[id][1]+'</a></p>' : ''}
+      </section>`.replace(/^ +\n/gm, '');
 }

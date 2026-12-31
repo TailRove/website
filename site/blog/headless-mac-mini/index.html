@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A Mac mini without a monitor | TailRove</title>
-  <meta name="description" content="A Mac mini can respond on the network without offering a screen to share. Test a headless TailRemote desktop before putting the Mac in a home rack.">
+  <title>Set up a headless Mac mini with TailRemote | TailRove</title>
+  <meta name="description" content="Verify remote control with a monitor attached, then disconnect it and test the virtual desktop. Isolate display problems from sleep and network failures.">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffaf5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#190f25">
@@ -18,15 +18,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TailRove">
   <meta property="og:url" content="https://tailrove.com/blog/headless-mac-mini/">
-  <meta property="og:title" content="A Mac mini without a monitor | TailRove">
-  <meta property="og:description" content="A Mac mini can respond on the network without offering a screen to share. Test a headless TailRemote desktop before putting the Mac in a home rack.">
-  <meta property="og:image" content="https://media.tailrove.com/web/images-8f38c94664f308a0/screens-1024.webp">
+  <meta property="og:title" content="Set up a headless Mac mini with TailRemote | TailRove">
+  <meta property="og:description" content="Verify remote control with a monitor attached, then disconnect it and test the virtual desktop. Isolate display problems from sleep and network failures.">
+  <meta property="og:image" content="https://tailrove.com/assets/journal/mini-1600.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/style.css?v=5d9a573f4f46">
-  <link rel="stylesheet" href="/guide.css?v=ede2a0026fc9">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tailrove.com/blog/headless-mac-mini/#content","url":"https://tailrove.com/blog/headless-mac-mini/","name":"A Mac mini without a monitor","description":"A Mac mini can respond on the network without offering a screen to share. Test a headless TailRemote desktop before putting the Mac in a home rack.","inLanguage":"en","image":"https://media.tailrove.com/web/images-8f38c94664f308a0/screens-1024.webp","isPartOf":{"@id":"https://tailrove.com/#website"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"headline":"A Mac mini without a monitor","author":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"mainEntityOfPage":"https://tailrove.com/blog/headless-mac-mini/","datePublished":"2026-12-31"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TailRove","item":"https://tailrove.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tailrove.com/blog/"},{"@type":"ListItem","position":3,"name":"A Mac mini without a monitor","item":"https://tailrove.com/blog/headless-mac-mini/"}]}</script>
+  <link rel="stylesheet" href="/journal.css?v=232268ba69d1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tailrove.com/blog/headless-mac-mini/#content","url":"https://tailrove.com/blog/headless-mac-mini/","name":"Set up a headless Mac mini with TailRemote","description":"Verify remote control with a monitor attached, then disconnect it and test the virtual desktop. Isolate display problems from sleep and network failures.","inLanguage":"en","image":"https://tailrove.com/assets/journal/mini-1600.webp","isPartOf":{"@id":"https://tailrove.com/blog/#content"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"headline":"Set up a headless Mac mini with TailRemote","author":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"mainEntityOfPage":"https://tailrove.com/blog/headless-mac-mini/","datePublished":"2026-12-31","wordCount":486,"dateModified":"2026-12-31"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TailRove","item":"https://tailrove.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tailrove.com/blog/"},{"@type":"ListItem","position":3,"name":"Set up a headless Mac mini with TailRemote","item":"https://tailrove.com/blog/headless-mac-mini/"}]}</script>
   <script src="/downloads.js?v=a968a2fbe9f3" defer></script>
+  <script src="/journal.js?v=b916fcbce4a6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to instructions</a>
@@ -37,35 +38,83 @@
   </nav>
 </header>
 <main id="main">
-  <div class="guide-intro"><div>
-    <h1>A Mac mini without a monitor</h1>
-    <p>A Mac mini can respond on the network without offering a screen to share. Test a headless TailRemote desktop before putting the Mac in a home rack.</p><p class="byline">TailRove · <time datetime="2026-12-31">December 31, 2026</time></p>
-  </div></div>
-  <div class="guide">
-    <aside><strong>On this page</strong><ul><li><a href="#prepare">Keep a way back in</a></li><li><a href="#test">Test without the monitor</a></li><li><a href="#trouble">Separate reachability from video</a></li></ul></aside>
-    <article class="guide-text">
+  <article class="longread">
+    <div class="headline">
+      <h1>Set up a headless Mac mini with TailRemote</h1>
+      <p>Verify remote control with a monitor attached, then disconnect it and test the virtual desktop. Isolate display problems from sleep and network failures.</p>
+      <div class="dateline"><a href="/blog/">By TailRove</a><span>Home lab</span>
+        <time datetime="2026-12-31">December 31, 2026</time><span>3 min read</span></div>
+    </div>
+    <figure class="cover"><span class="art"><img src="/assets/journal/mini-896.webp" srcset="/assets/journal/mini-480.webp 480w, /assets/journal/mini-896.webp 896w, /assets/journal/mini-1600.webp 1600w" sizes="(max-width: 1060px) 100vw, 1040px" alt="A desktop computer on a shelf beside a disconnected HDMI cable." width="1600" height="900" fetchpriority="high"></span></figure>
+    <div class="copy">
+      <div class="tools"><details><summary>In this article</summary><div class="story-links"><a href="#prepare">Establish a working connection first</a><a href="#attached">Check video and control independently</a><a href="#test">Connect with no monitor attached</a><a href="#disconnect">Why the virtual display stays active</a><a href="#trouble">If the creation prompt never appears</a><a href="#idle">Test sleep and restart separately</a></div></details>
+      <button class="share" hidden>Copy link</button><span class="sr" role="status"></span></div>
       <section id="prepare">
-          <h2>Keep a way back in</h2>
-          <p>While a monitor and keyboard are still available, set up the host, grant permissions and confirm access from a second Mac. Keep local recovery available during the test. Remote access cannot replace a required local unlock.</p>
-          <p>In a <a href="/blog/manage-multiple-macs/">home datacenter</a>, give the Mac a recognizable name. Save its Tailscale address privately. Keep Direct Network pairing off shared networks.</p>
-
-        </section>
-        <section id="test">
-          <h2>Test without the monitor</h2>
-          <p>Disconnect the monitor, then reconnect from TailRove. If the server reports no display, the viewer can ask to create a 1920 × 1080 virtual desktop. Approve it once. If the request fails, reconnect and inspect Displays before retrying.</p>
-          <p>Open a normal window, type a line and disconnect. This initial headless desktop stays available after disconnect. Reconnect to check it. A <a href="/virtual-display/">temporary second display</a> next to a physical screen behaves differently.</p>
-
-        </section>
-        <section id="trouble">
-          <h2>Separate reachability from video</h2>
-          <p>If the host disappears, check power, sleep and the network first. If the server responds but sends no picture, check display availability and screen permission locally. A picture with no input points to Accessibility or the viewer’s input checks.</p>
-          <p>TailRemote Server provides one virtual display. Plan for a single virtual desktop on this headless setup. See <a href="/support/#connect">connection help</a>.</p>
-
-        </section>
-
-      <a class="back" href="/blog/">All posts</a>
-    </article>
-  </div>
+    <h2>Establish a working connection first</h2>
+    <p>TailRove can request a 1920 × 1080 virtual desktop when TailRemote Server reports no displays. First confirm that the mini accepts video and input connections with a monitor attached.</p>
+    <ol><li>Sign in on the mini, start <a href="https://tailremote.com/">TailRemote Server</a> and grant it Screen Recording and Accessibility. Leave the mini awake.</li><li><a href="/setup/">Install TailRove</a> on the viewing Mac. Connect both Macs to the same Tailscale network.</li><li>In <strong>Quick Connect</strong>, enter the mini’s Tailscale HTTPS address and port. Choose <strong>Save Computer</strong> so you can repeat the test against the same host.</li></ol>
+  </section>
+<section id="attached">
+    <h2>Check video and control independently</h2>
+    <p>Select the saved mini and choose <strong>Options → Use Tailscale Only</strong>. Keep the viewer windowed. Full-screen display matching can create a virtual screen, which would change the conditions of this test.</p>
+    <p>Open TextEdit on the mini. Type a few characters through the viewer and confirm they appear on both screens. A live desktop with no input points to a different problem from a missing picture. Check the server’s Accessibility permission before removing the monitor.</p>
+  </section>
+<section id="test">
+    <h2>Connect with no monitor attached</h2>
+    <ol><li>Disconnect the viewer using the red power button. Keep the mini signed in and running.</li><li>Unplug the monitor from the mini. Reconnect using <strong>Use Tailscale Only</strong> again.</li><li>If TailRove offers to create a virtual desktop, confirm the request. Open <strong>Displays</strong> and verify that it lists the virtual screen.</li><li>Type in TextEdit again. Disconnect and reconnect once more to check that the desktop remains available.</li></ol>
+    <figure class="experiment mini">
+    <figcaption>After a normal disconnect</figcaption>
+    <div class="choices" hidden role="group" aria-label="After a normal disconnect"><button type="button" aria-pressed="true">Headless Mac</button><button type="button" aria-pressed="false">Mac with a monitor</button></div>
+    <div aria-live="polite"><div class="case">
+      <strong>Headless Mac</strong><div class="scene"><div class="monitors "><div class="display"><span>Virtual desktop</span></div></div></div><p>With no physical screen, the initial virtual desktop stays available for the next connection.</p>
+    </div><div class="case">
+      <strong>Mac with a monitor</strong><div class="scene"><div class="monitors "><div class="display"><span>Physical display</span></div></div></div><p>A temporary second display closes. The Mac still has its physical screen.</p>
+    </div></div>
+    <small>Interactive example · Changes here stay on this page.</small>
+  </figure>
+  </section>
+<section id="disconnect">
+    <h2>Why the virtual display stays active</h2>
+    <p>Removing the mini’s only desktop would leave the next session without a display. TailRove therefore leaves this initial virtual desktop available after a normal disconnect.</p>
+    <p>A <a href="/virtual-display/">temporary second display</a> works differently. If the remote Mac has a physical screen, the viewer can remove the extension it created at disconnect. Keep that distinction in mind when comparing two Macs in the same library.</p>
+  </section>
+<section id="trouble">
+    <h2>If the creation prompt never appears</h2>
+    <ul><li><strong>The mini is offline.</strong> Check power, network access and whether TailRemote Server is running. TailRove must receive the host’s display list before it can offer a desktop.</li><li><strong>A display already appears.</strong> Select its number and test it. A display adapter or an existing virtual desktop can keep the list populated.</li><li><strong>No displays appear.</strong> Confirm both server permissions, end competing sessions and check that the session is unlocked. The host must support virtual displays.</li><li><strong>Creation could not be confirmed.</strong> Reconnect and inspect the display list before trying again. The screen may already exist.</li></ul>
+    <p>The <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/Packages/TailRoveCore/Sources/TailRoveCore/Protocol.swift#L132-L137">eligibility checks</a> run before the prompt. After approval, the <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/Sources/Session.swift#L496-L514">session code</a> checks the host again and looks for the new display.</p>
+    <figure class="movie-inset">
+    <video aria-label="Wake a sleeping Mac with Wake on LAN" width="1280" height="720" controls playsinline preload="none" poster="https://media.tailrove.com/web/images-8f38c94664f308a0/wake-1024.webp">
+      <source src="https://media.tailrove.com/web/videos/wake.mp4" type="video/mp4">
+      <source src="https://media.tailrove.com/web/videos/wake.webm" type="video/webm">
+      <track kind="captions" label="English" srclang="en" src="/watch/wake-on-lan/captions.vtt">
+      <a href="/watch/wake-on-lan/">Watch the tutorial</a>
+    </video>
+    <figcaption>Wake a sleeping Mac with Wake on LAN · 29 seconds · Illustrated demo with AI narration. <a href="/watch/wake-on-lan/#transcript">Transcript</a></figcaption>
+  </figure>
+  </section>
+<section id="idle">
+    <h2>Test sleep and restart separately</h2>
+    <p>Repeat the connection after the mini has been idle long enough to sleep. If you use <a href="/watch/wake-on-lan/">Wake on LAN</a>, confirm that the server responds after the request. Sending a wake packet alone cannot confirm that the mini woke up.</p>
+    <p>Test a restart while you still have physical access. A successful reconnect after sleep does not establish that you can unlock the Mac after a restart. Keep a local recovery option until you’ve verified both cases.</p>
+  </section>
+      <p class="author"><a href="/blog/">All articles</a> · <a href="/blog/feed.xml">Subscribe via RSS</a></p>
+    </div>
+  </article>
+  <aside class="more" aria-label="Related articles"><div><strong>Keep reading</strong><a href="/blog/">All articles <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="pair"><a class="teaser related" data-topic="Home lab" href="/blog/manage-multiple-macs/">
+    <span class="art"><img src="/assets/journal/rack-896.webp" srcset="/assets/journal/rack-480.webp 480w, /assets/journal/rack-896.webp 896w, /assets/journal/rack-1600.webp 1600w" sizes="(max-width: 620px) 90vw, 415px" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+    <div class="standfirst">
+      <h2>Manage multiple Macs in TailRove</h2>
+      <span class="credit">Home lab · 3 min read</span>
+    </div>
+  </a><a class="teaser related" data-topic="Workspaces" href="/blog/macbook-two-monitors/">
+    <span class="art"><img src="/assets/journal/desk-896.webp" srcset="/assets/journal/desk-480.webp 480w, /assets/journal/desk-896.webp 896w, /assets/journal/desk-1600.webp 1600w" sizes="(max-width: 620px) 90vw, 415px" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+    <div class="standfirst">
+      <h2>How to use two monitors with a remote Mac</h2>
+      <span class="credit">Workspaces · 3 min read</span>
+    </div>
+  </a></div>
+  </aside>
 </main>
 <footer>
   <a class="brand" href="/"><img alt="" src="/assets/mark.webp" width="36" height="36">TailRove</a>

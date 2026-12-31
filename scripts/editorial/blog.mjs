@@ -1,175 +1,65 @@
-// Use the actual editorial date. The feed uses stable canonical URLs as GUIDs.
-export const posts = [
-  [
-    '2026-12-31',
-    'from-browser-to-tailrove',
-    'From a TailRemote browser tab to a Mac window',
-    'Already have a TailRemote bookmark? You can keep the same host. Here’s how to switch viewers, check the route and send Command-Tab to the right Mac.',
-    [
-      'bookmark',
-      'Start with the address that works',
-      'Open your existing bookmark on a trusted computer. Confirm the desktop belongs to the Mac you expect. A Tailscale HTTPS address can go into Quick Connect. A Direct Network link can contain a passcode. Treat it like a password and keep it out of shared notes.',
-      'Finish any transfers and close your browser session. If another viewer is connected, check who is using the machine before taking over. Leave TailRemote Server running.',
-    ],
-    [
-      'save',
-      'Make your first connection repeatable',
-      'Install [TailRove on the Mac in front of you](/#install). Open Discover, find the remote Mac and choose Save as Computer from the three-dot menu. If the list is empty, try [Quick Connect](/watch/quick-connect/) with the server’s Tailscale address.',
-      'On a trusted private LAN, select the saved computer and choose Options → Pair with LAN. Match the IP address and port before pasting the Direct Network link or entering the passcode. Pairing uses unencrypted HTTP. On a shared network, use [Tailscale Only](/tailscale-remote-desktop/) instead.',
-    ],
-    [
-      'check',
-      'Give the connection a two-minute test',
-      'Open a blank document remotely. Type a line. Click the toolbar keyboard and try Command-Tab. If the local app switcher appears, check [input permission and capture](/remote-desktop-keyboard/). Turn capture off again.',
-      'Disconnect and double-click your saved Mac. Check the LAN or Tail badge. Now try a second display or audio, one change at a time. The browser remains available if you need to isolate a connection problem.',
-    ],
-  ],
-  [
-    '2026-12-31',
-    'first-tailremote-connection',
-    'Your first TailRemote connection, before leaving home',
-    'A working connection on home Wi-Fi tells you little about tomorrow’s office connection. Test both paths while you can still reach the other Mac.',
-    [
-      'host',
-      'Make the host easy to identify',
-      'Start [TailRemote Server](https://tailremote.com/) on the Mac that stays home. Grant Screen Recording and Accessibility there. Note its name and Tailscale HTTPS address privately. Check that it stays awake and connected.',
-      'On the Mac you take with you, [install TailRove](/setup/). Allow Local Network access for discovery. Save the host. Confirm that you can see its screen and move a window. Seeing the picture alone does not test input.',
-    ],
-    [
-      'outside',
-      'Rehearse the trip',
-      'Connect both Macs to your Tailscale network. With permission, move the viewing Mac to a different network, such as a personal hotspot. Choose Use Tailscale Only. Open the saved host and look for Tail in the toolbar.',
-      'If Discover is empty, try the HTTPS address in Quick Connect. Check that the server is reachable and the network allows the connection. A gray dot can also mean the first check is still running.',
-    ],
-    [
-      'handoff',
-      'Before you close the lid',
-      'Disconnect and reconnect once. Confirm the host you plan to leave behind stays awake under the conditions you expect. Do not assume a closed laptop lid, a reboot or a locked disk will leave the same desktop available.',
-      'For the reverse trip, follow the same test with the office Mac as the host. Check workplace policy before enabling remote access. [Troubleshoot a dropped connection](/watch/reconnect/).',
-    ],
-  ],
-  [
-    '2026-12-31',
-    'headless-mac-mini',
-    'A Mac mini without a monitor',
-    'A Mac mini can respond on the network without offering a screen to share. Test a headless TailRemote desktop before putting the Mac in a home rack.',
-    [
-      'prepare',
-      'Keep a way back in',
-      'While a monitor and keyboard are still available, set up the host, grant permissions and confirm access from a second Mac. Keep local recovery available during the test. Remote access cannot replace a required local unlock.',
-      'In a [home datacenter](/blog/manage-multiple-macs/), give the Mac a recognizable name. Save its Tailscale address privately. Keep Direct Network pairing off shared networks.',
-    ],
-    [
-      'test',
-      'Test without the monitor',
-      'Disconnect the monitor, then reconnect from TailRove. If the server reports no display, the viewer can ask to create a 1920 × 1080 virtual desktop. Approve it once. If the request fails, reconnect and inspect Displays before retrying.',
-      'Open a normal window, type a line and disconnect. This initial headless desktop stays available after disconnect. Reconnect to check it. A [temporary second display](/virtual-display/) next to a physical screen behaves differently.',
-    ],
-    [
-      'trouble',
-      'Separate reachability from video',
-      'If the host disappears, check power, sleep and the network first. If the server responds but sends no picture, check display availability and screen permission locally. A picture with no input points to Accessibility or the viewer’s input checks.',
-      'TailRemote Server provides one virtual display. Plan for a single virtual desktop on this headless setup. See [connection help](/support/#connect).',
-    ],
-  ],
-  [
-    '2026-12-31',
-    'office-mac-from-home',
-    'Connect to your office Mac from home',
-    'Start by confirming that your employer allows remote access from your home Mac. Then check the connection, clipboard and sound before opening work documents.',
-    [
-      'office',
-      'Before leaving the office',
-      'Ask which remote software, devices and network paths your workplace permits. Use the approved route. If it permits TailRemote Server and Tailscale, [set up the two Macs](/setup/) and test your work account before leaving.',
-      'Avoid sharing a Direct Network link with colleagues. It contains a passcode. Confirm who can see the physical display and hear the speakers. A remote connection alone does not promise privacy.',
-    ],
-    [
-      'home',
-      'Keep work on the right Mac',
-      'Choose Use Tailscale Only on a shared network. Check the host identity and Tail badge before opening files. Review [clipboard directions](/watch/shared-clipboard/) and leave file sharing off unless approved.',
-      'Open a blank document and check where Command-Tab goes. If switching between home and work apps is awkward, require a click to resume [keyboard capture](/remote-desktop-keyboard/).',
-    ],
-    [
-      'finish',
-      'End the work session',
-      'Save your work and follow your workplace’s lock procedure. Disconnect explicitly. Hiding remote windows leaves the connection running. If you enabled [Grab Audio](/watch/grab-audio/), check where sound will play when the session ends.',
-    ],
-  ],
-  [
-    '2026-12-31',
-    'manage-multiple-macs',
-    'Managing several Macs in a home datacenter',
-    'When several Macs offer the same service, start by making the machines easy to tell apart. Then test discovery, saved addresses and recovery separately.',
-    [
-      'save',
-      'Give each Mac a role',
-      'Use distinct names for your build machine, media Mac and test host. Run TailRemote Server on each Mac you intend to control. Save the computers in Discover and [pin frequently used Macs](/watch/saved-macs/). Open a second viewer window with Command-N.',
-      'A green dot reports a response. It cannot tell you who is working on the machine. Check for active sessions before taking control.',
-    ],
-    [
-      'route',
-      'After a network change',
-      'If a Mac reappears at a different address, compare its saved details with the server. A matching device ID can help recognize the machine. It does not authorize a new address. Never paste a pairing link into public troubleshooting notes.',
-      'Use [separate preferences](/watch/per-mac-settings/) for a text-heavy build host and a media computer. Test any [Wake on LAN](/watch/wake-on-lan/) setup while you can still reach the rack.',
-    ],
-    [
-      'recover',
-      'Recover one host at a time',
-      'If all machines disappear together, check the viewer network first. If only one disappears, check power and the server on that Mac. For a reachable Mac with no display, see [headless startup](/blog/headless-mac-mini/).',
-    ],
-  ],
-  [
-    '2026-12-31',
-    'macbook-two-monitors',
-    'Use a MacBook as a two-monitor remote workstation',
-    'A MacBook at your desk can put one remote desktop on each connected monitor. The host can supply its built-in screen plus a virtual second display.',
-    [
-      'local',
-      'Check the desk first',
-      'Confirm that macOS can extend your local desktop across both monitors. Mirrored screens show the same picture. If you cannot move a local window from one monitor to the other, fix the local arrangement first.',
-      'Connect in Single and open Displays. If the remote Mac has only a built-in screen, [add one virtual display](/watch/virtual-display/). If two remote desktops already exist, select those instead.',
-    ],
-    [
-      'place',
-      'Put each window where it belongs',
-      'Choose [Separate Windows](/watch/multiple-monitors/). Move a viewer to each local screen and enter full screen. Use Match local monitor for the virtual screen when its size differs. Check the resolution of each selected display.',
-      'If text looks soft, inspect the delivered pixels. The option to optimize multiple displays for motion can lower stream resolution without changing the host desktop.',
-    ],
-    [
-      'leave',
-      'Pack up the MacBook',
-      'Enable Remember display layout. Return to Single when working from the laptop screen. Keeping the virtual display until disconnect lets you return to it in the same session. [Restoring app windows](/watch/restore-workspace/) after a reconnect needs the companion and host permissions.',
-    ],
-  ],
-  [
-    '2026-12-31',
-    'playback-buffer',
-    'When does a smoother remote desktop feel slower?',
-    'In our 60 FPS simulation, Smooth cut the longest gap between frames from 57 to 24 ms. It added 36 ms of waiting per frame on average.',
-    [
-      'result',
-      'What changed at 60 frames per second?',
-      'We delayed six arrivals by 40 ms in a simulated 30-second video. Interactive left a longest scheduled interval of 56.67 ms. Smooth reduced that interval to 23.67 ms and added 35.64 ms of average waiting time.',
-      'Balanced scheduled a longest interval of 55.67 ms with 12.31 ms of mean added wait. When the interruptions reached 150 ms, all three modes still had six gaps longer than two frames. These are scheduling intervals, not measured input latency or delivered FPS.',
-    ],
-    [
-      'method',
-      'Repeat the simulation',
-      'The test used [TailRove 1.10.3 frame scheduling](https://github.com/TailRove/TailRove/blob/v1.10.3/Packages/TailRoveCore/Sources/TailRoveCore/Media.swift#L63), Apple M5 Pro, macOS 27.0.1 and optimized Swift 6.4.4. We simulated 60 and 120 source FPS, three modes and delays of 0, 40 and 150 ms. No network, decoder, audio or display participated.',
-      'Append the [Swift simulation](/blog/playback-buffer/simulation.swift.txt) to the definitions from PlaybackMode up to, but excluding, FrameIntervals in that source. Compile as main.swift with swiftc -O. Delays occur at seconds 2, 7, 12, 17, 22 and 27. Jitter is fixed at 6 ms and arrivals stay at least 1 ms apart.',
-      'Read the [18 test results](/blog/playback-buffer/results.csv). The mean includes the first wait. The longest interval excludes startup. Every timestamp advanced across all 48,600 scheduled frames.',
-    ],
-    [
-      'live',
-      'What happened on real Macs?',
-      'In earlier Mac-to-Mac compatibility checks, one and two displays worked over both LAN and Tailscale. Separate checks received 3456 × 2234 video in H.264 SDR and HEVC HDR10 on both routes. Neither route sustained 120 FPS in our [earlier testing](https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#L446).',
-      'Those checks used different sessions and workloads. They cannot establish which route or viewer is faster. A requested frame rate is an upper limit.',
-    ],
-    [
-      'measure',
-      'Measure your own connection',
-      'Use [Connection details](/watch/connection-details/) → Diagnostics and benchmark. Repeat the same 30-second motion sequence at least five times per route after warmup. Hold resolution, display count, refresh rate, codec and sound constant. Document retries and whether Tailscale used a relay.',
-      'Compare displayed FPS, decoded FPS, freezes, network round trip and traffic per display. Start with Interactive for typing. Try Smooth for uneven video without sound. Grouped audio and video let WebRTC handle sync, which can change the effect of your [playback choice](/watch/playback-modes/).',
-    ],
-  ],
-];
+import fix from './stories/tailremote-connection-troubleshooting.mjs';
+import files from './stories/remote-file-transfer.mjs';
+import lan from './stories/lan-vs-tailscale.mjs';
+import desk from './stories/macbook-two-monitors.mjs';
+import browser from './stories/from-browser-to-tailrove.mjs';
+import train from './stories/first-tailremote-connection.mjs';
+import mini from './stories/headless-mac-mini.mjs';
+import office from './stories/office-mac-from-home.mjs';
+import rack from './stories/manage-multiple-macs.mjs';
+import frames from './stories/playback-buffer.mjs';
+
+// Display order. Feed GUIDs and article URLs come from the original slugs.
+export const posts = [lan, fix, files, desk, train, browser, frames, office, mini, rack];
+export const features = {
+  [lan[1]]: {
+    key: 'lan', category: 'Engineering', next: [frames, train],
+    alt: 'A yellow Ethernet cable connected to a network switch beside a Mac mini.',
+    film: 'diagnostics', after: 'run', demo: 'path',
+  },
+  [fix[1]]: {
+    key: 'fix', category: 'Getting started', next: [train, lan],
+    alt: 'An unplugged Ethernet cable next to a Mac mini on a wooden desk.',
+    film: 'recovery', after: 'session', demo: 'discovery',
+  },
+  [files[1]]: {
+    key: 'files', category: 'Workspaces', next: [browser, lan],
+    alt: 'Two prints of a yellow house by the coast beside a memory card and a closed laptop.',
+    film: 'clipboard', after: 'paste', demo: 'enable',
+  },
+  [desk[1]]: {
+    key: 'desk', category: 'Workspaces', next: [office, frames],
+    alt: 'Concert program layout and marked proof on two monitors beside a closed laptop.',
+    film: 'layouts', after: 'place', demo: 'local',
+  },
+  [train[1]]: {
+    key: 'train', category: 'Getting started', next: [browser, office],
+    alt: 'A laptop and phone on a train table beside rain-streaked glass.',
+    film: 'routes', after: 'route', demo: 'outside',
+  },
+  [browser[1]]: {
+    key: 'browser', category: 'Getting started', next: [train, desk],
+    alt: 'A hand holds a train station photograph beside a MacBook showing a close-up of the station clock.',
+    film: 'keyboard', after: 'check', demo: 'bookmark',
+  },
+  [frames[1]]: {
+    key: 'frames', category: 'Engineering', next: [lan, desk],
+    alt: 'A farmhouse comes into focus beyond blurred fence posts from a moving train.',
+    film: 'diagnostics', after: 'live', demo: 'result',
+  },
+  [office[1]]: {
+    key: 'office', category: 'Workspaces', next: [desk, train],
+    alt: 'Headphones hang on a chair in an empty editing studio with two speakers.',
+    film: 'grab', after: 'headphones', demo: 'home',
+  },
+  [mini[1]]: {
+    key: 'mini', category: 'Home lab', next: [rack, desk],
+    alt: 'A desktop computer on a shelf beside a disconnected HDMI cable.',
+    film: 'wake', after: 'trouble', demo: 'test',
+  },
+  [rack[1]]: {
+    key: 'rack', category: 'Home lab', next: [mini, train],
+    alt: 'Two nearly identical computers labeled Build and Test with masking tape.',
+    film: 'library', after: 'save', demo: 'route',
+  },
+};

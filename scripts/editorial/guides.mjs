@@ -13,8 +13,9 @@ export const guides = [
     [
       'switch',
       'How do I switch from the browser?',
-      'Finish any file transfers and close the browser session. Open Quick Connect and enter the same Tailscale HTTPS address. For a trusted LAN, use the saved computer’s pairing window instead. Keep any link containing a passcode private.',
-      'Save the computer in Discover. Open it again from the sidebar and check the route in the toolbar. [Follow the browser migration](/blog/from-browser-to-tailrove/) if a saved bookmark no longer connects.',
+      'Finish file transfers and disconnect the browser viewer. Leave TailRemote Server running. If your bookmark uses Tailscale HTTPS, copy the server address including its port into [Quick Connect](/watch/quick-connect/). Remove any page fragment. Check the name and choose Save Computer if you want to reconnect from the sidebar.',
+      'For a Direct Network link on a trusted LAN, open Discover and double-click the verified host. Use the [pairing window](/watch/lan-pairing/) only when the displayed address and port match the server. A pairing link contains a secret. Direct Network sends the passcode over plain HTTP.',
+      'Check the video route in the toolbar. If a saved address fails, [check the last successful step](/blog/tailremote-connection-troubleshooting/). To go back, disconnect TailRove and reopen your browser bookmark. [Compare both viewers](/compare/tailremote-browser/).',
     ],
     [
       'features',
@@ -65,7 +66,7 @@ export const guides = [
       'diagnose',
       'If the host is missing',
       'Confirm that the host is awake and TailRemote Server is listening. A Tailscale peer alone will not appear in Discover. Check the server address, certificate and network permissions before retrying. Keep certificate verification enabled.',
-      'If video starts and stops, [inspect the session](/watch/connection-details/) before changing quality. A low frame count on an idle desktop is normal.',
+      'If video starts and stops, [inspect the session](/watch/connection-details/) before changing quality. A low frame count on an idle desktop is normal. During motion, [compare frame gaps on LAN and Tailscale](/blog/lan-vs-tailscale/#measurements).',
     ],
   ],
   [
@@ -142,7 +143,7 @@ export const guides = [
       'enable',
       'Test with Command-Tab',
       'On the viewing Mac, grant TailRove the requested input permission in Privacy & Security. Look for Device Control and Data Access or Accessibility, depending on macOS. The server’s permission on the remote Mac is separate.',
-      'Enable capture and hold Command while tapping Tab. The app switcher should appear on the remote desktop. Release Command to choose the app. [See the shortcut demonstration](/watch/keyboard-shortcuts/).',
+      'Enable capture and hold Command while tapping Tab. The app switcher should appear on the remote desktop. Release Command to choose the app. [See the shortcut demonstration](/watch/keyboard-shortcuts/) or [verify capture after switching from the browser](/blog/from-browser-to-tailrove/#check).',
     ],
     [
       'pause',
@@ -166,12 +167,12 @@ export const compare = [
     'browser',
     'TailRove or the TailRemote browser viewer?',
     'The [TailRemote project](https://tailremote.com/apps) offers its browser viewer free of charge. For a quick connection from a computer where you cannot install software, use the [TailRemote browser viewer](https://tailremote.com/). TailRove is an independent, free Mac download. Both approaches can reach the same TailRemote host.',
-    'Choose [TailRove](/tailremote-client/) for a saved Mac sidebar, system shortcut capture and separate full-screen windows. Start with [the browser migration checklist](/blog/from-browser-to-tailrove/) to keep your existing host.',
+    'Choose [TailRove](/tailremote-client/) for a saved Mac sidebar, system shortcut capture and separate full-screen windows. Start with [the browser migration checklist](/tailremote-client/#switch) to keep your existing host. [Compare browser and Mac controls](/compare/tailremote-browser/).',
   ],
   [
     'apple',
     'Apple Screen Sharing',
-    'If both Macs already use Apple’s built-in Screen Sharing, try that first. [Apple’s High Performance mode](https://support.apple.com/guide/mac-help/mchl1883115d/mac) supports stereo audio and high frame rates on compatible hardware. Check Apple’s virtual display limits if you need a second screen. For an existing TailRemote host, TailRove avoids changing sharing systems.',
+    'If both Macs already use Apple’s built-in Screen Sharing, try that first. [Apple’s High Performance mode](https://support.apple.com/guide/mac-help/mchl1883115d/mac) supports stereo audio and high frame rates on compatible hardware. Check Apple’s virtual display limits if you need a second screen. For an existing TailRemote host, TailRove avoids changing sharing systems. [Compare Apple’s modes with TailRove](/compare/apple-screen-sharing/).',
   ],
   [
     'screens',
@@ -181,7 +182,7 @@ export const compare = [
   [
     'jump',
     'Jump Desktop',
-    '[Jump Desktop’s Fluid workflow](https://changelog.jumpdesktop.com/new-multi-monitor-experience-for-fluid-4aUVfq) lets you dedicate selected local monitors to remote screens. Jump documents [system shortcuts](https://docs.jumpdesktop.com/viewer/session/system-shortcuts/) and [remote audio](https://docs.jumpdesktop.com/viewer/session/audio/). Check [which plan covers your devices](https://jumpdesktop.com/pricing-plans.html). If your host already runs Fluid, use a compatible client. With TailRemote, choose Separate Windows in TailRove.',
+    '[Jump Desktop’s Fluid workflow](https://changelog.jumpdesktop.com/new-multi-monitor-experience-for-fluid-4aUVfq) lets you dedicate selected local monitors to remote screens. Jump documents [system shortcuts](https://docs.jumpdesktop.com/viewer/session/system-shortcuts/) and [remote audio](https://docs.jumpdesktop.com/viewer/session/audio/). Check [which plan covers your devices](https://jumpdesktop.com/pricing-plans.html). If your host already runs Fluid, use a compatible client. With TailRemote, choose Separate Windows in TailRove. [Compare virtual display limits](/compare/jump-desktop/).',
   ],
   [
     'anydesk',
@@ -199,9 +200,24 @@ export const compare = [
     '[RustDesk](https://rustdesk.com/docs/en/) offers a free open-source server and a paid professional server for people managing their own infrastructure. On Macs, review [RustDesk’s control and input permissions](https://rustdesk.com/docs/en/client/mac/). TailRove uses a separate TailRemote host on the Mac you control. It does not connect to RustDesk servers.',
   ],
   [
+    'chrome',
+    'Chrome Remote Desktop',
+    'For a one-time support call, [Chrome Remote Desktop](https://support.google.com/chrome/answer/1649523?hl=en) lets someone generate a single-use code and approve the person connecting. A support code grants broad control. Only share it with someone you trust. For occasional access to an existing TailRemote host, open the TailRemote browser viewer. For ongoing access from your own Mac, save the host in TailRove.',
+  ],
+  [
+    'parsec',
+    'Parsec',
+    'Need three screens from one host at the same time? [Parsec documents Add Screens](https://support.parsec.app/hc/en-us/articles/32381733729044-Multiple-Monitors-and-Virtual-Displays) for Teams and Warp, with per-screen quality settings. Adding a window for an existing monitor and creating a new virtual monitor are separate actions. For a Mac laptop with one built-in screen and one extra desktop, see [TailRove’s physical and virtual layout](/virtual-display/).',
+  ],
+  [
+    'splashtop',
+    'Splashtop',
+    'If your company already manages Macs through Splashtop, ask which [multi-monitor views](https://www.splashtop.com/features/multi-monitor-remote-desktop) your plan includes. To create a display on the host, check the [Mac Virtual Display requirements](https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/43559930853275-Mac-Virtual-Display), including the Streamer version. TailRove requires a separate TailRemote Server installation. Check with the administrator before adding remote access software.',
+  ],
+  [
     'test',
     'Compare on the same task',
-    'The [TailRove tour](/watch/product-tour/) shows the Mac workflow. Support for sound and special keys can vary with the host operating system, permissions and plan. Omitted features are unverified. Use the same pair of computers and network. Try switching apps, reading small text, playing speech and recovering after disconnecting. Check licensing for your use directly with each provider. See [what our playback test measures](/blog/playback-buffer/) before comparing numbers.',
+    'TailRove publishes this guide using the linked providers’ documentation. The [TailRove tour](/watch/product-tour/) shows the Mac workflow. Support for sound and special keys can vary with the host operating system, permissions and plan. Omitted features are unverified. Use the same pair of computers and network. Try switching apps, reading small text, playing speech and recovering after disconnecting. Check licensing for your use directly with each provider. See [what our playback test measures](/blog/playback-buffer/) before comparing numbers.',
   ],
 ];
 

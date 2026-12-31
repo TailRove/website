@@ -1,0 +1,71 @@
+export default [
+  '2026-12-31',
+  'playback-buffer',
+  'Why a 60 FPS remote desktop can still stutter',
+  'Compare Interactive, Balanced and Smooth with repeatable frame delays. Then use TailRove’s diagnostics to distinguish delivery gaps from slow decoding.',
+  [
+    'opening',
+    'Measure the gap between frames',
+    'At 60 FPS, evenly spaced frames arrive about 16.67 ms apart. A burst of frames after a pause can bring the average back to 60 FPS while leaving a visible interruption.',
+    'In [our two-Mac measurements](/blog/lan-vs-tailscale/#measurements), all ten single-display runs had gaps longer than 160 ms. The simulation below asks a narrower question. What happens if only the viewer’s scheduling policy changes?',
+    'TailRove’s **Playback** setting controls how long the viewer can hold decoded frames before presenting them. The quality profile sets a different limit on frame rate and bitrate. Keep the profile fixed when comparing playback modes.',
+  ],
+  [
+    'result',
+    'What a 40 ms delay costs',
+    'In a 30-second simulation at 60 FPS, delaying one frame every five seconds by 40 ms produced these results in TailRove 1.10.3.',
+    [
+      '- **Interactive** scheduled frames immediately. The longest interval was 56.67 ms, with no added wait.',
+      '- **Balanced** reduced the longest interval to 55.67 ms. Its mean wait was 12.31 ms.',
+      '- **Smooth** reduced the longest interval to 23.67 ms. Its mean wait was 35.64 ms.',
+    ].join('\n'),
+    'Smooth cut the worst gap by 33 ms compared with Interactive. It did so by holding frames longer, which can make pointer feedback feel delayed. The chart compares scheduled presentation times. It cannot predict total input latency.',
+  ],
+  [
+    'steady',
+    'Choose a mode for each display',
+    '**Interactive** is a useful baseline for typing and pointer work. **Balanced** adapts to recent frame arrivals and allows up to 50 ms of extra buffering. **Smooth** allows up to 115 ms and can absorb larger bursts during video playback.',
+    'Select the **0 ms** test above. At 60 FPS all three modes now have the same 16.67 ms maximum gap. Smooth still adds 33 ms of average wait in this simulation. If delivery is already steady, that extra wait buys no improvement here.',
+    'Open **Displays**, select a numbered screen and choose **Playback**. You can keep an editing timeline on Interactive while a second screen uses Smooth for preview. Enable **Display settings → Remember on this display** to retain the choice.',
+  ],
+  [
+    'limit',
+    'When buffering cannot compensate',
+    'Set the simulated delay to **150 ms** at 60 FPS. Every mode produces six intervals longer than two frame periods. Even Smooth leaves a 133.67 ms maximum gap. The delay exceeds its reserve.',
+    'Changing the source rate also changes the comparison. At 120 FPS, two frame periods total 16.67 ms. With a 40 ms delay, Smooth’s longest interval is 15.33 ms. That figure assumes the source actually generates 120 frames per second.',
+    'In [live Mac tests over LAN and Tailscale](https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#L446), both routes accepted a 120 FPS target. Neither sustained it. The simulation isolates the viewer’s scheduler, so it cannot tell you which network is faster.',
+  ],
+  [
+    'live',
+    'Identify where frames slow down',
+    'Click a toolbar measurement to open [Connection details](/watch/connection-details/). Compare readings during continuous motion. A still desktop can produce long intervals because the host has little to send.',
+    [
+      '- **Host FPS falls first.** Check the source refresh rate and encoder load. Try one display at a lower resolution.',
+      '- **Host FPS stays steady but decoded FPS falls.** Check packet loss, jitter and decode time. Compare the same activity on another route before blaming the decoder.',
+      '- **Decoded FPS stays steady but displayed FPS falls.** Check presentation timing and local display load. Displayed FPS requires the native renderer on macOS 14.4 or later.',
+    ].join('\n'),
+    'With AVFoundation, compare **Delivery gap · raw max** with **Scheduled gap · max**. The first measures intervals between WebRTC callbacks. The second measures the timing requested after buffering. Neither measures physical panel refreshes.',
+  ],
+  [
+    'measure',
+    'Run a controlled comparison',
+    [
+      '1. Pick one display and a repeatable clip. Keep the route, resolution, codec, profile and refresh rate fixed. Disable viewer audio for the first comparison.',
+      '2. Select Interactive. In **Diagnostics and benchmark**, choose **Start 30-second benchmark** and play the same segment for the full run.',
+      '3. Repeat with Balanced and Smooth. Let the queue settle between modes. Repeat any run marked mixed or incomplete.',
+      '4. Compare the gap readings and test pointer response. Choose the lowest delay that gives acceptable motion. Repeat with audio enabled.',
+    ].join('\n'),
+    'When audible tracks share a WebRTC stream, TailRove lets WebRTC synchronize playback and drains its extra video queue. Separate streams can leave audio ahead of buffered video.',
+  ],
+  [
+    'method',
+    'Reproduce the simulation',
+    'The [test harness](/blog/playback-buffer/simulation.swift.txt) uses a simulated clock and a fixed jitter input of 6 ms. It delays one frame at seconds 2, 7, 12, 17, 22 and 27. Later arrivals remain ordered and at least 1 ms apart.',
+    [
+      '1. Copy the definitions from PlaybackMode through FramePacing in [Media.swift for TailRove 1.10.3](https://github.com/TailRove/TailRove/blob/v1.10.3/Packages/TailRoveCore/Sources/TailRoveCore/Media.swift#L56). Stop before FrameIntervals.',
+      '2. Append the harness and save the combined file as main.swift. Compile with `swiftc -O main.swift -o playback` and run `./playback`.',
+      '3. Compare the output with the [18 reference rows](/blog/playback-buffer/results.csv). The longest interval excludes startup. Mean wait includes the first frame.',
+    ].join('\n'),
+    'The simulation checks scheduling across 48,600 frames. It runs without a network, video decoder or physical display.',
+  ],
+];

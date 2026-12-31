@@ -15,7 +15,13 @@ The viewer supports keyboard capture, text and link sharing, audio, multiple mon
 - [Setup](https://tailrove.com/setup/): Instructions in eight languages. Videos have English narration and captions.
 - [Remote desktop guides](https://tailrove.com/guides/): Connections, virtual displays, dual monitors, audio and keyboard capture.
 - [Compare viewers](https://tailrove.com/compare/): Documented differences in host requirements and workflows.
-- [TailRove blog](https://tailrove.com/blog/): First connections and playback research. [RSS](https://tailrove.com/blog/feed.xml).
+- [TailRove blog](https://tailrove.com/blog/): Technical articles on remote access, keyboard capture, displays, audio and playback diagnostics. [RSS](https://tailrove.com/blog/feed.xml).
+- [TailRove vs. TailRemote browser](https://tailrove.com/compare/tailremote-browser/): Same server, different viewers. Compare installation, input and display controls.
+- [TailRove vs. Apple Screen Sharing](https://tailrove.com/compare/apple-screen-sharing/): Standard and High Performance modes, host visibility and display limits.
+- [LAN vs. Tailscale](https://tailrove.com/blog/lan-vs-tailscale/): 20 same-network sessions with one and two displays. Compare direct Tailscale with LAN. See [30 stream measurements](https://tailrove.com/blog/lan-vs-tailscale/runs.csv).
+- [Jump Desktop vs. TailRove](https://tailrove.com/compare/jump-desktop/): Physical and virtual screens, plan requirements and reconnection.
+- [Troubleshoot a connection](https://tailrove.com/blog/tailremote-connection-troubleshooting/): Distinguish discovery, address, pairing, video and control failures.
+- [Transfer files between Macs](https://tailrove.com/blog/remote-file-transfer/): Opt-in, transfer routes, Finder, screenshots and safe retries.
 - [Playback experiments](https://tailrove.com/blog/playback-buffer/): Synthetic scheduling results are separate from historical compatibility checks. Neither tested route sustained 120 FPS.
 - [Long-form reference](https://tailrove.com/llms-full.txt): English guides, articles and tutorial transcripts.
 

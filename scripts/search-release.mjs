@@ -21,7 +21,63 @@ export function plan(paths, urls = pages()) {
 function validate(key) {
   assert.ok(/^[a-zA-Z0-9-]{8,128}$/.test(key || ''), 'Configure a valid public IndexNow verification value');
 }
-export async function notify(urls, key, request = fetch) {
+// Retry only stale or temporarily unavailable GETs. One time budget for the
+// whole batch prevents a large rollout from waiting for each page in turn.
+const cacheDelays = [15000, 45000, 120000, 180000, 240000];
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+export async function checkPublished(entries, request, {delays = [], wait = sleep} = {}) {
+  const pending = new Map(entries);
+  for (const delay of [0, ...delays]) {
+    if (delay) await wait(delay);
+    for (const [url, expected] of pending) {
+      const response = await request(url, {redirect:'error', signal:AbortSignal.timeout(15000)});
+      if ([404, 502, 503, 504].includes(response.status)) {
+        await response.body?.cancel();
+        continue;
+      }
+      assert.equal(response.status, 200, url);
+      const body = await response.text();
+      if (body.trim() !== expected.trim()) continue;
+      if (url.endsWith('/')) {
+        assert.ok(body.includes('rel="canonical" href="' + url + '"'), url);
+        assert.ok(!/noindex/i.test((response.headers.get('x-robots-tag') || '') + body), url);
+      }
+      pending.delete(url);
+    }
+    if (!pending.size) return;
+  }
+  throw new Error('Live content is stale or unavailable: ' + [...pending.keys()].join(', '));
+}
+
+export async function checkRedirects(request = fetch) {
+  // Never follow a returned location or request an installer.
+  for (const host of ['www.tailrove.com', 'tailremoteclient.com', 'www.tailremoteclient.com']) {
+    for (const path of ['/', '/watch/quick-connect/?qa=1']) {
+      let current = 'https://' + host + path;
+      const target = origin + path;
+      for (let hop = 0; hop < 2 && current !== target; hop++) {
+        const r = await request(current, {method:'HEAD', redirect:'manual', signal:AbortSignal.timeout(15000)});
+        assert.ok([301,308].includes(r.status), current + ' expected permanent redirect');
+        const next = r.headers.get('location');
+        assert.ok(next === target || next === 'https://www.tailrove.com' + path ||
+          next === 'https://tailremoteclient.com' + path, current + ' lost its destination or query');
+        current = next;
+      }
+      assert.equal(current, target);
+    }
+  }
+}
+
+export async function verifySite(request = fetch, options) {
+  const entries = ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'blog/feed.xml']
+    .map(path => [origin + '/' + path, read(path)]);
+  for (const url of pages()) entries.push([url, read(file(url))]);
+  await checkPublished(entries, request, options);
+  await checkRedirects(request);
+}
+
+
+export async function notify(urls, key, request = fetch, options) {
   if (!urls.length) return;
   validate(key);
   const valid = new Set(pages());
@@ -29,17 +85,8 @@ export async function notify(urls, key, request = fetch) {
     urls.every((url) => valid.has(url)),
     'URL outside current sitemap'
   );
-  const exact = async (url, expected) => {
-    const response = await request(url, { redirect: 'error', signal: AbortSignal.timeout(15000) });
-    assert.equal(response.status, 200);
-    assert.ok(
-      (await response.text()).trim() === expected.trim(),
-      'Live content is stale. Wait for cache refresh.'
-    );
-  };
   const keyLocation = origin + '/' + key + '.txt';
-  await exact(keyLocation, key);
-  for (const url of urls) await exact(url, read(file(url)));
+  await checkPublished([[keyLocation, key], ...urls.map(url => [url, read(file(url))])], request, options);
   const response = await request('https://api.indexnow.org/indexnow', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
@@ -62,14 +109,8 @@ async function main() {
     return;
   }
   if (mode === '--verify') {
-    for (const url of pages()) {
-      const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(15000) });
-      assert.equal(response.status, 200, url);
-      const html = await response.text();
-      assert.ok(html.includes('rel="canonical" href="' + url + '"'), url);
-      assert.ok(!/noindex/i.test((response.headers.get('x-robots-tag') || '') + html), url);
-    }
-    console.log('Live sitemap pages passed status, redirects, robots and canonical checks.');
+    await verifySite(fetch, {delays:cacheDelays});
+    console.log('Published sitemap, pages, references, feed and redirects match.');
     return;
   }
   assert.ok(['--preview', '--submit'].includes(mode));
@@ -80,7 +121,7 @@ async function main() {
   if (!base) paths.push(...git('ls-files', '--others', '--exclude-standard', 'site/'));
   const urls = plan(paths);
   console.log(urls.length + ' changed canonical pages', urls.join('\n'));
-  if (mode === '--submit' && urls.length) console.log('IndexNow status', await notify(urls, key));
+  if (mode === '--submit' && urls.length) console.log('IndexNow status', await notify(urls, key, fetch, {delays:cacheDelays}));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((e) => {

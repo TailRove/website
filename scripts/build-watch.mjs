@@ -271,7 +271,7 @@ const records = buildEditorial({home, escape, output, version, catalog, read,
 output('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 ${pages.map(path => `  <url><loc>${home + path}</loc></url>`).join('\n')}
-${records.map(({path,date})=>`  <url><loc>${home+path}</loc>${date?'<lastmod>'+date+'</lastmod>':''}</url>`).join('\n')}
+${records.map(({path,modified:date})=>`  <url><loc>${home+path}</loc>${date?'<lastmod>'+date+'</lastmod>':''}</url>`).join('\n')}
 ${catalog.map(entry).join('\n')}
 </urlset>
 `);

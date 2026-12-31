@@ -1,0 +1,83 @@
+export default [
+  '2026-12-31',
+  'lan-vs-tailscale',
+  'LAN vs. Tailscale for Mac remote desktop',
+  'We measured 20 sessions between two Macs. Both routes averaged about 60 FPS on one screen. Both also had gaps long enough to interrupt motion.',
+  [
+    'measurements', 'What we saw on the same network',
+    'On a trusted network, try LAN first and check the gaps during motion. If access rules require Tailscale, our results give little reason to change them for smoother video.',
+    'Every single-display run had a gap longer than 160 ms between decoded frames. At 60 FPS that covers more than nine frame intervals. A burst of frames can bring the average back up without making the pause disappear.',
+    'We took the longest gap in each run. The median of those five gaps was **171.5 ms on LAN** and **177.0 ms on direct Tailscale**. The ranges overlap. The longest single gap across those ten runs was 304.1 ms on Tailscale. Those results give us no clear winner for smoothness.',
+    'With two streams, the physical display recorded a median of **13 WebRTC freezes on LAN** and **16 on Tailscale** per 30 seconds. The virtual display recorded 14 and 11. WebRTC counted at least one freeze on every stream and zero dropped frames.',
+    'We measured when decoded frames reached the viewer, before final presentation. These gaps cannot tell us exactly how long the screen froze or what caused the pause. The [playback simulation](/blog/playback-buffer/) isolates what buffering can change.',
+  ],
+  [
+    'cadence', 'Why 60 FPS can still look uneven',
+    'In runs 101 and 102, we tested Interactive mode for 30 seconds on each route. We logged every decoded-frame gap over 80 ms. Both runs had **57 gaps**. The median interval between the start of one gap and the next was 521 ms on LAN and 522 ms on Tailscale.',
+    'After a gap, the next five frame intervals took a median of **44.33 ms on LAN** and **44.84 ms on Tailscale**. Five evenly spaced intervals at 60 FPS would take 83.33 ms. Faster delivery after the gap kept the averages at 60.05 and 59.98 decoded FPS.',
+    'We also pinged the host’s LAN address every 100 ms during both runs. Median ping during gaps rose to 45.8 ms on LAN and 42.3 ms on Tailscale, compared with 7.8 and 7.9 ms outside gaps. Local scheduling can shift the estimated ping times. The overlap alone cannot isolate Wi-Fi, the network equipment or either Mac.',
+    'These two runs polled statistics every 50 ms and are separate from the comparison table. Neither recorded a WebRTC freeze. The 80 ms cutoff is our own. In the [timing CSV](/blog/lan-vs-tailscale/timing.csv), a blank means the measurement was unavailable. The last Tailscale gap ended too late to observe five more intervals.',
+  ],
+  [
+    'control', 'Did the measurements cause the pauses?',
+    'To check whether the pings mattered, we removed them and ran two more 30-second LAN sessions. Run 103 used Interactive. Run 104 used Smooth. Median spacing was 518 ms with Interactive and 522 ms with Smooth. Smooth still showed interruptions.',
+    'We saw different packet loss in the two runs. Each mode had only one sample here, and the test program supplied a fixed 6 ms jitter value to the render meter. These runs cannot establish which playback mode works better. Try the [controlled buffer simulation](/blog/playback-buffer/#result) for that narrower question.',
+  ],
+  [
+    'method', 'How we measured it',
+    'On December 31, 2026, we used an M4 Pro Mac with macOS 27.2.1 and TailRemote Server 2.5.1. The viewing Mac had an M5 Pro and macOS 27.0.1. A test program used [TailRove 1.10.3’s receiver and renderer](https://github.com/TailRove/TailRove/tree/v1.10.3/Sources) with WebRTC M158. The toolbar, Discovery and automatic profile selection were outside the test.',
+    'The host moved 18 rows of ten colored blocks across the screen. Adjacent rows moved in opposite directions, crossing in four, five or six seconds. The animation continued between trials. Each stream had its own 640 × 414 point AVFoundation view. We requested H.264 SDR, a 1920-pixel long edge, Interactive playback, 60 FPS and 15 Mbps per stream. Audio was off.',
+    'Each fresh connection warmed up for six seconds. We alternated LAN and Tailscale, starting with LAN for one screen and Tailscale for two. Tailscale reported a direct peer at each check, approximately every three seconds. Both Macs used Wi-Fi on the same network. We did not test a relay or an internet connection between locations.',
+    'One early connection failed the route check before sampling. We allowed up to three seconds to confirm the route before starting subsequent runs. An earlier follow-up attempt ended before video started and contributed no data. We kept only stable paths and fixed video dimensions. Motion started at different phases. Other activity on the Macs was not controlled.',
+    'The [per-stream CSV](/blog/lan-vs-tailscale/runs.csv) contains ten single-display rows and twenty rows from ten simultaneous sessions. Pane 1 was physical and pane 2 virtual. The physical panel reported 120 Hz and the virtual one reported 60 Hz. Compare like panes across routes.',
+  ],
+  [
+    'counters', 'How to read the data',
+    [
+      '- **Decoded and displayed FPS** use WebRTC decoded frames and AVFoundation total frames minus drops over each timed interval. Counters can exceed the target briefly. They do not count unique source images or physical panel refreshes.',
+      '- **Gap** measures the interval between decoded-frame callbacks. We timed every callback without copying pixels. The 95th percentile uses nearest rank within each run. The table reports the median of five run percentiles.',
+      '- **Round-trip time (RTT)** uses 30 samples at about one-second intervals. Readings can repeat. Decode time divides total decoding time by the number of decoded frames in the interval.',
+      '- **Traffic** uses bytes sent and received by the selected WebRTC connection. For two displays, add both streams within the same run before summarizing. This excludes HTTP and link overhead.',
+      '- **Freezes** use changes in the [WebRTC freeze counter](https://www.w3.org/TR/webrtc-stats/#dom-rtcinboundrtpstreamstats-freezecount). The separate drop and queue-skip columns count different events. A gap can occur even with zero drops.',
+    ].join('\n'),
+  ],
+  [
+    'path', 'Which connection are you measuring?',
+    'The address you enter starts the session. The video can follow a different path. For example, a Tailscale HTTPS connection can negotiate a local WebRTC stream. In that case the toolbar shows **LAN**.',
+    'Click a measurement in [Connection details](/watch/connection-details/) and check both setup and media. Wait for the ellipsis beside the computer name to resolve. If the video badge stays the same between tests, you have not isolated a change of route.',
+    'The **Tail** badge means the stream runs through Tailscale. It does not tell you whether the peers communicate directly. Check for a direct or relayed path in diagnostics when available. [Tailscale describes three connection types](https://tailscale.com/kb/1257/connection-types), including peer relays and DERP. A route can change mid-session.',
+  ],
+  [
+    'run', 'Compare one change at a time',
+    'Start with both Macs on the same trusted network. Use one remote display, a fixed quality profile and a repeatable clip stored on the host. Keep the viewer visible. Pause unrelated network traffic and leave audio in the same state for each run.',
+    [
+      '1. On the saved Mac, allow direct media with HTTPS setup. Confirm **LAN** beside the host name. If the badge says Tail, record that outcome and check the [route settings](/tailscale-remote-desktop/#verify).',
+      '2. Open **Diagnostics and benchmark**. Start a 30-second benchmark while the clip plays. Record the codec, delivered pixels, frame rates, round-trip time and bandwidth.',
+      '3. Disconnect and choose **Options → Use Tailscale Only**. Confirm **Tail** and note whether the connection is direct or relayed. Play the same segment and repeat the measurement.',
+      '4. Alternate the order until you have five complete runs per route. Repeat mixed or incomplete runs. Keep direct Tailscale results separate from relay results.',
+    ].join('\n'),
+    'You can allow local video while keeping setup on HTTPS. TailRemote Direct Network pairing sends setup and passcodes over plain HTTP. Only use it on a trusted LAN.',
+  ],
+  [
+    'readings', 'Read the numbers together',
+    [
+      '- **RTT** measures a round trip on the media path. A 5 ms RTT does not mean a keystroke appears on screen in 5 ms. Capture, encoding, decoding and display timing add delay.',
+      '- **FPS** in the toolbar counts decoded frames. Compare host, decoded and displayed rates during motion. When the host slows down, changing the network may have little effect.',
+      '- **Delivery gap** measures time between incoming frame callbacks. Check the 95th percentile and maximum. A short pause can disappear in a 30-second average.',
+      '- **Mbps** measures traffic on the active media path. At lower resolution or during still frames, a smaller number can be entirely normal.',
+    ].join('\n'),
+    'Use the median across comparable runs and keep the range. If the difference between routes is smaller than the variation within each route, repeat the test before changing your defaults.',
+  ],
+  [
+    'dual', 'Repeat with two displays',
+    'Choose [Separate Windows](/blog/macbook-two-monitors/#place) and put motion on both screens. Record the delivered size for each stream. TailRove can reduce the video dimensions on large desktops. A smoother second run at a smaller frame size answers a different question.',
+    'Compare each display’s frame rate separately. In our dual runs, we added the two streams’ traffic within each session. Median combined traffic was **15.18 Mbps on LAN** and **15.27 Mbps on Tailscale**. If your tool already combines streams, use that total once.',
+    'If only the second stream slows down on both paths, repeat in Single. Check encoder load and rendering before changing the route. For uneven arrivals, compare [playback buffers](/blog/playback-buffer/) with the route held fixed.',
+  ],
+  [
+    'decision', 'Which route should you keep?',
+    'On a trusted LAN, direct media is worth keeping if it consistently reduces delay or visible pauses at the same image quality. If both routes perform similarly, choose the connection policy that fits your network requirements.',
+    'For a shared or unfamiliar network, use **Tailscale only**. A same-network measurement cannot predict an office-to-home connection. [Test from a second network](/blog/first-tailremote-connection/#outside) before relying on it.',
+    'The method uses [TailRove 1.10.3 diagnostics](https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#video-performance). Check reports for identifying details before sharing any results.',
+  ],
+];

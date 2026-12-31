@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>When does a smoother remote desktop feel slower? | TailRove</title>
-  <meta name="description" content="In our 60 FPS simulation, Smooth cut the longest gap between frames from 57 to 24 ms. It added 36 ms of waiting per frame on average.">
+  <title>Why a 60 FPS remote desktop can still stutter | TailRove</title>
+  <meta name="description" content="Compare Interactive, Balanced and Smooth with repeatable frame delays. Then use TailRove’s diagnostics to distinguish delivery gaps from slow decoding.">
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffaf5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#190f25">
@@ -18,15 +18,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TailRove">
   <meta property="og:url" content="https://tailrove.com/blog/playback-buffer/">
-  <meta property="og:title" content="When does a smoother remote desktop feel slower? | TailRove">
-  <meta property="og:description" content="In our 60 FPS simulation, Smooth cut the longest gap between frames from 57 to 24 ms. It added 36 ms of waiting per frame on average.">
-  <meta property="og:image" content="https://media.tailrove.com/web/images-8f38c94664f308a0/playback-1024.webp">
+  <meta property="og:title" content="Why a 60 FPS remote desktop can still stutter | TailRove">
+  <meta property="og:description" content="Compare Interactive, Balanced and Smooth with repeatable frame delays. Then use TailRove’s diagnostics to distinguish delivery gaps from slow decoding.">
+  <meta property="og:image" content="https://tailrove.com/assets/journal/frames-1600.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/style.css?v=5d9a573f4f46">
-  <link rel="stylesheet" href="/guide.css?v=ede2a0026fc9">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tailrove.com/blog/playback-buffer/#content","url":"https://tailrove.com/blog/playback-buffer/","name":"When does a smoother remote desktop feel slower?","description":"In our 60 FPS simulation, Smooth cut the longest gap between frames from 57 to 24 ms. It added 36 ms of waiting per frame on average.","inLanguage":"en","image":"https://media.tailrove.com/web/images-8f38c94664f308a0/playback-1024.webp","isPartOf":{"@id":"https://tailrove.com/#website"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"headline":"When does a smoother remote desktop feel slower?","author":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"mainEntityOfPage":"https://tailrove.com/blog/playback-buffer/","datePublished":"2026-12-31"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TailRove","item":"https://tailrove.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tailrove.com/blog/"},{"@type":"ListItem","position":3,"name":"When does a smoother remote desktop feel slower?","item":"https://tailrove.com/blog/playback-buffer/"}]}</script>
+  <link rel="stylesheet" href="/journal.css?v=232268ba69d1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tailrove.com/blog/playback-buffer/#content","url":"https://tailrove.com/blog/playback-buffer/","name":"Why a 60 FPS remote desktop can still stutter","description":"Compare Interactive, Balanced and Smooth with repeatable frame delays. Then use TailRove’s diagnostics to distinguish delivery gaps from slow decoding.","inLanguage":"en","image":"https://tailrove.com/assets/journal/frames-1600.webp","isPartOf":{"@id":"https://tailrove.com/blog/#content"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"headline":"Why a 60 FPS remote desktop can still stutter","author":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"mainEntityOfPage":"https://tailrove.com/blog/playback-buffer/","datePublished":"2026-12-31","wordCount":782,"dateModified":"2026-12-31"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TailRove","item":"https://tailrove.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tailrove.com/blog/"},{"@type":"ListItem","position":3,"name":"Why a 60 FPS remote desktop can still stutter","item":"https://tailrove.com/blog/playback-buffer/"}]}</script>
   <script src="/downloads.js?v=a968a2fbe9f3" defer></script>
+  <script src="/journal.js?v=b916fcbce4a6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to instructions</a>
@@ -37,42 +38,115 @@
   </nav>
 </header>
 <main id="main">
-  <div class="guide-intro"><div>
-    <h1>When does a smoother remote desktop feel slower?</h1>
-    <p>In our 60 FPS simulation, Smooth cut the longest gap between frames from 57 to 24 ms. It added 36 ms of waiting per frame on average.</p><p class="byline">TailRove · <time datetime="2026-12-31">December 31, 2026</time></p>
-  </div></div>
-  <div class="guide">
-    <aside class="long-contents"><strong>On this page</strong><ul><li><a href="#result">What changed at 60 frames per second?</a></li><li><a href="#method">Repeat the simulation</a></li><li><a href="#live">What happened on real Macs?</a></li><li><a href="#measure">Measure your own connection</a></li></ul><details><summary>On this page</summary><ul><li><a href="#result">What changed at 60 frames per second?</a></li><li><a href="#method">Repeat the simulation</a></li><li><a href="#live">What happened on real Macs?</a></li><li><a href="#measure">Measure your own connection</a></li></ul></details></aside>
-    <article class="guide-text">
-      <section id="result">
-          <h2>What changed at 60 frames per second?</h2>
-          <p>We delayed six arrivals by 40 ms in a simulated 30-second video. Interactive left a longest scheduled interval of 56.67 ms. Smooth reduced that interval to 23.67 ms and added 35.64 ms of average waiting time.</p>
-          <p>Balanced scheduled a longest interval of 55.67 ms with 12.31 ms of mean added wait. When the interruptions reached 150 ms, all three modes still had six gaps longer than two frames. These are scheduling intervals, not measured input latency or delivered FPS.</p>
-<table><caption>60 FPS with six 40 ms delays</caption><thead><tr><th scope="col">Mode</th><th scope="col">Longest gap</th><th scope="col">Mean wait</th></tr></thead><tbody><tr><th scope="row">Interactive</th><td>56.67 ms</td><td>0.00 ms</td></tr><tr><th scope="row">Balanced</th><td>55.67 ms</td><td>12.31 ms</td></tr><tr><th scope="row">Smooth</th><td>23.67 ms</td><td>35.64 ms</td></tr></tbody></table>
-        </section>
-        <section id="method">
-          <h2>Repeat the simulation</h2>
-          <p>The test used <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/Packages/TailRoveCore/Sources/TailRoveCore/Media.swift#L63">TailRove 1.10.3 frame scheduling</a>, Apple M5 Pro, macOS 27.0.1 and optimized Swift 6.4.4. We simulated 60 and 120 source FPS, three modes and delays of 0, 40 and 150 ms. No network, decoder, audio or display participated.</p>
-          <p>Append the <a href="/blog/playback-buffer/simulation.swift.txt">Swift simulation</a> to the definitions from PlaybackMode up to, but excluding, FrameIntervals in that source. Compile as main.swift with swiftc -O. Delays occur at seconds 2, 7, 12, 17, 22 and 27. Jitter is fixed at 6 ms and arrivals stay at least 1 ms apart.</p>
-          <p>Read the <a href="/blog/playback-buffer/results.csv">18 test results</a>. The mean includes the first wait. The longest interval excludes startup. Every timestamp advanced across all 48,600 scheduled frames.</p>
-
-        </section>
-        <section id="live">
-          <h2>What happened on real Macs?</h2>
-          <p>In earlier Mac-to-Mac compatibility checks, one and two displays worked over both LAN and Tailscale. Separate checks received 3456 × 2234 video in H.264 SDR and HEVC HDR10 on both routes. Neither route sustained 120 FPS in our <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#L446">earlier testing</a>.</p>
-          <p>Those checks used different sessions and workloads. They cannot establish which route or viewer is faster. A requested frame rate is an upper limit.</p>
-
-        </section>
-        <section id="measure">
-          <h2>Measure your own connection</h2>
-          <p>Use <a href="/watch/connection-details/">Connection details</a> → Diagnostics and benchmark. Repeat the same 30-second motion sequence at least five times per route after warmup. Hold resolution, display count, refresh rate, codec and sound constant. Document retries and whether Tailscale used a relay.</p>
-          <p>Compare displayed FPS, decoded FPS, freezes, network round trip and traffic per display. Start with Interactive for typing. Try Smooth for uneven video without sound. Grouped audio and video let WebRTC handle sync, which can change the effect of your <a href="/watch/playback-modes/">playback choice</a>.</p>
-
-        </section>
-
-      <a class="back" href="/blog/">All posts</a>
-    </article>
-  </div>
+  <article class="longread">
+    <div class="headline">
+      <h1>Why a 60 FPS remote desktop can still stutter</h1>
+      <p>Compare Interactive, Balanced and Smooth with repeatable frame delays. Then use TailRove’s diagnostics to distinguish delivery gaps from slow decoding.</p>
+      <div class="dateline"><a href="/blog/">By TailRove</a><span>Engineering</span>
+        <time datetime="2026-12-31">December 31, 2026</time><span>4 min read</span></div>
+    </div>
+    <figure class="cover"><span class="art"><img src="/assets/journal/frames-896.webp" srcset="/assets/journal/frames-480.webp 480w, /assets/journal/frames-896.webp 896w, /assets/journal/frames-1600.webp 1600w" sizes="(max-width: 1060px) 100vw, 1040px" alt="A farmhouse comes into focus beyond blurred fence posts from a moving train." width="1600" height="900" fetchpriority="high"></span></figure>
+    <div class="copy">
+      <div class="tools"><details><summary>In this article</summary><div class="story-links"><a href="#opening">Measure the gap between frames</a><a href="#result">What a 40 ms delay costs</a><a href="#steady">Choose a mode for each display</a><a href="#limit">When buffering cannot compensate</a><a href="#live">Identify where frames slow down</a><a href="#measure">Run a controlled comparison</a><a href="#method">Reproduce the simulation</a></div></details>
+      <button class="share" hidden>Copy link</button><span class="sr" role="status"></span></div>
+      <section id="opening">
+    <h2>Measure the gap between frames</h2>
+    <p>At 60 FPS, evenly spaced frames arrive about 16.67 ms apart. A burst of frames after a pause can bring the average back to 60 FPS while leaving a visible interruption.</p>
+    <p>In <a href="/blog/lan-vs-tailscale/#measurements">our two-Mac measurements</a>, all ten single-display runs had gaps longer than 160 ms. The simulation below asks a narrower question. What happens if only the viewer’s scheduling policy changes?</p>
+    <p>TailRove’s <strong>Playback</strong> setting controls how long the viewer can hold decoded frames before presenting them. The quality profile sets a different limit on frame rate and bitrate. Keep the profile fixed when comparing playback modes.</p>
+  </section>
+<section id="result">
+    <h2>What a 40 ms delay costs</h2>
+    <p>In a 30-second simulation at 60 FPS, delaying one frame every five seconds by 40 ms produced these results in TailRove 1.10.3.</p>
+    <ul><li><strong>Interactive</strong> scheduled frames immediately. The longest interval was 56.67 ms, with no added wait.</li><li><strong>Balanced</strong> reduced the longest interval to 55.67 ms. Its mean wait was 12.31 ms.</li><li><strong>Smooth</strong> reduced the longest interval to 23.67 ms. Its mean wait was 35.64 ms.</li></ul>
+    <p>Smooth cut the worst gap by 33 ms compared with Interactive. It did so by holding frames longer, which can make pointer feedback feel delayed. The chart compares scheduled presentation times. It cannot predict total input latency.</p>
+    <figure class="experiment chart">
+    <figcaption>What did the viewer have to wait for?</figcaption>
+    <div class="parameters" hidden><label>Source FPS<select id="fps"><option selected>60</option><option>120</option></select></label><label>Delay (ms)<select id="delay"><option>0</option><option selected>40</option><option>150</option></select></label></div>
+    <div aria-live="polite" aria-atomic="true"><table data-result="60-0" hidden>
+        <caption>60 FPS · no added delays · 30 seconds</caption>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Longest gap</th><th scope="col">Mean wait</th></tr></thead>
+        <tbody><tr><th scope="row">Interactive</th><td>16.67 ms<span style="--size:83.35000000000001%"></span></td><td>0.00 ms<span style="--size:0%"></span></td></tr><tr><th scope="row">Balanced</th><td>16.67 ms<span style="--size:83.35000000000001%"></span></td><td>1.00 ms<span style="--size:5%"></span></td></tr><tr><th scope="row">Smooth</th><td>16.67 ms<span style="--size:83.35000000000001%"></span></td><td>33.00 ms<span style="--size:165%"></span></td></tr></tbody>
+      </table><table data-result="60-40">
+        <caption>60 FPS · six 40 ms delays · 30 seconds</caption>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Longest gap</th><th scope="col">Mean wait</th></tr></thead>
+        <tbody><tr><th scope="row">Interactive</th><td>56.67 ms<span style="--size:94.45%"></span></td><td>0.00 ms<span style="--size:0%"></span></td></tr><tr><th scope="row">Balanced</th><td>55.67 ms<span style="--size:92.78333333333333%"></span></td><td>12.31 ms<span style="--size:20.516666666666666%"></span></td></tr><tr><th scope="row">Smooth</th><td>23.67 ms<span style="--size:39.45%"></span></td><td>35.64 ms<span style="--size:59.4%"></span></td></tr></tbody>
+      </table><table data-result="60-150" hidden>
+        <caption>60 FPS · six 150 ms delays · 30 seconds</caption>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Longest gap</th><th scope="col">Mean wait</th></tr></thead>
+        <tbody><tr><th scope="row">Interactive</th><td>166.67 ms<span style="--size:98.04117647058824%"></span></td><td>0.00 ms<span style="--size:0%"></span></td></tr><tr><th scope="row">Balanced</th><td>165.67 ms<span style="--size:97.45294117647059%"></span></td><td>46.38 ms<span style="--size:27.28235294117647%"></span></td></tr><tr><th scope="row">Smooth</th><td>133.67 ms<span style="--size:78.62941176470588%"></span></td><td>96.29 ms<span style="--size:56.641176470588235%"></span></td></tr></tbody>
+      </table><table data-result="120-0" hidden>
+        <caption>120 FPS · no added delays · 30 seconds</caption>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Longest gap</th><th scope="col">Mean wait</th></tr></thead>
+        <tbody><tr><th scope="row">Interactive</th><td>8.33 ms<span style="--size:83.3%"></span></td><td>0.00 ms<span style="--size:0%"></span></td></tr><tr><th scope="row">Balanced</th><td>8.33 ms<span style="--size:83.3%"></span></td><td>1.00 ms<span style="--size:10%"></span></td></tr><tr><th scope="row">Smooth</th><td>8.33 ms<span style="--size:83.3%"></span></td><td>33.00 ms<span style="--size:330%"></span></td></tr></tbody>
+      </table><table data-result="120-40" hidden>
+        <caption>120 FPS · six 40 ms delays · 30 seconds</caption>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Longest gap</th><th scope="col">Mean wait</th></tr></thead>
+        <tbody><tr><th scope="row">Interactive</th><td>48.33 ms<span style="--size:96.66%"></span></td><td>0.00 ms<span style="--size:0%"></span></td></tr><tr><th scope="row">Balanced</th><td>47.33 ms<span style="--size:94.66%"></span></td><td>12.33 ms<span style="--size:24.66%"></span></td></tr><tr><th scope="row">Smooth</th><td>15.33 ms<span style="--size:30.66%"></span></td><td>35.70 ms<span style="--size:71.4%"></span></td></tr></tbody>
+      </table><table data-result="120-150" hidden>
+        <caption>120 FPS · six 150 ms delays · 30 seconds</caption>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Longest gap</th><th scope="col">Mean wait</th></tr></thead>
+        <tbody><tr><th scope="row">Interactive</th><td>158.33 ms<span style="--size:98.95625000000001%"></span></td><td>0.00 ms<span style="--size:0%"></span></td></tr><tr><th scope="row">Balanced</th><td>157.33 ms<span style="--size:98.33125000000001%"></span></td><td>46.41 ms<span style="--size:29.00625%"></span></td></tr><tr><th scope="row">Smooth</th><td>125.33 ms<span style="--size:78.33125%"></span></td><td>96.28 ms<span style="--size:60.175%"></span></td></tr></tbody>
+      </table></div>
+    <small>Simulated frame scheduling. Bars share a scale within each run. <a href="/blog/playback-buffer/results.csv">All 18 results (CSV)</a></small>
+  </figure>
+  </section>
+<section id="steady">
+    <h2>Choose a mode for each display</h2>
+    <p><strong>Interactive</strong> is a useful baseline for typing and pointer work. <strong>Balanced</strong> adapts to recent frame arrivals and allows up to 50 ms of extra buffering. <strong>Smooth</strong> allows up to 115 ms and can absorb larger bursts during video playback.</p>
+    <p>Select the <strong>0 ms</strong> test above. At 60 FPS all three modes now have the same 16.67 ms maximum gap. Smooth still adds 33 ms of average wait in this simulation. If delivery is already steady, that extra wait buys no improvement here.</p>
+    <p>Open <strong>Displays</strong>, select a numbered screen and choose <strong>Playback</strong>. You can keep an editing timeline on Interactive while a second screen uses Smooth for preview. Enable <strong>Display settings → Remember on this display</strong> to retain the choice.</p>
+  </section>
+<section id="limit">
+    <h2>When buffering cannot compensate</h2>
+    <p>Set the simulated delay to <strong>150 ms</strong> at 60 FPS. Every mode produces six intervals longer than two frame periods. Even Smooth leaves a 133.67 ms maximum gap. The delay exceeds its reserve.</p>
+    <p>Changing the source rate also changes the comparison. At 120 FPS, two frame periods total 16.67 ms. With a 40 ms delay, Smooth’s longest interval is 15.33 ms. That figure assumes the source actually generates 120 frames per second.</p>
+    <p>In <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#L446">live Mac tests over LAN and Tailscale</a>, both routes accepted a 120 FPS target. Neither sustained it. The simulation isolates the viewer’s scheduler, so it cannot tell you which network is faster.</p>
+  </section>
+<section id="live">
+    <h2>Identify where frames slow down</h2>
+    <p>Click a toolbar measurement to open <a href="/watch/connection-details/">Connection details</a>. Compare readings during continuous motion. A still desktop can produce long intervals because the host has little to send.</p>
+    <ul><li><strong>Host FPS falls first.</strong> Check the source refresh rate and encoder load. Try one display at a lower resolution.</li><li><strong>Host FPS stays steady but decoded FPS falls.</strong> Check packet loss, jitter and decode time. Compare the same activity on another route before blaming the decoder.</li><li><strong>Decoded FPS stays steady but displayed FPS falls.</strong> Check presentation timing and local display load. Displayed FPS requires the native renderer on macOS 14.4 or later.</li></ul>
+    <p>With AVFoundation, compare <strong>Delivery gap · raw max</strong> with <strong>Scheduled gap · max</strong>. The first measures intervals between WebRTC callbacks. The second measures the timing requested after buffering. Neither measures physical panel refreshes.</p>
+    <figure class="movie-inset">
+    <video aria-label="Check remote desktop FPS, latency and bandwidth" width="1280" height="720" controls playsinline preload="none" poster="https://media.tailrove.com/web/images-8f38c94664f308a0/diagnostics-1024.webp">
+      <source src="https://media.tailrove.com/web/videos/diagnostics.mp4" type="video/mp4">
+      <source src="https://media.tailrove.com/web/videos/diagnostics.webm" type="video/webm">
+      <track kind="captions" label="English" srclang="en" src="/watch/connection-details/captions.vtt">
+      <a href="/watch/connection-details/">Watch the tutorial</a>
+    </video>
+    <figcaption>Check remote desktop FPS, latency and bandwidth · 29 seconds · Illustrated demo with AI narration. <a href="/watch/connection-details/#transcript">Transcript</a></figcaption>
+  </figure>
+  </section>
+<section id="measure">
+    <h2>Run a controlled comparison</h2>
+    <ol><li>Pick one display and a repeatable clip. Keep the route, resolution, codec, profile and refresh rate fixed. Disable viewer audio for the first comparison.</li><li>Select Interactive. In <strong>Diagnostics and benchmark</strong>, choose <strong>Start 30-second benchmark</strong> and play the same segment for the full run.</li><li>Repeat with Balanced and Smooth. Let the queue settle between modes. Repeat any run marked mixed or incomplete.</li><li>Compare the gap readings and test pointer response. Choose the lowest delay that gives acceptable motion. Repeat with audio enabled.</li></ol>
+    <p>When audible tracks share a WebRTC stream, TailRove lets WebRTC synchronize playback and drains its extra video queue. Separate streams can leave audio ahead of buffered video.</p>
+  </section>
+<section id="method">
+    <h2>Reproduce the simulation</h2>
+    <p>The <a href="/blog/playback-buffer/simulation.swift.txt">test harness</a> uses a simulated clock and a fixed jitter input of 6 ms. It delays one frame at seconds 2, 7, 12, 17, 22 and 27. Later arrivals remain ordered and at least 1 ms apart.</p>
+    <ol><li>Copy the definitions from PlaybackMode through FramePacing in <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/Packages/TailRoveCore/Sources/TailRoveCore/Media.swift#L56">Media.swift for TailRove 1.10.3</a>. Stop before FrameIntervals.</li><li>Append the harness and save the combined file as main.swift. Compile with <code>swiftc -O main.swift -o playback</code> and run <code>./playback</code>.</li><li>Compare the output with the <a href="/blog/playback-buffer/results.csv">18 reference rows</a>. The longest interval excludes startup. Mean wait includes the first frame.</li></ol>
+    <p>The simulation checks scheduling across 48,600 frames. It runs without a network, video decoder or physical display.</p>
+  </section>
+      <p class="author"><a href="/blog/">All articles</a> · <a href="/blog/feed.xml">Subscribe via RSS</a></p>
+    </div>
+  </article>
+  <aside class="more" aria-label="Related articles"><div><strong>Keep reading</strong><a href="/blog/">All articles <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="pair"><a class="teaser related" data-topic="Engineering" href="/blog/lan-vs-tailscale/">
+    <span class="art"><img src="/assets/journal/lan-896.webp" srcset="/assets/journal/lan-480.webp 480w, /assets/journal/lan-896.webp 896w, /assets/journal/lan-1600.webp 1600w" sizes="(max-width: 620px) 90vw, 415px" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+    <div class="standfirst">
+      <h2>LAN vs. Tailscale for Mac remote desktop</h2>
+      <span class="credit">Engineering · 8 min read</span>
+    </div>
+  </a><a class="teaser related" data-topic="Workspaces" href="/blog/macbook-two-monitors/">
+    <span class="art"><img src="/assets/journal/desk-896.webp" srcset="/assets/journal/desk-480.webp 480w, /assets/journal/desk-896.webp 896w, /assets/journal/desk-1600.webp 1600w" sizes="(max-width: 620px) 90vw, 415px" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+    <div class="standfirst">
+      <h2>How to use two monitors with a remote Mac</h2>
+      <span class="credit">Workspaces · 3 min read</span>
+    </div>
+  </a></div>
+  </aside>
 </main>
 <footer>
   <a class="brand" href="/"><img alt="" src="/assets/mark.webp" width="36" height="36">TailRove</a>

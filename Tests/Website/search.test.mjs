@@ -110,7 +110,7 @@ test('RSS, article dates, publisher and the AI reference stay in sync', () => {
     assert.equal(post.publisher.name, 'TailRove');
     assert.ok(feed.includes(new Date(post.datePublished).toUTCString()));
     assert.ok(
-      sitemap.includes('<loc>' + home + path + '</loc><lastmod>' + post.datePublished + '</lastmod>')
+      sitemap.includes('<loc>' + home + path + '</loc><lastmod>' + post.dateModified + '</lastmod>')
     );
     assert.ok(full.includes(home + path));
   }
