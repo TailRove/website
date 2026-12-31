@@ -22,7 +22,7 @@ export default [
     'The passcode worked yesterday',
     'On a trusted LAN, open **Options → Pair with LAN…**. Compare the address and port with the Direct Network link on the remote Mac. Paste that link in the pairing window only after both match. A new device at an old address must never receive the old passcode.',
     'TailRove checks the network as well as the computer. A pairing can stop working after a network change. If you see an identity warning, verify the computer independently before saving anything. Treat the full link as a password.',
-    'If you have a working Tailscale address, try **Options → Use Tailscale Only** for one connection. Direct Network sends the passcode and setup over HTTP. The [route guide](/tailscale-remote-desktop/) explains how to keep setup encrypted while allowing local video.',
+    'If you have a working Tailscale address, try **Options → Use Tailscale Only** for one connection. Older servers send the passcode and setup over HTTP. If a saved key changes, [check it independently](/security/#versions) before you pair again. The [route guide](/tailscale-remote-desktop/) explains how to keep setup encrypted while allowing local video.',
   ],
   [
     'session',

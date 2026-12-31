@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="Why a 60 FPS remote desktop can still stutter">
   <link rel="stylesheet" href="/style.css?v=d4b4e543b80d">
   <link rel="stylesheet" href="/journal.css?v=129774cc5cf0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tailrove.com/blog/playback-buffer/#content","url":"https://tailrove.com/blog/playback-buffer/","name":"Why a 60 FPS remote desktop can still stutter","description":"Compare Interactive, Balanced and Smooth with repeatable frame delays. Then use TailRove’s diagnostics to distinguish delivery gaps from slow decoding.","inLanguage":"en","image":"https://tailrove.com/assets/journal/frames-1600.webp","isPartOf":{"@id":"https://tailrove.com/blog/#content"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"headline":"Why a 60 FPS remote desktop can still stutter","author":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"mainEntityOfPage":"https://tailrove.com/blog/playback-buffer/","datePublished":"2026-12-31","wordCount":782,"dateModified":"2026-12-31"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://tailrove.com/blog/playback-buffer/#content","url":"https://tailrove.com/blog/playback-buffer/","name":"Why a 60 FPS remote desktop can still stutter","description":"Compare Interactive, Balanced and Smooth with repeatable frame delays. Then use TailRove’s diagnostics to distinguish delivery gaps from slow decoding.","inLanguage":"en","image":"https://tailrove.com/assets/journal/frames-1600.webp","isPartOf":{"@id":"https://tailrove.com/blog/#content"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"headline":"Why a 60 FPS remote desktop can still stutter","author":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"mainEntityOfPage":"https://tailrove.com/blog/playback-buffer/","datePublished":"2026-12-31","wordCount":831,"dateModified":"2026-12-31"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TailRove","item":"https://tailrove.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tailrove.com/blog/"},{"@type":"ListItem","position":3,"name":"Why a 60 FPS remote desktop can still stutter","item":"https://tailrove.com/blog/playback-buffer/"}]}</script>
   <script src="/downloads.js?v=56578c192d5b" defer></script>
   <script src="/journal.js?v=fc3cb47a584d" defer></script>
@@ -45,7 +45,7 @@
       <h1>Why a 60 FPS remote desktop can still stutter</h1>
       <p>Compare Interactive, Balanced and Smooth with repeatable frame delays. Then use TailRove’s diagnostics to distinguish delivery gaps from slow decoding.</p>
       <div class="dateline"><a href="/blog/">By TailRove</a><span>Engineering</span>
-        <time datetime="2026-12-31">December 31, 2026</time><span>4 min read</span></div>
+        <time datetime="2026-12-31">December 31, 2026</time><span>5 min read</span></div>
     </div>
     <figure class="cover"><span class="art"><img src="/assets/journal/frames-896.webp" srcset="/assets/journal/frames-480.webp 480w, /assets/journal/frames-896.webp 896w, /assets/journal/frames-1600.webp 1600w" sizes="(max-width: 1060px) 100vw, 1040px" alt="A farmhouse comes into focus beyond blurred fence posts from a moving train." width="1600" height="900" fetchpriority="high"></span></figure>
     <div class="copy">
@@ -95,12 +95,13 @@
   </section>
 <section id="steady">
     <h2>Choose a mode for each display</h2>
-    <p><strong>Interactive</strong> is a useful baseline for typing and pointer work. <strong>Balanced</strong> adapts to recent frame arrivals and allows up to 50 ms of extra buffering. <strong>Smooth</strong> allows up to 115 ms and can absorb larger bursts during video playback.</p>
+    <p>In the 1.10.3 simulation, <strong>Interactive</strong> is a useful baseline for typing and pointer work. <strong>Balanced</strong> adapts to recent frame arrivals and allows up to 50 ms of extra buffering. <strong>Smooth</strong> allows up to 115 ms and can absorb larger bursts during video playback.</p>
     <p>Select the <strong>0 ms</strong> test above. At 60 FPS all three modes now have the same 16.67 ms maximum gap. Smooth still adds 33 ms of average wait in this simulation. If delivery is already steady, that extra wait buys no improvement here.</p>
     <p>Open <strong>Displays</strong>, select a numbered screen and choose <strong>Playback</strong>. You can keep an editing timeline on Interactive while a second screen uses Smooth for preview. Enable <strong>Display settings → Remember on this display</strong> to retain the choice.</p>
   </section>
 <section id="limit">
     <h2>When buffering cannot compensate</h2>
+    <p>In TailRove 1.11.0, Balanced and Smooth adjust to recurring pauses. They spread out frames that arrive in a burst. Interactive still shows frames immediately. The simulation here reproduces the earlier algorithm. <a href="/#benchmark">Compare playback on your own connection</a> with the same moving scene and audio off.</p>
     <p>Set the simulated delay to <strong>150 ms</strong> at 60 FPS. Every mode produces six intervals longer than two frame periods. Even Smooth leaves a 133.67 ms maximum gap. The delay exceeds its reserve.</p>
     <p>Changing the source rate also changes the comparison. At 120 FPS, two frame periods total 16.67 ms. With a 40 ms delay, Smooth’s longest interval is 15.33 ms. That figure assumes the source actually generates 120 frames per second.</p>
     <p>In <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#L446">live Mac tests over LAN and Tailscale</a>, both routes accepted a 120 FPS target. Neither sustained it. The simulation isolates the viewer’s scheduler, so it cannot tell you which network is faster.</p>

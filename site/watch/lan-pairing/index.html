@@ -127,9 +127,10 @@
       <p class="description">Pair a saved Mac with its Direct Network passcode, then switch to Tailscale when you use a shared network.</p>
       <p class="disclosure">Illustrated demo with AI-generated narration.</p>
       <section class="instructions"><h2>On your Mac</h2>
-        <p>Direct Network uses unencrypted HTTP for setup and passcodes. By default, this also applies to clipboard data, file names and contents. You can <a href="/#secure-transfers">require HTTPS for transfers</a>. On shared networks, choose <b>Use Tailscale Only</b>. <a href="/#privacy">Review network safety</a>.</p>
+        <p>Use <b>Direct Network</b> only on a trusted LAN. On shared Wi-Fi, choose <b>Use Tailscale Only</b>. Older servers such as 2.5.1 send passcodes and setup over unencrypted HTTP. By default, this also exposes clipboard data and files to anyone monitoring that traffic.</p>
           <p>Enable <b>Direct Network</b> on the remote Mac. In the viewer, select the saved Mac and choose <b>Options → Pair with LAN…</b>.</p>
-          <p>Enter the passcode or paste the full Direct Network link. Its IP address and port must match the pairing window. The viewer reads the passcode locally without opening or saving the link. Keep the link private. TailRove keeps each LAN pairing’s authentication cookies separate.</p>
+          <p>With compatible TailRemote 2.6 servers, check the entire key on the other Mac before you confirm it. <a href="/security/#versions">Learn how to verify the key</a>. TailRove remembers it for saved pairings and refuses to switch back to HTTP if verification fails.</p>
+          <p>Check the IP address and port. Choose <b>Request Approval on Remote Mac</b> if available, enter a passcode or paste the matching Direct Network link. Keep the link private. The other Mac can approve a single session or let you reconnect later.</p>
         <figure class="reference">
         <a href="/assets/controls/pair.webp" aria-label="Enlarge Pairing sheet with an example Studio Mac and an empty passcode field."><img src="/assets/controls/pair.webp" width="656" height="330" loading="lazy" decoding="async" alt="Pairing sheet with an example Studio Mac and an empty passcode field."></a>
         <figcaption>Compare the address and port with the host before pasting a Direct Network link. Choose HTTPS + direct media to avoid sending a LAN passcode. <small>TailRove 1.10.3 controls with example settings. Select to enlarge.</small></figcaption>
@@ -159,7 +160,7 @@
   <a href="/" class="brand"><img src="/assets/mark.webp" width="36" height="36" alt="">TailRove</a>
   <a href="https://github.com/TailRove/TailRove#readme">Full guide</a>
   <a href="/llms.txt">AI guide</a>
-  <a href="https://github.com/TailRove/TailRove/tree/v1.10.3">Source</a>
+  <a href="https://github.com/TailRove/TailRove/tree/v1.11.0">Source</a>
   <a href="https://github.com/TailRove/TailRove/releases">Releases</a>
   <a href="https://github.com/TailRove/TailRove/issues">Report an issue</a>
   <a class="support" href="https://ko-fi.com/maikeldorta" rel="noreferrer">

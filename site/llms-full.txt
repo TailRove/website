@@ -4,16 +4,16 @@
 
 Install the client on the viewing Mac. The client cannot host a desktop. The public download uses Developer ID signing and Apple notarization. Use the Mac download on tailrove.com. On GitHub, choose Download TailRove for Mac (Apple silicon). TailRove 1.8.0 and later can use Check for Updates to handle the signing transition automatically.
 
-Use Tailscale HTTPS or a trusted LAN. TailRove 1.10.3 for Mac uses HTTP on Direct Network for setup and passcodes. By default, it also sends clipboard data, file names and file contents over HTTP. You can require HTTPS for those transfers via the saved Tailscale address. Choose HTTPS setup to protect setup too, or **Use Tailscale Only** to keep media on Tailscale. Keep passcodes and pairing links private.
+Use Tailscale HTTPS or a trusted LAN. Choose Use Tailscale Only to restrict both setup and media. TailRove 1.11.0 for Mac supports verified TLS on compatible TailRemote 2.6 servers. Independently compare the entire host key before entering a passcode or requesting approval. Older servers use HTTP for local setup and passcodes and by default for clipboard and files. Keep pairing links private.
 
 The viewer supports keyboard capture, text and link sharing, audio, multiple monitors and one virtual display. Optional numbered desktop shortcuts, window movement, window restoration and Grab Audio require a second copy of the client with appropriate permissions on the remote Mac.
 
 ## Platforms and guides
 
-- [Security and permissions](https://tailrove.com/security/): How the Mac viewer connects, what the companion adds, and why TailRove 1.10.3 still requires a trusted LAN for HTTP pairing.
+- [Security and permissions](https://tailrove.com/security/): Verify a LAN host key, request one-time or reusable approval, and check the actual video route.
 - [Press kit](https://tailrove.com/press/): Project facts, artwork, sample controls and review materials.
 
-- [Availability](https://tailrove.com/platforms/): Mac is available. iPhone and iPad await App Store approval. Windows is in development. Linux is planned after Windows. Follow [platform updates](https://tailrove.com/platforms/feed.xml).
+- [Availability](https://tailrove.com/platforms/): Mac is available. iPhone and iPad require separate builds. Windows is in development. Linux is planned after Windows. Follow [platform updates](https://tailrove.com/platforms/feed.xml).
 - [TailRemote client for Mac](https://tailrove.com/tailremote-client/): TailRove is independent of TailRemote and Tailscale. Keep TailRemote Server running when switching from the browser.
 - [Setup](https://tailrove.com/setup/): Instructions in eight languages. Videos have English narration and captions.
 - [Remote desktop guides](https://tailrove.com/guides/): Connections, virtual displays, dual monitors, audio and keyboard capture.
@@ -30,11 +30,11 @@ The viewer supports keyboard capture, text and link sharing, audio, multiple mon
 
 ## Install and update
 
-- [TailRove 1.10.3 for Mac](https://github.com/TailRove/TailRove/releases/tag/v1.10.3): With automatic checks enabled, the public app checks GitHub hourly while running. Restarting the same version preserves the remaining interval. Manual checks remain available under TailRove → Check for Updates…
+- [TailRove 1.11.0 for Mac](https://github.com/TailRove/TailRove/releases/tag/v1.11.0): Share control with compatible viewers, adjust playback during Wi-Fi pauses and verify local connections. Choose TailRove → Check for Updates… to check manually. Automatic checks run hourly while the app is open.
 
 - [Optional Homebrew install](https://tailrove.com/#homebrew): Run `brew install --cask tailrove/tap/tailrove` on the viewing Mac. Existing users can keep the original tap through GitHub’s redirect. [View the tap](https://github.com/TailRove/homebrew-tap).
 - [Installation skill](https://tailrove.com/SKILL.md): Instructions for an agent installing the viewer on a Mac.
-- [Mac installer](https://downloads.tailrove.com/TailRove-1.10.3.dmg) and [SHA-256 checksum](https://downloads.tailrove.com/TailRove-1.10.3.dmg.sha256).
+- [Mac installer](https://downloads.tailrove.com/TailRove-1.11.0.dmg) and [SHA-256 checksum](https://downloads.tailrove.com/TailRove-1.11.0.dmg.sha256).
 - [Manual setup](https://tailrove.com/#install): Install TailRove here, start TailRemote Server on the other Mac and double-click it in Discover.
 - [Upgrade to TailRove](https://tailrove.com/#migration): TailRemote Client is now TailRove. Version 1.7.2 or earlier needs a manual installation after the repository rename. Quit the old viewer first and keep your settings. Public versions 1.8.0 through 1.10.2 can skip directly to 1.10.3 on the original feed. After installing it, check again for newer updates from TailRove/TailRove. Starting with 1.9.4, the viewer adopts the TailRove.app filename if available.
 - [Latest stable release](https://github.com/TailRove/TailRove/releases/latest): Apple silicon disk image and matching SHA-256 file.
@@ -42,7 +42,7 @@ The viewer supports keyboard capture, text and link sharing, audio, multiple mon
 
 ## Support and policies
 
-- [Support](https://tailrove.com/support/): Mac setup, connection troubleshooting and help for iPhone and iPad development builds. The mobile app awaits App Store approval.
+- [Support](https://tailrove.com/support/): Mac setup, connection troubleshooting and help for iPhone and iPad development builds.
 - [Privacy policy](https://tailrove.com/privacy/): Session data, saved computers, LAN credentials, transfers, diagnostics and deletion.
 - [Terms and licenses](https://tailrove.com/terms/): Authorized use, the public Mac license, source and third-party notices.
 
@@ -56,7 +56,11 @@ The viewer supports keyboard capture, text and link sharing, audio, multiple mon
 - [Numbered desktops](https://tailrove.com/#desktop-shortcuts): Update TailRove on both Macs. Share desktop order and active Space with the approved viewer over Tailscale. This setting sends no images.
 - [Inactive previews](https://tailrove.com/privacy/#previews): In-memory images of inactive desktops require a separate opt-in and Screen Recording for TailRove on the remote Mac. Do not enable them during installation.
 - [Session toolbar](https://tailrove.com/#toolbar): Pin controls in full screen, change viewing options or select stream quality.
-- [Trusted LAN pairing](https://tailrove.com/#pair): Connect using a matching Direct Network link or passcode.
+- [Trusted LAN pairing](https://tailrove.com/#pair): Verify the remote Mac before using a matching link, passcode or approval.
+- [TailRove Continuity preview](https://tailrove.com/tailrove-continuity/): Sessions → Take Control requires compatible builds, the same Tailscale account and TailRove alongside Server 2.5.1 or later on the remote Mac. The Mac installer does not include compatible iPhone or iPad builds. Windows cannot join.
+- [Set Up Another Mac](https://tailrove.com/#remote-setup): Share the official server website via AirDrop without sending connection details.
+- [Playback](https://tailrove.com/#playback-mode): Balanced and Smooth adjust to recurring short pauses. Interactive shows frames immediately.
+- [Connection details](https://tailrove.com/#diagnostics): Compare requested limits, reported limits and measured traffic. Copy for AI copies a filtered report locally without uploading it.
 - [Device identity](https://tailrove.com/#device-identity): TailRemote Server 2.5.1 can advertise both routes. Verify changed addresses before pairing. A device ID cannot authorize access.
 - [Session checks](https://tailrove.com/#session-checks): Review active viewers before takeover. Reverse control and virtual desktop creation on a Mac without a display require separate approval.
 - [Keyboard capture](https://tailrove.com/#input): Send shortcuts and Spaces gestures to the remote Mac.
@@ -95,6 +99,8 @@ TailRove is a free, independent Mac app for connecting to TailRemote Server. Kee
 
 On the Mac in front of you, [install TailRove](https://tailrove.com/tailremote-client/#switch). On the Mac you control, install [TailRemote Server](https://tailremote.com/). If your browser already shows that desktop, keep your existing server.
 
+In TailRove, choose Set Up Another Mac. AirDrop, Copy Link and the macOS share menu send only the official server website. If you want to control this Mac later, Set Up Remote Access opens the website here. Install the server yourself and return to TailRove to choose Open TailRemote Server. If you hid the suggestion, restore it in Settings → General.
+
 For a new connection, start with [setup on both Macs](https://tailrove.com/setup/). TailRemote Server shares the desktop. TailRove displays it. Tailscale can connect the computers across networks. These are three separate projects.
 
 ### How do I switch from the browser?
@@ -103,7 +109,7 @@ Install TailRove on the Mac in front of you while your browser is still connecte
 
 If you use Tailscale, copy the server’s HTTPS address and port. Omit any page fragment. Finish file transfers and disconnect the browser viewer. Leave TailRemote Server running. Paste the address into [Quick Connect](https://tailrove.com/watch/quick-connect/).
 
-For a trusted LAN, keep the private Direct Network link handy. Finish transfers, disconnect the browser viewer, then open Discover and double-click the verified host. Use the [pairing window](https://tailrove.com/watch/lan-pairing/) only when the displayed address and port match the server. A pairing link contains a secret. Direct Network sends the passcode over plain HTTP.
+For a trusted LAN, keep the private Direct Network link handy. Finish transfers, disconnect the browser viewer, then open Discover and double-click the verified host. Use the [pairing window](https://tailrove.com/watch/lan-pairing/) only when the displayed address and port match the server. Keep the link private. [Check the full key](https://tailrove.com/security/#versions) when prompted. Older servers send the passcode over plain HTTP.
 
 Allow a few seconds for the browser to disconnect. If Discover still shows your old session, refresh it. Check who is connected before taking over. [See our test on two Macs](https://tailrove.com/compare/tailremote-browser/#observed).
 
@@ -114,6 +120,32 @@ Check the video route in the toolbar. Click the keyboard icon and approve access
 Try [sending Command-Tab](https://tailrove.com/remote-desktop-keyboard/) to the remote Mac or putting [two remote desktops](https://tailrove.com/multi-monitor-remote-desktop/) on separate monitors. If you only need occasional access from a borrowed computer, the [TailRemote browser viewer](https://tailremote.com/) avoids a viewer installation.
 
 Earlier versions used the name TailRemote Client. If you still have 1.7.2 or earlier, follow the [manual upgrade instructions](https://tailrove.com/#migration).
+
+## [Switch devices with TailRove Continuity](https://tailrove.com/tailrove-continuity/)
+
+The TailRove Continuity preview lets you control a remote Mac from one device while you watch the same desktop on another.
+
+### Check your devices first
+
+You need compatible TailRove builds on every device. You can use one Mac viewer, one iPad and one iPhone at a time. The Mac installer does not include the separate iPhone or iPad builds. Check that your mobile app supports Continuity before you start. Windows cannot join. [Check platform availability](https://tailrove.com/platforms/).
+
+On the Mac you want to control, leave TailRove running alongside TailRemote Server 2.5.1 or later. Sign in to Tailscale with the same account on every device. TailRove uses Tailscale to coordinate control, even when video travels over a [trusted local network](https://tailrove.com/security/#versions).
+
+### Move your keyboard and pointer
+
+Connect the first device as usual. It controls the desktop. Open the same Mac in a second compatible viewer. Each device signs in separately. No invitation is needed. When both devices are connected, choose Sessions → Take Control on the second device. The first device keeps showing the desktop.
+
+Each device has its own picture quality and playback settings, including HEVC and HDR where supported. Sessions lists each device once, even when it shows [two displays](https://tailrove.com/multi-monitor-remote-desktop/). Each additional screen uses another video stream.
+
+Only the device in control can type, use the clipboard, transfer files, request sound or change display settings. Start audio again when you take control. [Grab Audio](https://tailrove.com/#grab) needs separate permission on the remote Mac.
+
+### Disconnect one viewer
+
+On the device in control, open Sessions, choose Kick beside the device you want to disconnect and confirm. That device can reconnect later. Disconnect the other viewers before [removing a virtual display](https://tailrove.com/virtual-display/).
+
+If the device in control disconnects, wait two seconds and choose Take Control on a remaining viewer. Sessions disappears when only one viewer remains.
+
+If Tailscale reconnects, TailRove checks for a changed connection and listens for viewers again. If you see a takeover prompt instead of Sessions, check who is connected. A regular connection can still work without the companion. Continuity coordinates compatible viewers only. Other clients can ask the server for access independently.
 
 ## [Remote desktop for Mac](https://tailrove.com/remote-desktop-for-mac/)
 
@@ -149,7 +181,7 @@ Open [Quick Connect](https://tailrove.com/watch/quick-connect/) on the viewing M
 
 Look for Tail in the viewer toolbar. The address used for setup and the path used for video can differ. Open Connection details to check for a direct or relayed path when available. [Compare the indicators](https://tailrove.com/watch/lan-or-tailscale/).
 
-On your own trusted LAN, [optional pairing](https://tailrove.com/watch/lan-pairing/) can provide a local route. Direct Network uses HTTP for setup and passcodes. Clipboard and file transfers also use HTTP by default. Requiring HTTPS for transfers does not protect HTTP setup.
+On your own trusted LAN, [optional pairing](https://tailrove.com/watch/lan-pairing/) can provide a local route. On compatible servers, [verify the key](https://tailrove.com/security/#versions) to encrypt local setup. Older servers use HTTP for setup and, by default, for clipboard and files. Requiring HTTPS for transfers alone leaves HTTP setup exposed.
 
 ### If the host is missing
 
@@ -289,7 +321,7 @@ TailRove publishes this guide using the linked providers’ documentation. The [
 
 ## [Platforms and pricing](https://tailrove.com/platforms/)
 
-The Mac viewer is free and open source. The iPhone and iPad app awaits App Store approval. Windows is in development, with Linux planned next.
+The Mac viewer is free and open source. iPhone and iPad require a separate app. Windows is in development, with Linux planned next.
 
 ### Mac · free
 
@@ -297,9 +329,11 @@ Use an Apple silicon Mac running macOS 14 or later. No TailRove subscription or 
 
 Using an Intel Mac? The native viewer requires Apple silicon. Try [the browser viewer](https://tailrove.com/compare/tailremote-browser/) from your trusted computer.
 
-### iPhone and iPad · in review
+### iPhone and iPad · separate app
 
-One purchase is planned for both compatible devices using the same Apple Account. There is no TailRove subscription. [See purchase details](https://tailrove.com/terms/#mobile). There is no public App Store download yet. Testers can read the [touch, keyboard and pointer instructions](https://tailrove.com/support/#mobile). The Mac installer will not run on iPhone or iPad.
+One purchase is planned for both compatible devices using the same Apple Account. There is no TailRove subscription. [See purchase details](https://tailrove.com/terms/#mobile). Testers can read the [touch, keyboard and pointer instructions](https://tailrove.com/support/#mobile). The Mac installer will not run on iPhone or iPad.
+
+[TailRove Continuity](https://tailrove.com/tailrove-continuity/) requires compatible builds on every device. The Mac installer does not include the mobile app.
 
 Extending a Mac display with [Sidecar](https://tailrove.com/watch/ipad-sidecar/) uses an iPad as a monitor. That works independently of the TailRove mobile app.
 
@@ -333,17 +367,21 @@ You don’t need a TailRove account. The developer does not receive your desktop
 
 Start with the server’s Tailscale HTTPS address on both shared and private networks. With HTTPS setup and direct media allowed, the picture may still travel over your local network.
 
-Choose Use Tailscale Only to keep the session on Tailscale. Both Macs need access to the same Tailscale network. Tailscale can use [a direct connection or a relay](https://tailscale.com/docs/reference/connection-types).
+Choose Use Tailscale Only to keep the session on Tailscale. The Mac viewer checks where the video travels and stops if it cannot keep that route on Tailscale. Both Macs need access to the same Tailscale network. Tailscale can use [a direct connection or a relay](https://tailscale.com/docs/reference/connection-types).
 
 Open [Connection details](https://tailrove.com/watch/connection-details/) and compare setup with the media route. The toolbar shows the media route. A LAN badge alone cannot tell you how the app sent your passcode.
 
 ### Direct Network on different server versions
 
-TailRove 1.10.3 for Mac uses [HTTP for local pairing](https://github.com/TailRove/TailRove/blob/v1.10.3/Sources/Computer.swift#L75-L89). Someone monitoring the network could read your passcode. Only pair on a trusted LAN. Confirm the address and port first. Keep the entire pairing link private.
+Use Direct Network only on a trusted LAN. In TailRove 1.11.0 for Mac, compatible [TailRemote Server 2.6](https://tailremote.com/changelog) installations offer encrypted local connections (TLS). Check the address and port before you pair. Keep the full link private.
 
-[TailRemote Server 2.6.0](https://tailremote.com/changelog) added TLS alongside HTTP. A server update alone does not change how this version of TailRove connects. Our [published measurements](https://tailrove.com/blog/lan-vs-tailscale/#method) used Server 2.5.1.
+When TailRove shows a key, go to the remote Mac or use a separate Tailscale connection you already trust. On that Mac, open the address shown in the pairing window ending in /api/auth-info. Compare every character of hostKey with the key in TailRove. Confirm only an exact match. If you cannot check it, use Tailscale.
 
-Direct Network also uses HTTP for clipboard contents, file names and files by default. [Require HTTPS for transfers](https://tailrove.com/#secure-transfers) with a saved Tailscale address. This protects those transfers but leaves local setup unchanged.
+Choose Request Approval on Remote Mac when available, or enter the passcode. A Direct Network link ending in /pair asks for approval. The other Mac can allow one session or grant access for later visits. A one-time approval saves no reusable credential.
+
+TailRove remembers the verified key with a saved pairing. A mismatch stops the connection. It cannot silently switch to HTTP. Only after you independently confirm a legitimate key change, choose Forget LAN Pairings… and verify the new key before reconnecting.
+
+Older servers such as 2.5.1 use plain HTTP for local setup. Someone monitoring that traffic can read the passcode and, by default, clipboard contents, file names and files. [Require HTTPS for transfers](https://tailrove.com/#secure-transfers) protects transfers alone. Choose Tailscale HTTPS for setup too. Our [earlier measurements](https://tailrove.com/blog/lan-vs-tailscale/#method) used Server 2.5.1.
 
 ### When do I install TailRove on both Macs?
 
@@ -351,9 +389,13 @@ For screen control, normal audio and one extra virtual display, use TailRove on 
 
 To [move windows between displays](https://tailrove.com/multi-monitor-remote-desktop/#move), restore window positions, use numbered desktop shortcuts or [silence the other Mac during playback](https://tailrove.com/watch/grab-audio/), also run TailRove on the remote Mac. Keep both Macs on Tailscale. Approve your viewer under Settings → Access and enable only the features you need.
 
+For [TailRove Continuity](https://tailrove.com/tailrove-continuity/), leave TailRove running next to the server. Each device needs its own compatible viewer and the same Tailscale account.
+
 Keep the optional companion separate from the server. Quitting the companion leaves the server running. [Check access and saved pairings](https://tailrove.com/privacy/#delete).
 
 ### Before sharing diagnostics
+
+Copy for AI puts a question and a filtered report on your local clipboard. TailRove does not upload the report to an AI service. Review it before you paste it anywhere.
 
 Remove machine names, IP addresses, pairing links, passcodes and personal screenshots. [Contact support](https://tailrove.com/support/#contact) for troubleshooting or to report a security concern privately.
 
@@ -419,7 +461,7 @@ The server reported 3456 × 2234 for the browser. Our TailRove 1.10.3 test progr
 
 Install the [Mac viewer](https://tailrove.com/tailremote-client/#switch) first. Save your server address. Finish any transfers, then disconnect the browser viewer. Keep TailRemote Server running. For a Tailscale connection, enter the same HTTPS address and port in [Quick Connect](https://tailrove.com/watch/quick-connect/). Save the computer only if you want a persistent entry.
 
-A Direct Network link can contain a passcode. Use the [pairing instructions](https://tailrove.com/tailremote-client/#switch) on a trusted LAN. TailRove 1.10.3 sends Direct Network setup and passcodes over plain HTTP. If you need encrypted setup, use the Tailscale HTTPS address.
+A Direct Network link can contain a passcode. Use the [pairing instructions](https://tailrove.com/tailremote-client/#switch) on a trusted LAN. The tested 1.10.3 viewer sends local setup and passcodes over plain HTTP. Use Tailscale HTTPS or [verify the key in TailRove 1.11.0](https://tailrove.com/security/#versions) with a compatible server.
 
 The switch is reversible. Disconnect TailRove and open the original browser bookmark. If another viewer appears connected, check who is using the Mac before taking over.
 
@@ -616,7 +658,7 @@ Start with both Macs on the same trusted network. Use one remote display, a fixe
 3. Disconnect and choose **Options → Use Tailscale Only**. Confirm **Tail** and note whether the connection is direct or relayed. Play the same segment and repeat the measurement.
 4. Alternate the order until you have five complete runs per route. Repeat mixed or incomplete runs. Keep direct Tailscale results separate from relay results.
 
-You can allow local video while keeping setup on HTTPS. TailRove 1.10.3 Direct Network pairing sends setup and passcodes over plain HTTP. Only use it on a trusted LAN.
+You can allow local video while keeping setup on HTTPS. TailRove 1.10.3 Direct Network pairing sends setup and passcodes over plain HTTP. Only pair on a trusted LAN. With a compatible 2.6 server, [verify the key in TailRove 1.11.0](https://tailrove.com/security/#versions) for encrypted local setup.
 
 ### Read the numbers together
 
@@ -675,7 +717,7 @@ On a trusted LAN, open **Options → Pair with LAN…**. Compare the address and
 
 TailRove checks the network as well as the computer. A pairing can stop working after a network change. If you see an identity warning, verify the computer independently before saving anything. Treat the full link as a password.
 
-If you have a working Tailscale address, try **Options → Use Tailscale Only** for one connection. Direct Network sends the passcode and setup over HTTP. The [route guide](https://tailrove.com/tailscale-remote-desktop/) explains how to keep setup encrypted while allowing local video.
+If you have a working Tailscale address, try **Options → Use Tailscale Only** for one connection. Older servers send the passcode and setup over HTTP. If a saved key changes, [check it independently](https://tailrove.com/security/#versions) before you pair again. The [route guide](https://tailrove.com/tailscale-remote-desktop/) explains how to keep setup encrypted while allowing local video.
 
 ### The server answers but there is no desktop
 
@@ -700,7 +742,7 @@ Start with a small, non-sensitive file. On the viewing Mac, open **Settings → 
 
 Click a toolbar measurement to check [Connection details](https://tailrove.com/watch/connection-details/). The LAN badge describes the video path. File names and contents follow the request path, which can be different.
 
-Use Tailscale HTTPS for setup and transfers. Direct Network uses unencrypted HTTP by default. With a saved Tailscale address, **Require HTTPS for clipboard and file requests** checks that the HTTPS endpoint belongs to the active session. If verification fails, requests stop. This setting leaves Direct Network setup and the passcode on HTTP.
+Use Tailscale HTTPS for setup and transfers. On a trusted LAN, [verify the remote Mac’s key](https://tailrove.com/security/#versions) when prompted. Older servers use unencrypted HTTP by default. With a saved Tailscale address, **Require HTTPS for clipboard and file requests** checks that the HTTPS endpoint belongs to the active session. If verification fails, requests stop. This setting does not encrypt setup on older servers.
 
 ### Send a file to a remote folder
 
@@ -801,7 +843,7 @@ Click a performance reading in the toolbar to open [Connection details](https://
 - **LAN** means the video travels over the local network. HTTPS setup can still allow direct media.
 - **…** means WebRTC hasn’t identified the path yet. Wait for a reading before drawing conclusions.
 
-Direct Network uses plain HTTP for the passcode, session setup, clipboard and file transfers. Limit pairing to a trusted LAN. You can run this entire test without pairing.
+Only pair on a trusted LAN. [Check the server key](https://tailrove.com/security/#versions) when TailRove asks. Older servers use plain HTTP for local setup and passcodes, and by default for clipboard and file transfers. You can run this entire test without pairing.
 
 ### Repeat from a separate network
 
@@ -834,7 +876,7 @@ TailRove keeps system shortcuts local by default. Enable **keyboard capture** to
 Install [TailRove for Mac](https://tailrove.com/#install) on the computer you’re using. It requires Apple silicon and macOS 14 or later. Finish any transfers and disconnect the browser session before connecting from TailRove.
 
 - **Tailscale HTTPS address.** Paste the server’s address, including the port, into [Quick Connect](https://tailrove.com/watch/quick-connect/). Choose **Use Tailscale Only** to keep this session on Tailscale.
-- **Direct Network link.** On a trusted private network, double-click the server in [Discover](https://tailrove.com/watch/discover-a-mac/). Check the address and port in the [pairing window](https://tailrove.com/watch/lan-pairing/) before pasting the link there. It contains a passcode and Direct Network uses plain HTTP.
+- **Direct Network link.** On a trusted private network, double-click the server in [Discover](https://tailrove.com/watch/discover-a-mac/). Check the address and port in the [pairing window](https://tailrove.com/watch/lan-pairing/) before pasting the link there. Keep the link private. [Compare the full key](https://tailrove.com/security/#versions) if prompted. Older servers use plain HTTP.
 
 After closing the tab, give the server a few seconds. Refresh Discover. If a session remains active, confirm who’s connected before taking over. You can switch back to the browser after disconnecting TailRove.
 
@@ -881,13 +923,15 @@ Smooth cut the worst gap by 33 ms compared with Interactive. It did so by holdin
 
 ### Choose a mode for each display
 
-**Interactive** is a useful baseline for typing and pointer work. **Balanced** adapts to recent frame arrivals and allows up to 50 ms of extra buffering. **Smooth** allows up to 115 ms and can absorb larger bursts during video playback.
+In the 1.10.3 simulation, **Interactive** is a useful baseline for typing and pointer work. **Balanced** adapts to recent frame arrivals and allows up to 50 ms of extra buffering. **Smooth** allows up to 115 ms and can absorb larger bursts during video playback.
 
 Select the **0 ms** test above. At 60 FPS all three modes now have the same 16.67 ms maximum gap. Smooth still adds 33 ms of average wait in this simulation. If delivery is already steady, that extra wait buys no improvement here.
 
 Open **Displays**, select a numbered screen and choose **Playback**. You can keep an editing timeline on Interactive while a second screen uses Smooth for preview. Enable **Display settings → Remember on this display** to retain the choice.
 
 ### When buffering cannot compensate
+
+In TailRove 1.11.0, Balanced and Smooth adjust to recurring pauses. They spread out frames that arrive in a burst. Interactive still shows frames immediately. The simulation here reproduces the earlier algorithm. [Compare playback on your own connection](https://tailrove.com/#benchmark) with the same moving scene and audio off.
 
 Set the simulated delay to **150 ms** at 60 FPS. Every mode produces six intervals longer than two frame periods. Even Smooth leaves a 133.67 ms maximum gap. The delay exceeds its reserve.
 
@@ -1063,7 +1107,7 @@ TailRove is a free Mac remote desktop viewer. Run TailRemote Server on the other
 
 ### On the Mac you want to control
 
-Install [TailRemote Server](https://tailremote.com/). Allow Screen Recording and Accessibility. Leave the server running and the Mac awake.
+You can send the official website from TailRove via Set Up Another Mac → AirDrop. Install [TailRemote Server](https://tailremote.com/). Allow Screen Recording and Accessibility. Leave the server running and the Mac awake.
 
 ### On the Mac in front of you
 
@@ -1073,9 +1117,9 @@ Install TailRove on Apple silicon with macOS 14 or later. Drag the app to Applic
 
 Connect both Macs to the same Tailscale network. Double-click the Mac in Discover or paste the server’s HTTPS address into Quick Connect. Check that the toolbar shows Tail.
 
-On a shared network, select Use Tailscale Only. Direct Network sends passcodes and setup data over unencrypted HTTP. Use it only on a trusted LAN.
+On shared Wi-Fi, choose Use Tailscale Only. Pair only on a trusted LAN. Older servers send passcodes over unencrypted HTTP. If asked, compare the entire key with the one on the remote Mac. If unsure, use Tailscale.
 
-Enable Direct Network in TailRemote Server. In TailRove, double-click the Mac in Discover. Check that the IP address and port match before pasting the private link or passcode. Look for LAN in the toolbar.
+Enable Direct Network in TailRemote Server. In TailRove, double-click the Mac in Discover. Check that the IP address and port match before pasting the private link or passcode. If available, you can request approval on the other Mac instead. Look for LAN in the toolbar.
 
 ### Try a remote shortcut
 

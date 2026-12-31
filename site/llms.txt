@@ -4,16 +4,16 @@
 
 Install the client on the viewing Mac. The client cannot host a desktop. The public download uses Developer ID signing and Apple notarization. Use the Mac download on tailrove.com. On GitHub, choose Download TailRove for Mac (Apple silicon). TailRove 1.8.0 and later can use Check for Updates to handle the signing transition automatically.
 
-Use Tailscale HTTPS or a trusted LAN. TailRove 1.10.3 for Mac uses HTTP on Direct Network for setup and passcodes. By default, it also sends clipboard data, file names and file contents over HTTP. You can require HTTPS for those transfers via the saved Tailscale address. Choose HTTPS setup to protect setup too, or **Use Tailscale Only** to keep media on Tailscale. Keep passcodes and pairing links private.
+Use Tailscale HTTPS or a trusted LAN. Choose Use Tailscale Only to restrict both setup and media. TailRove 1.11.0 for Mac supports verified TLS on compatible TailRemote 2.6 servers. Independently compare the entire host key before entering a passcode or requesting approval. Older servers use HTTP for local setup and passcodes and by default for clipboard and files. Keep pairing links private.
 
 The viewer supports keyboard capture, text and link sharing, audio, multiple monitors and one virtual display. Optional numbered desktop shortcuts, window movement, window restoration and Grab Audio require a second copy of the client with appropriate permissions on the remote Mac.
 
 ## Platforms and guides
 
-- [Security and permissions](https://tailrove.com/security/): How the Mac viewer connects, what the companion adds, and why TailRove 1.10.3 still requires a trusted LAN for HTTP pairing.
+- [Security and permissions](https://tailrove.com/security/): Verify a LAN host key, request one-time or reusable approval, and check the actual video route.
 - [Press kit](https://tailrove.com/press/): Project facts, artwork, sample controls and review materials.
 
-- [Availability](https://tailrove.com/platforms/): Mac is available. iPhone and iPad await App Store approval. Windows is in development. Linux is planned after Windows. Follow [platform updates](https://tailrove.com/platforms/feed.xml).
+- [Availability](https://tailrove.com/platforms/): Mac is available. iPhone and iPad require separate builds. Windows is in development. Linux is planned after Windows. Follow [platform updates](https://tailrove.com/platforms/feed.xml).
 - [TailRemote client for Mac](https://tailrove.com/tailremote-client/): TailRove is independent of TailRemote and Tailscale. Keep TailRemote Server running when switching from the browser.
 - [Setup](https://tailrove.com/setup/): Instructions in eight languages. Videos have English narration and captions.
 - [Remote desktop guides](https://tailrove.com/guides/): Connections, virtual displays, dual monitors, audio and keyboard capture.
@@ -30,11 +30,11 @@ The viewer supports keyboard capture, text and link sharing, audio, multiple mon
 
 ## Install and update
 
-- [TailRove 1.10.3 for Mac](https://github.com/TailRove/TailRove/releases/tag/v1.10.3): With automatic checks enabled, the public app checks GitHub hourly while running. Restarting the same version preserves the remaining interval. Manual checks remain available under TailRove → Check for Updates…
+- [TailRove 1.11.0 for Mac](https://github.com/TailRove/TailRove/releases/tag/v1.11.0): Share control with compatible viewers, adjust playback during Wi-Fi pauses and verify local connections. Choose TailRove → Check for Updates… to check manually. Automatic checks run hourly while the app is open.
 
 - [Optional Homebrew install](https://tailrove.com/#homebrew): Run `brew install --cask tailrove/tap/tailrove` on the viewing Mac. Existing users can keep the original tap through GitHub’s redirect. [View the tap](https://github.com/TailRove/homebrew-tap).
 - [Installation skill](https://tailrove.com/SKILL.md): Instructions for an agent installing the viewer on a Mac.
-- [Mac installer](https://downloads.tailrove.com/TailRove-1.10.3.dmg) and [SHA-256 checksum](https://downloads.tailrove.com/TailRove-1.10.3.dmg.sha256).
+- [Mac installer](https://downloads.tailrove.com/TailRove-1.11.0.dmg) and [SHA-256 checksum](https://downloads.tailrove.com/TailRove-1.11.0.dmg.sha256).
 - [Manual setup](https://tailrove.com/#install): Install TailRove here, start TailRemote Server on the other Mac and double-click it in Discover.
 - [Upgrade to TailRove](https://tailrove.com/#migration): TailRemote Client is now TailRove. Version 1.7.2 or earlier needs a manual installation after the repository rename. Quit the old viewer first and keep your settings. Public versions 1.8.0 through 1.10.2 can skip directly to 1.10.3 on the original feed. After installing it, check again for newer updates from TailRove/TailRove. Starting with 1.9.4, the viewer adopts the TailRove.app filename if available.
 - [Latest stable release](https://github.com/TailRove/TailRove/releases/latest): Apple silicon disk image and matching SHA-256 file.
@@ -42,7 +42,7 @@ The viewer supports keyboard capture, text and link sharing, audio, multiple mon
 
 ## Support and policies
 
-- [Support](https://tailrove.com/support/): Mac setup, connection troubleshooting and help for iPhone and iPad development builds. The mobile app awaits App Store approval.
+- [Support](https://tailrove.com/support/): Mac setup, connection troubleshooting and help for iPhone and iPad development builds.
 - [Privacy policy](https://tailrove.com/privacy/): Session data, saved computers, LAN credentials, transfers, diagnostics and deletion.
 - [Terms and licenses](https://tailrove.com/terms/): Authorized use, the public Mac license, source and third-party notices.
 
@@ -56,7 +56,11 @@ The viewer supports keyboard capture, text and link sharing, audio, multiple mon
 - [Numbered desktops](https://tailrove.com/#desktop-shortcuts): Update TailRove on both Macs. Share desktop order and active Space with the approved viewer over Tailscale. This setting sends no images.
 - [Inactive previews](https://tailrove.com/privacy/#previews): In-memory images of inactive desktops require a separate opt-in and Screen Recording for TailRove on the remote Mac. Do not enable them during installation.
 - [Session toolbar](https://tailrove.com/#toolbar): Pin controls in full screen, change viewing options or select stream quality.
-- [Trusted LAN pairing](https://tailrove.com/#pair): Connect using a matching Direct Network link or passcode.
+- [Trusted LAN pairing](https://tailrove.com/#pair): Verify the remote Mac before using a matching link, passcode or approval.
+- [TailRove Continuity preview](https://tailrove.com/tailrove-continuity/): Sessions → Take Control requires compatible builds, the same Tailscale account and TailRove alongside Server 2.5.1 or later on the remote Mac. The Mac installer does not include compatible iPhone or iPad builds. Windows cannot join.
+- [Set Up Another Mac](https://tailrove.com/#remote-setup): Share the official server website via AirDrop without sending connection details.
+- [Playback](https://tailrove.com/#playback-mode): Balanced and Smooth adjust to recurring short pauses. Interactive shows frames immediately.
+- [Connection details](https://tailrove.com/#diagnostics): Compare requested limits, reported limits and measured traffic. Copy for AI copies a filtered report locally without uploading it.
 - [Device identity](https://tailrove.com/#device-identity): TailRemote Server 2.5.1 can advertise both routes. Verify changed addresses before pairing. A device ID cannot authorize access.
 - [Session checks](https://tailrove.com/#session-checks): Review active viewers before takeover. Reverse control and virtual desktop creation on a Mac without a display require separate approval.
 - [Keyboard capture](https://tailrove.com/#input): Send shortcuts and Spaces gestures to the remote Mac.

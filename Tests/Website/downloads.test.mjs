@@ -59,6 +59,23 @@ function page(path = '/', options = {}) {
   return {click, requests, events, status, button, localStorage, sessionStorage, location, window, navigator, document};
 }
 
+test('installer digest and displayed size agree across the release instructions and manifest', () => {
+  const filename = dmg.split('/').at(-1);
+  const manifest = readFileSync(new URL('../../website-downloads/versions.sha256', import.meta.url), 'utf8');
+  const matches = manifest.trim().split(/\r?\n/).filter(line => line.endsWith('  ' + filename));
+  assert.equal(matches.length, 1);
+  const digest = matches[0].split('  ')[0];
+  assert.match(digest, /^[0-9a-f]{64}$/);
+  const verification = read('SKILL.md').split('\n').find(line => line.includes('`' + filename + '`'));
+  assert.ok(verification?.includes(digest));
+  assert.ok(verification.includes(githubDmg.split('/').at(-1)));
+  const bytes = Number(verification.match(/([\d,]+) bytes/)[1].replaceAll(',', ''));
+  assert.ok(Number.isSafeInteger(bytes) && bytes > 0);
+  const size = (bytes / 1e6).toFixed(1) + ' MB';
+  assert.ok(home.includes('"fileSize": "' + size + '"'));
+  assert.ok(home.includes(version + ' · Apple silicon · macOS 14+ · ' + size));
+});
+
 test('four direct download anchors stay in sync with the published version and settings', () => {
   const links = [...home.matchAll(/<a class="(?:nav-)?download" href="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(links, Array(4).fill(dmg));

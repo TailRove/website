@@ -29,7 +29,7 @@ export default [
       '- **LAN** means the video travels over the local network. HTTPS setup can still allow direct media.',
       '- **…** means WebRTC hasn’t identified the path yet. Wait for a reading before drawing conclusions.',
     ].join('\n'),
-    'Direct Network uses plain HTTP for the passcode, session setup, clipboard and file transfers. Limit pairing to a trusted LAN. You can run this entire test without pairing.',
+    'Only pair on a trusted LAN. [Check the server key](/security/#versions) when TailRove asks. Older servers use plain HTTP for local setup and passcodes, and by default for clipboard and file transfers. You can run this entire test without pairing.',
   ],
   [
     'outside',

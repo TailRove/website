@@ -8,6 +8,7 @@ export const guides = [
       'viewer',
       'Which download do I need?',
       'On the Mac in front of you, [install TailRove](/tailremote-client/#switch). On the Mac you control, install [TailRemote Server](https://tailremote.com/). If your browser already shows that desktop, keep your existing server.',
+      'In TailRove, choose Set Up Another Mac. AirDrop, Copy Link and the macOS share menu send only the official server website. If you want to control this Mac later, Set Up Remote Access opens the website here. Install the server yourself and return to TailRove to choose Open TailRemote Server. If you hid the suggestion, restore it in Settings → General.',
       'For a new connection, start with [setup on both Macs](/setup/). TailRemote Server shares the desktop. TailRove displays it. Tailscale can connect the computers across networks. These are three separate projects.',
     ],
     [
@@ -15,7 +16,7 @@ export const guides = [
       'How do I switch from the browser?',
       'Install TailRove on the Mac in front of you while your browser is still connected. You need Apple silicon and macOS 14 or later.',
       'If you use Tailscale, copy the server’s HTTPS address and port. Omit any page fragment. Finish file transfers and disconnect the browser viewer. Leave TailRemote Server running. Paste the address into [Quick Connect](/watch/quick-connect/).',
-      'For a trusted LAN, keep the private Direct Network link handy. Finish transfers, disconnect the browser viewer, then open Discover and double-click the verified host. Use the [pairing window](/watch/lan-pairing/) only when the displayed address and port match the server. A pairing link contains a secret. Direct Network sends the passcode over plain HTTP.',
+      'For a trusted LAN, keep the private Direct Network link handy. Finish transfers, disconnect the browser viewer, then open Discover and double-click the verified host. Use the [pairing window](/watch/lan-pairing/) only when the displayed address and port match the server. Keep the link private. [Check the full key](/security/#versions) when prompted. Older servers send the passcode over plain HTTP.',
       'Allow a few seconds for the browser to disconnect. If Discover still shows your old session, refresh it. Check who is connected before taking over. [See our test on two Macs](/compare/tailremote-browser/#observed).',
       'Check the video route in the toolbar. Click the keyboard icon and approve access if prompted. [Try Command-Tab in the window](/watch/keyboard-shortcuts/). You should see the remote app switcher. Press Control-Option-Shift-G to release capture. If a saved address fails, [check the last successful step](/blog/tailremote-connection-troubleshooting/). To go back, disconnect TailRove and reopen your browser bookmark. [Compare both viewers](/compare/tailremote-browser/).',
     ],
@@ -24,6 +25,31 @@ export const guides = [
       'When is a native viewer useful?',
       'Try [sending Command-Tab](/remote-desktop-keyboard/) to the remote Mac or putting [two remote desktops](/multi-monitor-remote-desktop/) on separate monitors. If you only need occasional access from a borrowed computer, the [TailRemote browser viewer](https://tailremote.com/) avoids a viewer installation.',
       'Earlier versions used the name TailRemote Client. If you still have 1.7.2 or earlier, follow the [manual upgrade instructions](/#migration).',
+    ],
+  ],
+  [
+    'tailrove-continuity',
+    'Switch devices with TailRove Continuity',
+    'The TailRove Continuity preview lets you control a remote Mac from one device while you watch the same desktop on another.',
+    [
+      'requirements',
+      'Check your devices first',
+      'You need compatible TailRove builds on every device. You can use one Mac viewer, one iPad and one iPhone at a time. The Mac installer does not include the separate iPhone or iPad builds. Check that your mobile app supports Continuity before you start. Windows cannot join. [Check platform availability](/platforms/).',
+      'On the Mac you want to control, leave TailRove running alongside TailRemote Server 2.5.1 or later. Sign in to Tailscale with the same account on every device. TailRove uses Tailscale to coordinate control, even when video travels over a [trusted local network](/security/#versions).',
+    ],
+    [
+      'take-control',
+      'Move your keyboard and pointer',
+      'Connect the first device as usual. It controls the desktop. Open the same Mac in a second compatible viewer. Each device signs in separately. No invitation is needed. When both devices are connected, choose Sessions → Take Control on the second device. The first device keeps showing the desktop.',
+      'Each device has its own picture quality and playback settings, including HEVC and HDR where supported. Sessions lists each device once, even when it shows [two displays](/multi-monitor-remote-desktop/). Each additional screen uses another video stream.',
+      'Only the device in control can type, use the clipboard, transfer files, request sound or change display settings. Start audio again when you take control. [Grab Audio](/#grab) needs separate permission on the remote Mac.',
+    ],
+    [
+      'leave',
+      'Disconnect one viewer',
+      'On the device in control, open Sessions, choose Kick beside the device you want to disconnect and confirm. That device can reconnect later. Disconnect the other viewers before [removing a virtual display](/virtual-display/).',
+      'If the device in control disconnects, wait two seconds and choose Take Control on a remaining viewer. Sessions disappears when only one viewer remains.',
+      'If Tailscale reconnects, TailRove checks for a changed connection and listens for viewers again. If you see a takeover prompt instead of Sessions, check who is connected. A regular connection can still work without the companion. Continuity coordinates compatible viewers only. Other clients can ask the server for access independently.',
     ],
   ],
   [
@@ -62,7 +88,7 @@ export const guides = [
       'verify',
       'Did the connection use Tailscale?',
       'Look for Tail in the viewer toolbar. The address used for setup and the path used for video can differ. Open Connection details to check for a direct or relayed path when available. [Compare the indicators](/watch/lan-or-tailscale/).',
-      'On your own trusted LAN, [optional pairing](/watch/lan-pairing/) can provide a local route. Direct Network uses HTTP for setup and passcodes. Clipboard and file transfers also use HTTP by default. Requiring HTTPS for transfers does not protect HTTP setup.',
+      'On your own trusted LAN, [optional pairing](/watch/lan-pairing/) can provide a local route. On compatible servers, [verify the key](/security/#versions) to encrypt local setup. Older servers use HTTP for setup and, by default, for clipboard and files. Requiring HTTPS for transfers alone leaves HTTP setup exposed.',
     ],
     [
       'diagnose',
@@ -226,7 +252,7 @@ export const compare = [
 export const platforms = [
   'platforms',
   'Platforms and pricing',
-  'The Mac viewer is free and open source. The iPhone and iPad app awaits App Store approval. Windows is in development, with Linux planned next.',
+  'The Mac viewer is free and open source. iPhone and iPad require a separate app. Windows is in development, with Linux planned next.',
   [
     'mac',
     'Mac · free',
@@ -235,8 +261,9 @@ export const platforms = [
   ],
   [
     'mobile',
-    'iPhone and iPad · in review',
-    'One purchase is planned for both compatible devices using the same Apple Account. There is no TailRove subscription. [See purchase details](/terms/#mobile). There is no public App Store download yet. Testers can read the [touch, keyboard and pointer instructions](/support/#mobile). The Mac installer will not run on iPhone or iPad.',
+    'iPhone and iPad · separate app',
+    'One purchase is planned for both compatible devices using the same Apple Account. There is no TailRove subscription. [See purchase details](/terms/#mobile). Testers can read the [touch, keyboard and pointer instructions](/support/#mobile). The Mac installer will not run on iPhone or iPad.',
+    '[TailRove Continuity](/tailrove-continuity/) requires compatible builds on every device. The Mac installer does not include the mobile app.',
     'Extending a Mac display with [Sidecar](/watch/ipad-sidecar/) uses an iPad as a monitor. That works independently of the TailRove mobile app.',
   ],
   [

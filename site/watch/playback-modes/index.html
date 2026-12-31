@@ -133,6 +133,7 @@
           <p><b>Automatic</b> considers both screens’ refresh rates. It can target up to 120 FPS on one screen, with a cap of 40 Mbps. Multiple displays start at up to 60 FPS each. If the host reports no refresh rate, the viewer starts at 60 FPS.</p>
           <p><b>Low Data</b> targets 30 FPS with a 3 Mbps cap. In Single view it also requests up to 1080p. Hosts that cannot confirm resizing keep the current picture size.</p>
           <p><b>Data Saver</b> targets 30 FPS at up to 5 Mbps. <b>Balanced</b> and <b>High Quality</b> target 60 FPS at up to 15 and 25 Mbps respectively. <b>Ultra</b> targets 120 FPS at up to 50 Mbps.</p>
+          <p>On a limited connection, try <b>Data Saver</b> or <b>Low Data</b>. When the server offers TailVision, these profiles also ask it to reduce data use. Older servers still receive the frame rate and bandwidth requests. The actual rate can differ.</p>
           <p><b>Custom</b> lets you request 30, 60, 90 or 120 FPS and cap each stream at 1–50 Mbps. If the host rejects the request, the viewer can retry at 60 FPS. These targets are upper limits. Screen activity, capture, encoding, network conditions and your viewing Mac determine the delivered frame rate.</p>
           <p><b>Automatic</b> lowers quality on each affected display during sustained congestion or processing delays. It can respond to sustained loss even below 10 FPS during active video. It ignores idle video and repeated samples. When the route changes, it discards the previous route’s jitter estimate and measures the new route’s usual latency. Quality increases gradually as playback stabilizes, even with occasional latency spikes.</p>
           <p>Turn on <b>Reduce bandwidth when viewers are hidden</b> to request 30 FPS and at most 3 Mbps while hidden or minimized. Restoring the viewer requests a fresh picture and returns to the normal target without changing your audio settings.</p>
@@ -142,7 +143,7 @@
           <p>With the hidden-viewer limit enabled, select <b>Reduce bandwidth when covered</b> to slow only a fully covered viewer. It requests a fresh picture when visible again.</p>
           <h3>Choose the playback buffer</h3>
           <p>Open <b>Displays</b>, select a preview and choose a mode under <b>Playback</b>. To keep it after disconnecting, turn on <b>Display settings → Remember on this display</b>. If the host supplies no display list, use <b>This stream</b> instead.</p>
-          <p>Use <b>Interactive</b> for immediate display. <b>Balanced</b> adds up to 50 ms of buffering to absorb uneven delivery. <b>Smooth</b> allows up to 115 ms for video. More buffering can delay input feedback. <a href="/#audio-sync">See how audio changes buffering</a>.</p>
+          <p>For typing, <b>Interactive</b> shows each frame as it arrives. If Wi-Fi keeps pausing briefly, try <b>Balanced</b> or <b>Smooth</b>. These modes adjust the wait and space out frames that arrive together. That can smooth out motion but delay your view of a click. <a href="/#audio-sync">Playing audio can change buffering</a>.</p>
           <h3>Use HDR10 on compatible displays</h3>
           <p>Connect from an HDR monitor and choose a remote display that supports HDR. With <b>Use HDR on compatible displays</b> on, the viewer checks that this Mac can decode 10-bit HEVC (Main10) in hardware before requesting HDR from a compatible server. The second toolbar pill shows <b>HDR10</b> (or <b>HDR</b> in a narrow window) when the stream delivers HDR10. It shows <b>SDR</b> for standard dynamic range. A second display can still use SDR.</p>
           <p>HDR is on by default. To use SDR, turn it off in <b>Settings → Display</b> or in <b>Computer Settings</b> for one Mac. The Data Saver and Low Data profiles always use SDR.</p>
@@ -173,7 +174,7 @@
   <a href="/" class="brand"><img src="/assets/mark.webp" width="36" height="36" alt="">TailRove</a>
   <a href="https://github.com/TailRove/TailRove#readme">Full guide</a>
   <a href="/llms.txt">AI guide</a>
-  <a href="https://github.com/TailRove/TailRove/tree/v1.10.3">Source</a>
+  <a href="https://github.com/TailRove/TailRove/tree/v1.11.0">Source</a>
   <a href="https://github.com/TailRove/TailRove/releases">Releases</a>
   <a href="https://github.com/TailRove/TailRove/issues">Report an issue</a>
   <a class="support" href="https://ko-fi.com/maikeldorta" rel="noreferrer">

@@ -56,7 +56,7 @@ export default [
       '3. Disconnect and choose **Options → Use Tailscale Only**. Confirm **Tail** and note whether the connection is direct or relayed. Play the same segment and repeat the measurement.',
       '4. Alternate the order until you have five complete runs per route. Repeat mixed or incomplete runs. Keep direct Tailscale results separate from relay results.',
     ].join('\n'),
-    'You can allow local video while keeping setup on HTTPS. TailRove 1.10.3 Direct Network pairing sends setup and passcodes over plain HTTP. Only use it on a trusted LAN.',
+    'You can allow local video while keeping setup on HTTPS. TailRove 1.10.3 Direct Network pairing sends setup and passcodes over plain HTTP. Only pair on a trusted LAN. With a compatible 2.6 server, [verify the key in TailRove 1.11.0](/security/#versions) for encrypted local setup.',
   ],
   [
     'readings', 'Read the numbers together',

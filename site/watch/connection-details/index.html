@@ -130,6 +130,8 @@
         <p>Click a measurement in either toolbar to open <b>Connection details</b>. In a narrow window, click the chart or FPS. Hover over a shortened value to read it in full. Select a display to compare requested limits with actual playback. When the server reports them, check its version, display refresh rate, HDR support, encoder, average encoding time and direct or relayed Tailscale route.</p>
           <p>Compare <b>Requested color</b> with <b>Stream color</b> to see what arrived. Check <b>Playback timing</b> and <b>WebRTC startup</b> for timing and retries. <b>Host identity</b> reports whether a device ID is available. <b>Tablet input</b> shows whether the host accepts native pen strokes.</p>
           <p>The panel shows a 60-sample history, packet loss, jitter and freezes. Decode time measures local work. RTT measures the network round trip. Mbps combines sent and received traffic. Select a display to compare native and delivered pixels, host, decoded and displayed FPS, idle periods and per-stream bandwidth. The main panel shows total throughput. Displayed FPS requires macOS 14.4 or later and the native renderer.</p>
+          <p>Compare the data rate you requested, the limit the server reports and the traffic you actually used. If the picture skips, check frame spacing, gaps over 80 ms and new video freezes. Hover over FPS for an explanation of that reading.</p>
+          <p><b>Copy for AI</b> puts a question and a report with identifying details removed on your clipboard. TailRove sends nothing to an AI service. Review the text before sharing it.</p>
           <h3>Compare two connections</h3>
           <p>Open <b>Diagnostics and benchmark</b> and choose <b>Start 30-second benchmark</b>. Play the same 30-second clip on each connection. Wait for the first run to finish before switching routes. You can close Connection details during the test.</p>
           <p>The report separates idle time, playback stalls and missing measurements. The time-weighted decoded frame rate includes measured pauses. The report keeps the longest gap between frames even after the sample buffer fills. <a href="/blog/lan-vs-tailscale/#measurements">See the measurements from two Macs</a>.</p>
@@ -164,7 +166,7 @@
   <a href="/" class="brand"><img src="/assets/mark.webp" width="36" height="36" alt="">TailRove</a>
   <a href="https://github.com/TailRove/TailRove#readme">Full guide</a>
   <a href="/llms.txt">AI guide</a>
-  <a href="https://github.com/TailRove/TailRove/tree/v1.10.3">Source</a>
+  <a href="https://github.com/TailRove/TailRove/tree/v1.11.0">Source</a>
   <a href="https://github.com/TailRove/TailRove/releases">Releases</a>
   <a href="https://github.com/TailRove/TailRove/issues">Report an issue</a>
   <a class="support" href="https://ko-fi.com/maikeldorta" rel="noreferrer">

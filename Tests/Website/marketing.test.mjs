@@ -19,7 +19,7 @@ test('promote the right answer above incidental matches in tutorials', () => {
   );
   const tasks = {
     '/tailremote-client/':['tailremote','tail remote','TailRemote Client','tailremote.com','TailRemote app','tailremote mac','tail remote desktop','bookmark'],
-    '/tailremote-client/#viewer':['tailremote download','which Mac','server'],
+    '/tailremote-client/#viewer':['tailremote download','which Mac','server','AirDrop','Set Up Another Mac'],
     '/platforms/':['pricing','price','free','subscription','Windows','iPhone','iPad','Linux'],
     '/platforms/#mobile':['TailRemote iOS'],
     '/platforms/#mac':['Intel'],
@@ -27,7 +27,8 @@ test('promote the right answer above incidental matches in tutorials', () => {
     '/terms/#mac':['open source'],
     '/privacy/':['privacy'],
     '/security/':['safe','security'],
-    '/security/#versions':['2.6.1'],
+    '/tailrove-continuity/':['Continuity','Take Control','Sessions','switch devices'],
+    '/security/#versions':['2.6.1','host key','verify host key','request approval','Direct TLS'],
     '/security/#route':['Tailscale only'],
     '/security/#companion':['both Macs'],
     '/press/':['press kit'],

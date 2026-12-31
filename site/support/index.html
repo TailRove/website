@@ -71,13 +71,15 @@
           <li>Connect both devices to the same Tailscale network. Check that the server shows an HTTPS address. Copy the complete address, including its port.</li>
           <li>Open the viewer on a different device. Enter that address using the <a href="#mac">Mac</a> or <a href="#mobile">mobile</a> steps below. Choose <strong>Tailscale only</strong> to keep setup and media on Tailscale.</li>
         </ol>
-        <p><strong>Using Direct Network?</strong> Use a trusted LAN only. The link contains a passcode. Check the Mac’s address and port before pairing. HTTP can expose setup, passcodes, clipboard data and files to others on that network. <a href="/privacy/#network">Compare connection options</a>.</p>
+        <p><strong>Using Direct Network?</strong> Use a trusted LAN only. Check the address and port and keep the link private. On compatible 2.6 servers, <a href="/security/#versions">compare the full key</a> before entering a passcode or requesting approval. If the key differs, stop. Older servers use HTTP, which can expose setup, passcodes, clipboard data and files. <a href="/privacy/#network">Compare connection options</a>.</p>
       </section>
       <section id="mac" aria-labelledby="mac-title">
         <h2 id="mac-title">On your Mac</h2>
         <p>Use an Apple silicon Mac running macOS 14 or later. <a href="/#install">Verify and install the Mac app</a> before opening it. For TailRemote Client 1.7.2 or earlier, follow the <a href="/#migration">manual upgrade steps</a>.</p>
         <p>Choose <strong>Quick Connect</strong> and enter the server’s HTTPS address. Or allow Local Network access and double-click the Mac in Discover. Use <strong>Options → Use Tailscale Only</strong> to skip a saved LAN pairing.</p>
         <p>To send Mac shortcuts to the remote computer, use the keyboard button in the viewer. Grant TailRove Accessibility access on the viewing Mac if prompted. Press Control-Option-Shift-G to release capture if you use the default shortcut.</p>
+        <h3>Where is Sessions?</h3>
+        <p><a href="/tailrove-continuity/">Continuity</a> shows Sessions when two compatible viewers connect to the same desktop. Keep TailRove running on the remote Mac beside TailRemote Server 2.5.1 or later. Use the same Tailscale account everywhere. The Mac download does not include compatible iPhone or iPad builds.</p>
         <h3>Why does a preview show only a number?</h3>
         <p>Open <a href="/#display-previews">Displays</a>. In Single, only one display has live video. Choose Combined or Separate Windows to preview multiple active streams. Low Power Mode and dropped frames slow preview updates.</p>
         <p>For <a href="/#desktop-shortcuts">numbered desktops</a>, update TailRove on both Macs. Check Tailscale and enable <strong>Share desktop order and active Space</strong> for the approved viewer under <strong>Settings → Access</strong> on the remote Mac. The selected screen needs at least two confirmed desktops. Full-screen apps do not count.</p>
@@ -86,7 +88,7 @@
       </section>
       <section id="mobile" aria-labelledby="mobile-title">
         <h2 id="mobile-title">On iPhone and iPad</h2>
-        <p><strong>The mobile app awaits App Store approval.</strong> These instructions are for testers. Choose <strong>Try TailRove</strong> to practice without a Mac. Live access requires TailRemote Server on a Mac you control.</p>
+        <p><strong>For testers with the separate mobile app.</strong> Choose <strong>Try TailRove</strong> to practice without a Mac. Live access requires TailRemote Server on a Mac you control.</p>
         <p>Tap <strong>Connect to a computer</strong>. Enter the Mac’s Tailscale HTTPS address, check the route and tap <strong>Connect</strong>. Allow Local Network access for nearby discovery. Only paste a Direct Network link on a trusted LAN. The link contains the passcode. Setup, clipboard requests and files use unencrypted HTTP on that route.</p>
         <h3>Move the pointer</h3>
         <p>Tap the cursor button to switch between direct touch and <strong>Virtual mouse</strong>. Direct touch clicks where you tap. With the virtual mouse, slide one finger to move the pointer and tap to click. Double-tap and hold to drag. Tap with two fingers for a right-click. At 100% zoom, slide two fingers to scroll.</p>
@@ -120,6 +122,7 @@
         <p>Send privacy requests to <a href="mailto:privacy@tailrove.com">privacy@tailrove.com</a> and confidential security reports to <a href="mailto:security@tailrove.com">security@tailrove.com</a>. Keep these requests out of public issues.</p>
         <p>For product information, email <a href="mailto:info@tailrove.com">info@tailrove.com</a>. For other inquiries, use <a href="mailto:contact@tailrove.com">contact@tailrove.com</a>.</p>
         <p><a href="https://github.com/TailRove/TailRove/issues">Search existing reports</a> or <a href="https://github.com/TailRove/TailRove/issues/new">open a public GitHub issue</a> for a bug or feature request. Include the app version, operating system version, connection type and steps to reproduce the problem.</p>
+        <p>On Mac, click a toolbar reading to open <strong>Connection details</strong>. For playback problems, check frame gaps and freezes. <strong>Copy for AI</strong> puts a filtered summary on your clipboard without contacting an AI service. Review it before sharing.</p>
         <p><strong>GitHub issues are public.</strong> Leave out names, addresses, pairing links, passcodes, private screenshots and raw logs. See <a href="/privacy/#delete">how to remove saved data</a>.</p>
       </section>
       <a class="back" href="#main">Back to top ↑</a>

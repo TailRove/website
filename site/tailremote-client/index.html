@@ -49,14 +49,15 @@
       <section id="viewer">
           <h2>Which download do I need?</h2>
           <p>On the Mac in front of you, <a href="/tailremote-client/#switch">install TailRove</a>. On the Mac you control, install <a href="https://tailremote.com/">TailRemote Server</a>. If your browser already shows that desktop, keep your existing server.</p>
+          <p>In TailRove, choose Set Up Another Mac. AirDrop, Copy Link and the macOS share menu send only the official server website. If you want to control this Mac later, Set Up Remote Access opens the website here. Install the server yourself and return to TailRove to choose Open TailRemote Server. If you hid the suggestion, restore it in Settings → General.</p>
           <p>For a new connection, start with <a href="/setup/">setup on both Macs</a>. TailRemote Server shares the desktop. TailRove displays it. Tailscale can connect the computers across networks. These are three separate projects.</p>
 
         </section>
         <section id="switch">
           <h2>How do I switch from the browser?</h2>
-          <p>Install TailRove on the Mac in front of you while your browser is still connected. You need Apple silicon and macOS 14 or later.</p><p class="guide-download"><a class="download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg" data-placement="switch">Download for Mac</a></p>
+          <p>Install TailRove on the Mac in front of you while your browser is still connected. You need Apple silicon and macOS 14 or later.</p><p class="guide-download"><a class="download" href="https://downloads.tailrove.com/TailRove-1.11.0.dmg" data-placement="switch">Download for Mac</a></p>
           <p>If you use Tailscale, copy the server’s HTTPS address and port. Omit any page fragment. Finish file transfers and disconnect the browser viewer. Leave TailRemote Server running. Paste the address into <a href="/watch/quick-connect/">Quick Connect</a>.</p>
-          <p>For a trusted LAN, keep the private Direct Network link handy. Finish transfers, disconnect the browser viewer, then open Discover and double-click the verified host. Use the <a href="/watch/lan-pairing/">pairing window</a> only when the displayed address and port match the server. A pairing link contains a secret. Direct Network sends the passcode over plain HTTP.</p>
+          <p>For a trusted LAN, keep the private Direct Network link handy. Finish transfers, disconnect the browser viewer, then open Discover and double-click the verified host. Use the <a href="/watch/lan-pairing/">pairing window</a> only when the displayed address and port match the server. Keep the link private. <a href="/security/#versions">Check the full key</a> when prompted. Older servers send the passcode over plain HTTP.</p>
           <p>Allow a few seconds for the browser to disconnect. If Discover still shows your old session, refresh it. Check who is connected before taking over. <a href="/compare/tailremote-browser/#observed">See our test on two Macs</a>.</p>
           <p>Check the video route in the toolbar. Click the keyboard icon and approve access if prompted. <a href="/watch/keyboard-shortcuts/">Try Command-Tab in the window</a>. You should see the remote app switcher. Press Control-Option-Shift-G to release capture. If a saved address fails, <a href="/blog/tailremote-connection-troubleshooting/">check the last successful step</a>. To go back, disconnect TailRove and reopen your browser bookmark. <a href="/compare/tailremote-browser/">Compare both viewers</a>.</p>
 

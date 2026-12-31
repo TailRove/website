@@ -247,6 +247,7 @@ ${extra ? "      " + extra : ""}
   }
   const covers = {
     'tailremote-client': 'cover',
+    'tailrove-continuity': 'discover',
     'remote-desktop-for-mac': 'discover',
     'tailscale-remote-desktop': 'routes',
     'multi-monitor-remote-desktop': 'layouts',

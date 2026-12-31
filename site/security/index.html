@@ -56,7 +56,7 @@
         <section id="route">
           <h2>Setup and video can take different routes</h2>
           <p>Start with the server’s Tailscale HTTPS address on both shared and private networks. With HTTPS setup and direct media allowed, the picture may still travel over your local network.</p>
-          <p>Choose Use Tailscale Only to keep the session on Tailscale. Both Macs need access to the same Tailscale network. Tailscale can use <a href="https://tailscale.com/docs/reference/connection-types">a direct connection or a relay</a>.</p>
+          <p>Choose Use Tailscale Only to keep the session on Tailscale. The Mac viewer checks where the video travels and stops if it cannot keep that route on Tailscale. Both Macs need access to the same Tailscale network. Tailscale can use <a href="https://tailscale.com/docs/reference/connection-types">a direct connection or a relay</a>.</p>
           <p>Open <a href="/watch/connection-details/">Connection details</a> and compare setup with the media route. The toolbar shows the media route. A LAN badge alone cannot tell you how the app sent your passcode.</p>
           <figure class="route-map">
             <div><strong>Viewing Mac</strong><span>TailRove</span></div>
@@ -68,20 +68,24 @@
         </section>
         <section id="versions">
           <h2>Direct Network on different server versions</h2>
-          <p>TailRove 1.10.3 for Mac uses <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/Sources/Computer.swift#L75-L89">HTTP for local pairing</a>. Someone monitoring the network could read your passcode. Only pair on a trusted LAN. Confirm the address and port first. Keep the entire pairing link private.</p>
-          <p><a href="https://tailremote.com/changelog">TailRemote Server 2.6.0</a> added TLS alongside HTTP. A server update alone does not change how this version of TailRove connects. Our <a href="/blog/lan-vs-tailscale/#method">published measurements</a> used Server 2.5.1.</p>
-          <p>Direct Network also uses HTTP for clipboard contents, file names and files by default. <a href="/#secure-transfers">Require HTTPS for transfers</a> with a saved Tailscale address. This protects those transfers but leaves local setup unchanged.</p>
+          <p>Use Direct Network only on a trusted LAN. In TailRove 1.11.0 for Mac, compatible <a href="https://tailremote.com/changelog">TailRemote Server 2.6</a> installations offer encrypted local connections (TLS). Check the address and port before you pair. Keep the full link private.</p>
+          <p>When TailRove shows a key, go to the remote Mac or use a separate Tailscale connection you already trust. On that Mac, open the address shown in the pairing window ending in /api/auth-info. Compare every character of hostKey with the key in TailRove. Confirm only an exact match. If you cannot check it, use Tailscale.</p>
+          <p>Choose Request Approval on Remote Mac when available, or enter the passcode. A Direct Network link ending in /pair asks for approval. The other Mac can allow one session or grant access for later visits. A one-time approval saves no reusable credential.</p>
+          <p>TailRove remembers the verified key with a saved pairing. A mismatch stops the connection. It cannot silently switch to HTTP. Only after you independently confirm a legitimate key change, choose Forget LAN Pairings… and verify the new key before reconnecting.</p>
+          <p>Older servers such as 2.5.1 use plain HTTP for local setup. Someone monitoring that traffic can read the passcode and, by default, clipboard contents, file names and files. <a href="/#secure-transfers">Require HTTPS for transfers</a> protects transfers alone. Choose Tailscale HTTPS for setup too. Our <a href="/blog/lan-vs-tailscale/#method">earlier measurements</a> used Server 2.5.1.</p>
 
         </section>
         <section id="companion">
           <h2>When do I install TailRove on both Macs?</h2>
           <p>For screen control, normal audio and one extra virtual display, use TailRove on the viewing Mac and a compatible TailRemote Server on the other Mac.</p>
           <p>To <a href="/multi-monitor-remote-desktop/#move">move windows between displays</a>, restore window positions, use numbered desktop shortcuts or <a href="/watch/grab-audio/">silence the other Mac during playback</a>, also run TailRove on the remote Mac. Keep both Macs on Tailscale. Approve your viewer under Settings → Access and enable only the features you need.</p>
+          <p>For <a href="/tailrove-continuity/">TailRove Continuity</a>, leave TailRove running next to the server. Each device needs its own compatible viewer and the same Tailscale account.</p>
           <p>Keep the optional companion separate from the server. Quitting the companion leaves the server running. <a href="/privacy/#delete">Check access and saved pairings</a>.</p>
 
         </section>
         <section id="help">
           <h2>Before sharing diagnostics</h2>
+          <p>Copy for AI puts a question and a filtered report on your local clipboard. TailRove does not upload the report to an AI service. Review it before you paste it anywhere.</p>
           <p>Remove machine names, IP addresses, pairing links, passcodes and personal screenshots. <a href="/support/#contact">Contact support</a> for troubleshooting or to report a security concern privately.</p>
 
         </section>

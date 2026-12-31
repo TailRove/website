@@ -55,7 +55,7 @@
         <section id="verify">
           <h2>Did the connection use Tailscale?</h2>
           <p>Look for Tail in the viewer toolbar. The address used for setup and the path used for video can differ. Open Connection details to check for a direct or relayed path when available. <a href="/watch/lan-or-tailscale/">Compare the indicators</a>.</p>
-          <p>On your own trusted LAN, <a href="/watch/lan-pairing/">optional pairing</a> can provide a local route. Direct Network uses HTTP for setup and passcodes. Clipboard and file transfers also use HTTP by default. Requiring HTTPS for transfers does not protect HTTP setup.</p>
+          <p>On your own trusted LAN, <a href="/watch/lan-pairing/">optional pairing</a> can provide a local route. On compatible servers, <a href="/security/#versions">verify the key</a> to encrypt local setup. Older servers use HTTP for setup and, by default, for clipboard and files. Requiring HTTPS for transfers alone leaves HTTP setup exposed.</p>
 
         </section>
         <section id="diagnose">

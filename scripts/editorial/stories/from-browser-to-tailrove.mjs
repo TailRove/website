@@ -15,7 +15,7 @@ export default [
     'Install [TailRove for Mac](/#install) on the computer you’re using. It requires Apple silicon and macOS 14 or later. Finish any transfers and disconnect the browser session before connecting from TailRove.',
     [
       '- **Tailscale HTTPS address.** Paste the server’s address, including the port, into [Quick Connect](/watch/quick-connect/). Choose **Use Tailscale Only** to keep this session on Tailscale.',
-      '- **Direct Network link.** On a trusted private network, double-click the server in [Discover](/watch/discover-a-mac/). Check the address and port in the [pairing window](/watch/lan-pairing/) before pasting the link there. It contains a passcode and Direct Network uses plain HTTP.',
+      '- **Direct Network link.** On a trusted private network, double-click the server in [Discover](/watch/discover-a-mac/). Check the address and port in the [pairing window](/watch/lan-pairing/) before pasting the link there. Keep the link private. [Compare the full key](/security/#versions) if prompted. Older servers use plain HTTP.',
     ].join('\n'),
     'After closing the tab, give the server a few seconds. Refresh Discover. If a session remains active, confirm who’s connected before taking over. You can switch back to the browser after disconnecting TailRove.',
   ],

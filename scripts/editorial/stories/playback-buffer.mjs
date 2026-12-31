@@ -24,13 +24,14 @@ export default [
   [
     'steady',
     'Choose a mode for each display',
-    '**Interactive** is a useful baseline for typing and pointer work. **Balanced** adapts to recent frame arrivals and allows up to 50 ms of extra buffering. **Smooth** allows up to 115 ms and can absorb larger bursts during video playback.',
+    'In the 1.10.3 simulation, **Interactive** is a useful baseline for typing and pointer work. **Balanced** adapts to recent frame arrivals and allows up to 50 ms of extra buffering. **Smooth** allows up to 115 ms and can absorb larger bursts during video playback.',
     'Select the **0 ms** test above. At 60 FPS all three modes now have the same 16.67 ms maximum gap. Smooth still adds 33 ms of average wait in this simulation. If delivery is already steady, that extra wait buys no improvement here.',
     'Open **Displays**, select a numbered screen and choose **Playback**. You can keep an editing timeline on Interactive while a second screen uses Smooth for preview. Enable **Display settings → Remember on this display** to retain the choice.',
   ],
   [
     'limit',
     'When buffering cannot compensate',
+    'In TailRove 1.11.0, Balanced and Smooth adjust to recurring pauses. They spread out frames that arrive in a burst. Interactive still shows frames immediately. The simulation here reproduces the earlier algorithm. [Compare playback on your own connection](/#benchmark) with the same moving scene and audio off.',
     'Set the simulated delay to **150 ms** at 60 FPS. Every mode produces six intervals longer than two frame periods. Even Smooth leaves a 133.67 ms maximum gap. The delay exceeds its reserve.',
     'Changing the source rate also changes the comparison. At 120 FPS, two frame periods total 16.67 ms. With a 40 ms delay, Smooth’s longest interval is 15.33 ms. That figure assumes the source actually generates 120 frames per second.',
     'In [live Mac tests over LAN and Tailscale](https://github.com/TailRove/TailRove/blob/v1.10.3/README.md#L446), both routes accepted a 120 FPS target. Neither sustained it. The simulation isolates the viewer’s scheduler, so it cannot tell you which network is faster.',

@@ -169,7 +169,7 @@ const further = {
 export function lesson(page, id) {
   const [path, label, check] = checks[id];
   let body =
-    '<p>Install TailRove on your Apple silicon Mac running macOS 14 or later. On the Mac you want to control, run TailRemote Server with Screen Recording and Accessibility permission.</p><p>Connect both Macs to the same Tailscale network. Open Discover or enter the server’s HTTPS address in Quick Connect. Use Direct Network only on a trusted LAN because it sends setup and passcodes over HTTP.</p>';
+    '<p>Install TailRove on your Apple silicon Mac running macOS 14 or later. On the Mac you want to control, run TailRemote Server with Screen Recording and Accessibility permission.</p><p>Connect both Macs to the same Tailscale network. Open Discover or enter the server’s HTTPS address in Quick Connect. Use Direct Network only on a trusted LAN. <a href="/security/#versions">Verify the key</a> if prompted. Older servers send passcodes over HTTP.</p>';
   if (id !== 'pitch') {
     const source = page.split('data-films="' + id + '">')[1].split('</article>')[0];
     body = source

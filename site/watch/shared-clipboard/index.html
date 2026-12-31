@@ -131,9 +131,9 @@
           <p>The video shows the default text-only setup. To send HTML with plain text, turn on <b>Include formatting when pasting text</b> in Settings → Privacy. Plain text is the fallback. The viewer receives remote text copies as plain text.</p>
           <h3>Require HTTPS with LAN video</h3>
           <p>For a paired Mac with a saved Tailscale address, open <b>Settings → Privacy</b>. Turn on <b>Require HTTPS for clipboard and file requests</b> and reconnect. The viewer stops transfers if it cannot verify the session over Tailscale.</p>
-          <p>LAN pairing and setup still send the passcode over HTTP. Choose <b>HTTPS setup · Direct media allowed</b> to protect setup too, or <a href="/#privacy">Use Tailscale Only</a> to keep media on Tailscale as well.</p>
+          <p>This setting applies to transfers. For setup, use a verified <a href="/#pair">Direct Network connection</a> or choose <b>HTTPS setup · Direct media allowed</b>. Older servers can still send the passcode over HTTP. <a href="/#privacy">Use Tailscale Only</a> to keep media on Tailscale too.</p>
           <h3>Send files, folders and images</h3>
-          <p><b>Off by default.</b> In Settings → Privacy or Computer Settings, turn on <b>Allow file and image transfers with confirmation</b>, then reconnect. Confirm each transfer. Direct Network sends file names and contents over HTTP unless you <a href="/#secure-transfers">require HTTPS</a>.</p>
+          <p><b>Off by default.</b> In Settings → Privacy or Computer Settings, turn on <b>Allow file and image transfers with confirmation</b>, then reconnect. Confirm each transfer. On older servers, Direct Network sends file names and contents over HTTP unless you <a href="/#secure-transfers">require HTTPS</a>.</p>
           <p><b>Drag from Finder.</b> Drop files or folders on the remote display. Confirm the destination folder or app. On supported Macs, the viewer checks the app again after upload. If a drop is pending, check the destination before trying again. The viewer skips hidden items and rejects links and packages. Compress packages first.</p>
           <p><b>Check your selection.</b> If a file changes or another file replaces it, select it again and confirm. The viewer prepares one private temporary copy at a time. Keep enough free space on this Mac for the largest file. During a batch, the viewer rechecks the session and stops sending files if someone else takes control.</p>
           <p><b>Paste a file or screenshot.</b> Enable local paste, copy the item on this Mac and press Command-V in the viewer. Confirm the transfer. When the remote clipboard is ready, press Command-V again in the destination app.</p>
@@ -169,7 +169,7 @@
   <a href="/" class="brand"><img src="/assets/mark.webp" width="36" height="36" alt="">TailRove</a>
   <a href="https://github.com/TailRove/TailRove#readme">Full guide</a>
   <a href="/llms.txt">AI guide</a>
-  <a href="https://github.com/TailRove/TailRove/tree/v1.10.3">Source</a>
+  <a href="https://github.com/TailRove/TailRove/tree/v1.11.0">Source</a>
   <a href="https://github.com/TailRove/TailRove/releases">Releases</a>
   <a href="https://github.com/TailRove/TailRove/issues">Report an issue</a>
   <a class="support" href="https://ko-fi.com/maikeldorta" rel="noreferrer">

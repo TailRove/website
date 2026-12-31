@@ -8,7 +8,7 @@ export default [
     'Check the connection before enabling transfers',
     'Start with a small, non-sensitive file. On the viewing Mac, open **Settings → Privacy** or the saved Mac’s **Computer Settings**. Enable **Allow file and image transfers with confirmation**, then reconnect. Ordinary text copying can work even when this setting is off.',
     'Click a toolbar measurement to check [Connection details](/watch/connection-details/). The LAN badge describes the video path. File names and contents follow the request path, which can be different.',
-    'Use Tailscale HTTPS for setup and transfers. Direct Network uses unencrypted HTTP by default. With a saved Tailscale address, **Require HTTPS for clipboard and file requests** checks that the HTTPS endpoint belongs to the active session. If verification fails, requests stop. This setting leaves Direct Network setup and the passcode on HTTP.',
+    'Use Tailscale HTTPS for setup and transfers. On a trusted LAN, [verify the remote Mac’s key](/security/#versions) when prompted. Older servers use unencrypted HTTP by default. With a saved Tailscale address, **Require HTTPS for clipboard and file requests** checks that the HTTPS endpoint belongs to the active session. If verification fails, requests stop. This setting does not encrypt setup on older servers.',
   ],
   [
     'send',

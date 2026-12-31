@@ -19,11 +19,11 @@ Install the viewer only on the Mac the user selected. Do not change the remote M
 
 Confirm the latest stable release in [GitHub’s public release metadata](https://api.github.com/repos/TailRove/TailRove/releases/latest). Require the repository TailRove/TailRove and a published stable tag of the form `vX.Y.Z` with numeric components. Never downgrade an installed viewer.
 
-For v1.10.3, use the [Mac installer](https://downloads.tailrove.com/TailRove-1.10.3.dmg) and [matching checksum](https://downloads.tailrove.com/TailRove-1.10.3.dmg.sha256). If unavailable, use the [GitHub release](https://github.com/TailRove/TailRove/releases/tag/v1.10.3). For a newer stable release, use its GitHub assets.
+For v1.11.0, use the [Mac installer](https://downloads.tailrove.com/TailRove-1.11.0.dmg) and [matching checksum](https://downloads.tailrove.com/TailRove-1.11.0.dmg.sha256). If unavailable, use the [GitHub release](https://github.com/TailRove/TailRove/releases/tag/v1.11.0). For a newer stable release, use its GitHub assets.
 
 On GitHub, select only `TailRove-X.Y.Z-arm64-notarized.dmg` and `TailRove-X.Y.Z-arm64-notarized.dmg.sha256` for the selected version. The GitHub asset ending in `-arm64.dmg` is for the legacy updater. Never use it for a manual installation.
 
-For v1.10.3, both `TailRove-1.10.3.dmg` and `TailRove-1.10.3-arm64-notarized.dmg` must be exactly 10,235,172 bytes with SHA-256 `0cb83464a2a212c64bce14e18245e2a1798822a1c1b818453fbfa0ef8bff0812`. Verify either download against the size and digest of the corresponding notarized GitHub asset. Each checksum file must match the basename from its own host. Stop on any discrepancy.
+For v1.11.0, both `TailRove-1.11.0.dmg` and `TailRove-1.11.0-arm64-notarized.dmg` must be exactly 10,429,093 bytes with SHA-256 `e659d19e300c8018c4ac3ae2c1cb406d863c2432f4d3912940bd803e2e189b11`. Verify either download against the size and digest of the corresponding notarized GitHub asset. Each checksum file must match the basename from its own host. Stop on any discrepancy.
 
 Use a fresh private temporary directory. Download the installer and checksum from the same source over HTTPS, following only HTTPS redirects. Keep macOS quarantine metadata intact. Do not use a third-party mirror or run downloaded scripts.
 

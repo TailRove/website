@@ -665,12 +665,12 @@ const aliases = {
   quick:'Browser · Bookmark · Switch from browser',
   keyboard:'Windowed capture · Command Tab · Hyper Key · Remote Spaces · Numbered desktops · Inactive desktop thumbnails · Accessibility · Drawing tablet · Stylus pressure · Korean input · Hangul 한/영',
   release:'Release keyboard · Return to local Mac', clipboard:'Clipboard · Copy paste · Command C · Command V',
-  diagnostics:'Latency · Ping · Speed · Frame rate · Bandwidth', motion:'Lag · Stuttering · Buffering · Smooth video',
+  diagnostics:'Copy for AI · Frame gaps · Latency · Ping · Speed · Frame rate · Bandwidth', motion:'Lag · Stuttering · Buffering · Smooth video',
   virtual:'Add virtual display · Remove virtual display · Change resolution · Second monitor',
   layouts:'2 monitors · Second screen · Two screens · Two monitors · Dual monitors · Multiple screens · Side by side', screens:'Reorder monitors · Switch monitor · Live display thumbnails',
-  fit:'Pin toolbar · Unpin toolbar · Viewing options', playback:'Per-display playback · This stream · Display preferences',
+  fit:'Move toolbar · Drag toolbar · Pin toolbar · Unpin toolbar · Viewing options', playback:'Per-display playback · Data Saver · Low Data · Wi-Fi pauses · This stream · Display preferences',
   windows:'Window management · Move across screens', audio:'Sound · Volume', grab:'Mute remote speakers',
-  pair:'LAN passcode · LAN password · Local connection', discover:'Find a Mac · Sidebar status · Online indicator · Local network permission · Device ID · Bonjour',
+  pair:'LAN passcode · LAN password · TLS · Verify host key · Request approval · Local connection', discover:'Find a Mac · Sidebar status · Online indicator · Local network permission · Device ID · Bonjour · Continuity · Sessions · Take Control',
   routes:'Wi-Fi · Tailscale connection', recovery:'Offline · Reconnect', updates:'Upgrade · Install update'
 };
 const searchIndex = new Map();
@@ -748,7 +748,9 @@ function readingResults(query, terms) {
     ['/terms/#mac', /^(?:open source|source code|license|agpl|github)$/],
     ['/privacy/', /^(?:privacy|tracking|analytics|download counts)$/],
     ['/security/', /^(?:safe|security|secure|is tailrove safe|encryption|https|tls|http)$/],
-    ['/security/#versions', /^(?:server version|compatibility|(?:tailremote )?\d+ \d+ \d+)$/],
+    ['/tailrove-continuity/', /^(?:tailrove )?(?:continuity|sessions|take control|switch devices|handoff)$/],
+    ['/tailremote-client/#viewer', /^(?:airdrop|set up another mac|set up remote access)$/],
+    ['/security/#versions', /^(?:server version|compatibility|host key|verify host key|direct tls|request approval|(?:tailremote )?\d+ \d+ \d+)$/],
     ['/tailremote-client/#viewer', /^(?:(?:tail ?remote|tailrove) download|download tail ?remote|server|tailremote server|which mac)$/],
     ['/tailremote-client/', /^tail ?remote(?: com| app| client| mac| desktop| client for mac)?$/],
     ['/blog/headless-mac-mini/', /mac ?mini|headless/],
