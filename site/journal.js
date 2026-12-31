@@ -113,3 +113,20 @@ if (film) {
     }).observe(film);
   }
 }
+
+const rates = document.querySelector('.rate-picker');
+if (rates) {
+  const workload = rates.querySelector('select');
+  const minutes = rates.querySelector('input');
+  const output = rates.querySelector('output');
+  function showVolume() {
+    const rate = Number(workload.value);
+    output.value = minutes.value && minutes.validity.valid
+      ? (rate * minutes.valueAsNumber * 60 / 8000).toFixed(2) + ' GB at ' + rate.toFixed(2) + ' Mbps'
+      : 'Enter 1 to 1,440 whole minutes.';
+  }
+  rates.addEventListener('input', showVolume);
+  rates.addEventListener('change', showVolume);
+  showVolume();
+  rates.hidden = false;
+}

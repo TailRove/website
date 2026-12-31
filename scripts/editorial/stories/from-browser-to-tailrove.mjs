@@ -17,7 +17,7 @@ export default [
       '- **Tailscale HTTPS address.** Paste the server’s address, including the port, into [Quick Connect](/watch/quick-connect/). Choose **Use Tailscale Only** to keep this session on Tailscale.',
       '- **Direct Network link.** On a trusted private network, double-click the server in [Discover](/watch/discover-a-mac/). Check the address and port in the [pairing window](/watch/lan-pairing/) before pasting the link there. It contains a passcode and Direct Network uses plain HTTP.',
     ].join('\n'),
-    'If the server reports an active session, confirm who’s connected before taking over. You can switch back to the browser after disconnecting TailRove.',
+    'After closing the tab, give the server a few seconds. Refresh Discover. If a session remains active, confirm who’s connected before taking over. You can switch back to the browser after disconnecting TailRove.',
   ],
   [
     'check',

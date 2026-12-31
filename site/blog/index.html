@@ -22,12 +22,14 @@
   <meta property="og:description" content="Technical guides for TailRemote and TailRove on Mac. Set up remote access, configure multiple displays and diagnose video, input and audio issues.">
   <meta property="og:image" content="https://tailrove.com/assets/journal/lan-1600.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/style.css?v=5d9a573f4f46">
-  <link rel="stylesheet" href="/journal.css?v=232268ba69d1">
+  <meta name="twitter:image" content="https://tailrove.com/assets/journal/lan-1600.webp">
+  <meta property="og:image:alt" content="TailRove blog">
+  <link rel="stylesheet" href="/style.css?v=d4b4e543b80d">
+  <link rel="stylesheet" href="/journal.css?v=129774cc5cf0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","@id":"https://tailrove.com/blog/#content","url":"https://tailrove.com/blog/","name":"TailRove blog","description":"Technical guides for TailRemote and TailRove on Mac. Set up remote access, configure multiple displays and diagnose video, input and audio issues.","inLanguage":"en","image":"https://tailrove.com/assets/journal/lan-1600.webp","isPartOf":{"@id":"https://tailrove.com/#website"},"publisher":{"@type":"Organization","@id":"https://tailrove.com/#project","name":"TailRove","url":"https://tailrove.com/","logo":"https://tailrove.com/assets/icon.png"},"blogPost":[{"@type":"BlogPosting","headline":"LAN vs. Tailscale for Mac remote desktop","url":"https://tailrove.com/blog/lan-vs-tailscale/"},{"@type":"BlogPosting","headline":"TailRemote won’t connect? Find the failing step","url":"https://tailrove.com/blog/tailremote-connection-troubleshooting/"},{"@type":"BlogPosting","headline":"Transfer files between two Macs with TailRove","url":"https://tailrove.com/blog/remote-file-transfer/"},{"@type":"BlogPosting","headline":"How to use two monitors with a remote Mac","url":"https://tailrove.com/blog/macbook-two-monitors/"},{"@type":"BlogPosting","headline":"Test your first TailRemote connection over Tailscale","url":"https://tailrove.com/blog/first-tailremote-connection/"},{"@type":"BlogPosting","headline":"How to send Command-Tab to a remote Mac","url":"https://tailrove.com/blog/from-browser-to-tailrove/"},{"@type":"BlogPosting","headline":"Why a 60 FPS remote desktop can still stutter","url":"https://tailrove.com/blog/playback-buffer/"},{"@type":"BlogPosting","headline":"Access your office Mac from home with TailRove","url":"https://tailrove.com/blog/office-mac-from-home/"},{"@type":"BlogPosting","headline":"Set up a headless Mac mini with TailRemote","url":"https://tailrove.com/blog/headless-mac-mini/"},{"@type":"BlogPosting","headline":"Manage multiple Macs in TailRove","url":"https://tailrove.com/blog/manage-multiple-macs/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TailRove","item":"https://tailrove.com/"},{"@type":"ListItem","position":2,"name":"TailRove blog","item":"https://tailrove.com/blog/"}]}</script>
-  <script src="/downloads.js?v=a968a2fbe9f3" defer></script>
-  <script src="/journal.js?v=b916fcbce4a6" defer></script>
+  <script src="/downloads.js?v=56578c192d5b" defer></script>
+  <script src="/journal.js?v=fc3cb47a584d" defer></script>
 </head>
 <body>
 <a class="skip" href="#directory">Skip to articles</a>
@@ -39,7 +41,7 @@
 </header>
 <main id="main">
   <div class="journal-home">
-    <div class="mast"><h1>TailRove Blog</h1><div class="journal-links"><a class="subscribe" href="/compare/">Compare viewers</a><a class="subscribe" href="/blog/feed.xml"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a></div></div>
+    <div class="mast"><h1>TailRove Blog</h1><div class="journal-links"><a class="subscribe" href="/setup/">First connection</a><a class="subscribe" href="/compare/">Compare viewers</a><a class="subscribe" href="/blog/feed.xml"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS</a></div></div>
     <div class="topics" role="group" aria-label="Filter articles by topic" hidden>
       <button type="button" aria-pressed="true">All articles</button><button type="button" aria-pressed="false">Engineering</button><button type="button" aria-pressed="false">Getting started</button><button type="button" aria-pressed="false">Workspaces</button><button type="button" aria-pressed="false">Home lab</button>
     </div>
@@ -50,7 +52,7 @@
     <div class="standfirst">
       <h2>LAN vs. Tailscale for Mac remote desktop</h2>
       <span class="credit">Engineering · 8 min read</span>
-      <p>We measured 20 sessions between two Macs. Both routes averaged about 60 FPS on one screen. Both also had gaps long enough to interrupt motion.</p>
+      <p>We tested TailRove’s video receiver in 20 sessions between two Macs on the same network. Both routes averaged about 60 FPS on one screen. Both also had gaps long enough to interrupt motion.</p>
        <span class="read-link">Read article <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
     </div>
   </a>
@@ -131,7 +133,7 @@
 </main>
 <footer>
   <a class="brand" href="/"><img alt="" src="/assets/mark.webp" width="36" height="36">TailRove</a>
-  <a href="/setup/">Setup languages</a><a href="/platforms/">Platforms</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+  <a href="/setup/">Setup languages</a><a href="/platforms/">Platforms &amp; pricing</a><a href="/security/">Security</a><a href="/press/">Press</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
 </footer>
 </body>
 </html>

@@ -470,7 +470,7 @@ footer .support {
 .independent { flex-basis:100%; max-width:none; margin:0; font-size:14px; color:var(--muted) }
 .brand { font-weight:800; font-size:20px }
 .brand img { width:34px; height:34px }
-.hero-intro h1 { text-wrap:balance }
+.hero-intro h1 { text-wrap:balance; max-width:25ch; margin-inline:auto }
 .hero-intro .requirements { row-gap:5px }
 .hero-intro .server-note { margin-bottom:12px }
 #whats-new .section { padding-top:38px }
@@ -479,7 +479,6 @@ footer .support {
   .hero .download:hover,.nav-download:hover,.get-client .download:hover { background:#ffce90; color:#180f28 }
 }
 @media (max-width:760px) {
-  .hero-intro h1 { font-size:min(10vw,3.55rem); max-width:12ch; margin-inline:auto }
   .hero-intro .requirements { justify-content:center }
   .hero-intro .server-note { max-width:34ch; margin:8px auto 0 }
   .independent { text-align:center }
@@ -525,4 +524,28 @@ footer .resources {
 
 @media (max-width:760px) {
   nav a:is(.journal,[href$="#faq"]) { justify-content:center; padding-inline:min(1vw,6px); margin-inline:max(-1vw,-6px) }
+}
+
+.hero-intro > p:not(.server-note) { font-size:clamp(17px,1.45vw,22px); max-width:65ch; text-wrap:pretty }
+.hero-intro .server-note a { font-weight:600; white-space:nowrap }
+.handoff { display:none }
+@media(max-width:760px), (pointer:coarse) {
+  .hero-intro h1 { max-width:23ch; font-size:min(7.9vw,3.55rem) }
+  .hero-intro > p:not(.server-note) { font-size:16px; max-width:41ch }
+  .hero-intro br { display:none }
+  .hero-intro .server-note { max-width:41ch; text-wrap:balance }
+  .hero-intro .requirements { column-gap:12px; max-width:410px }
+  .hero-intro .requirements span { flex-basis:100% }
+  .hero-intro .requirements a { font-size:13px }
+  .handoff:not([hidden]) { display:block; margin:0 auto 8px; font-size:14px; color:var(--ink) }
+  .handoff button { background:none; min-height:44px; border:0; font:inherit; color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px }
+  .handoff span { display:block; overflow-wrap:anywhere }
+}
+@media(max-width:430px) {
+  .hero-intro .requirements {
+    display:grid; grid-template-columns:1fr 1fr; gap:0 20px; margin-top:12px;
+  }
+  .hero-intro .requirements span { grid-column:1/-1; margin-bottom:4px }
+  .hero-intro .requirements a:nth-of-type(odd) { justify-self:end }
+  .hero-intro .requirements a:nth-of-type(even) { justify-self:start }
 }

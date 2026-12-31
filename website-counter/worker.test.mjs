@@ -6,7 +6,7 @@ import worker from './worker.mjs';
 
 const html = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
 const release = html.match(/href="https:\/\/downloads\.tailrove\.com\/TailRove-([\d.]+)\.dmg"/)?.[1] ??
-  html.match(/href="https:\/\/github\.com\/mriverodorta\/TailRove\/releases\/download\/v([\d.]+)\/TailRove-\1-arm64-notarized\.dmg"/)[1];
+  html.match(/href="https:\/\/github\.com\/TailRove\/TailRove\/releases\/download\/v([\d.]+)\/TailRove-\1-arm64-notarized\.dmg"/)[1];
 const db = new DatabaseSync(':memory:');
 db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
 const env = {
@@ -72,4 +72,17 @@ test('recognize exact GitHub and website installer paths only', async t => {
   assert.equal(writes, 0);
   for (target of [primary, github]) await worker.fetch(post('1.10.2'), mock);
   assert.equal(writes, 2);
+});
+
+test('placement batches preserve historic totals and reject arbitrary payloads', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response(html));
+  db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+  const before = db.prepare('SELECT sum(clicks) AS total FROM download_clicks').get().total ?? 0;
+  const dbWithBatch = {...env.COUNTS, batch: async statements => statements.map(s=>s.run())};
+  for(const key of ['nav','install','guide','guide','switch','hero','platforms','footer','','unknown','guide|hero','hero?qa','guide/en','hero\n']) {
+    assert.equal((await worker.fetch(post(release+'|'+key),{...env,COUNTS:dbWithBatch})).status,204);
+  }
+  assert.equal(db.prepare('SELECT sum(clicks) AS total FROM download_clicks').get().total,before+8);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM download_placements').get().n,7);
+  assert.equal(db.prepare("SELECT clicks FROM download_placements WHERE placement='guide'").get().clicks,2);
 });

@@ -7,15 +7,17 @@ export const guides = [
     [
       'viewer',
       'Which download do I need?',
-      'If your browser already shows the remote desktop, the host is set up. Install [TailRove for Mac](/#install) on the viewing computer. It needs Apple silicon and macOS 14 or later. You can keep the browser viewer available.',
+      'On the Mac in front of you, [install TailRove](/tailremote-client/#switch). On the Mac you control, install [TailRemote Server](https://tailremote.com/). If your browser already shows that desktop, keep your existing server.',
       'For a new connection, start with [setup on both Macs](/setup/). TailRemote Server shares the desktop. TailRove displays it. Tailscale can connect the computers across networks. These are three separate projects.',
     ],
     [
       'switch',
       'How do I switch from the browser?',
-      'Finish file transfers and disconnect the browser viewer. Leave TailRemote Server running. If your bookmark uses Tailscale HTTPS, copy the server address including its port into [Quick Connect](/watch/quick-connect/). Remove any page fragment. Check the name and choose Save Computer if you want to reconnect from the sidebar.',
-      'For a Direct Network link on a trusted LAN, open Discover and double-click the verified host. Use the [pairing window](/watch/lan-pairing/) only when the displayed address and port match the server. A pairing link contains a secret. Direct Network sends the passcode over plain HTTP.',
-      'Check the video route in the toolbar. If a saved address fails, [check the last successful step](/blog/tailremote-connection-troubleshooting/). To go back, disconnect TailRove and reopen your browser bookmark. [Compare both viewers](/compare/tailremote-browser/).',
+      'Install TailRove on the Mac in front of you while your browser is still connected. You need Apple silicon and macOS 14 or later.',
+      'If you use Tailscale, copy the server’s HTTPS address and port. Omit any page fragment. Finish file transfers and disconnect the browser viewer. Leave TailRemote Server running. Paste the address into [Quick Connect](/watch/quick-connect/).',
+      'For a trusted LAN, keep the private Direct Network link handy. Finish transfers, disconnect the browser viewer, then open Discover and double-click the verified host. Use the [pairing window](/watch/lan-pairing/) only when the displayed address and port match the server. A pairing link contains a secret. Direct Network sends the passcode over plain HTTP.',
+      'Allow a few seconds for the browser to disconnect. If Discover still shows your old session, refresh it. Check who is connected before taking over. [See our test on two Macs](/compare/tailremote-browser/#observed).',
+      'Check the video route in the toolbar. Click the keyboard icon and approve access if prompted. [Try Command-Tab in the window](/watch/keyboard-shortcuts/). You should see the remote app switcher. Press Control-Option-Shift-G to release capture. If a saved address fails, [check the last successful step](/blog/tailremote-connection-troubleshooting/). To go back, disconnect TailRove and reopen your browser bookmark. [Compare both viewers](/compare/tailremote-browser/).',
     ],
     [
       'features',
@@ -223,27 +225,34 @@ export const compare = [
 
 export const platforms = [
   'platforms',
-  'Where can I use TailRove?',
-  'The Mac viewer is available today. The iPhone and iPad app awaits App Store approval. Windows is in development. Linux is planned after Windows.',
+  'Platforms and pricing',
+  'The Mac viewer is free and open source. The iPhone and iPad app awaits App Store approval. Windows is in development, with Linux planned next.',
   [
     'mac',
-    'Mac · available',
-    'Download [TailRove for Mac](/#install) on an Apple silicon Mac running macOS 14 or later. The Mac viewer is free. Run [TailRemote Server](https://tailremote.com/) on the computer you want to control. [Check your first connection](/setup/).',
+    'Mac · free',
+    'Use an Apple silicon Mac running macOS 14 or later. No TailRove subscription or account is required. You provide the remote computer and network. Run [TailRemote Server](https://tailremote.com/) on the Mac you want to control. [Set up both Macs](/setup/).',
+    'Using an Intel Mac? The native viewer requires Apple silicon. Try [the browser viewer](/compare/tailremote-browser/) from your trusted computer.',
   ],
   [
     'mobile',
     'iPhone and iPad · in review',
-    'The app is awaiting App Store approval. There is no public App Store download yet. Testers can read the [touch, keyboard and pointer instructions](/support/#mobile). The Mac installer will not run on iPhone or iPad.',
+    'One purchase is planned for both compatible devices using the same Apple Account. There is no TailRove subscription. [See purchase details](/terms/#mobile). There is no public App Store download yet. Testers can read the [touch, keyboard and pointer instructions](/support/#mobile). The Mac installer will not run on iPhone or iPad.',
     'Extending a Mac display with [Sidecar](/watch/ipad-sidecar/) uses an iPad as a monitor. That works independently of the TailRove mobile app.',
   ],
   [
     'windows',
     'Windows · in development',
-    'There is no public TailRove installer for Windows yet. If your remote computer already runs TailRemote Server, check its [browser viewer](https://tailremote.com/) for access from a Windows computer.',
+    'Windows pricing and a release date have not been announced. There is no public TailRove installer for Windows yet. If your remote computer already runs TailRemote Server, check its [browser viewer](https://tailremote.com/) for access from a Windows computer.',
   ],
   [
     'linux',
     'Linux · planned',
-    'Work on the Linux viewer is planned after Windows. No Linux package or release date is available. Follow the [TailRove blog](/blog/) for project news.',
+    'Work on the Linux viewer is planned after Windows. No Linux package, price or release date is available.',
+  ],
+  [
+    'updates',
+    'Follow releases',
+    'Add the [Mac release feed](https://github.com/TailRove/TailRove/releases.atom) to your feed reader or [follow the repository](https://github.com/TailRove/TailRove). Existing Mac users can choose TailRove → Check for Updates….',
+    'For availability across all platforms, add the [platform updates feed](/platforms/feed.xml) to your RSS reader. For technical articles, [subscribe to the blog](/blog/feed.xml).',
   ],
 ];

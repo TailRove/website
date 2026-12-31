@@ -1,4 +1,5 @@
-import { summarize, measurementsFigure, timingFigure } from './measurements.mjs';
+import { nextSteps } from './decisions.mjs';
+import { summarize, measurementsFigure, timingFigure, volumeFigure } from './measurements.mjs';
 import { posts, features } from './blog.mjs';
 import { illustration } from './figures.mjs';
 
@@ -32,7 +33,7 @@ function teaser([date,slug,title,intro,...sections],placement,escape) {
 export function journalIndex(escape) {
   const topics = new Set(['All articles',...posts.map(p=>features[p[1]].category)]);
   return `<div class="journal-home">
-    <div class="mast"><h1>TailRove Blog</h1><div class="journal-links"><a class="subscribe" href="/compare/">Compare viewers</a><a class="subscribe" href="/blog/feed.xml">${rss} RSS</a></div></div>
+    <div class="mast"><h1>TailRove Blog</h1><div class="journal-links"><a class="subscribe" href="/setup/">First connection</a><a class="subscribe" href="/compare/">Compare viewers</a><a class="subscribe" href="/blog/feed.xml">${rss} RSS</a></div></div>
     <div class="topics" role="group" aria-label="Filter articles by topic" hidden>
       ${[...topics].map((t,i)=>`<button type="button" aria-pressed="${i===0}">${t}</button>`).join('')}
     </div>
@@ -77,6 +78,7 @@ export function article({slug, title, intro, date, sections, escape, render, cat
     ${text.map(p=>block(p,render)).join('\n    ')}
     ${art.key==='lan' && id==='cadence'?timingFigure(read('blog/lan-vs-tailscale/timing.csv')):''}
     ${art.key==='lan' && id==='measurements'?measurementsFigure(summarize(read('blog/lan-vs-tailscale/runs.csv'))):''}
+    ${art.key==='lan' && id==='usage'?volumeFigure(read('blog/lan-vs-tailscale/runs.csv')):''}
     ${id===art.demo?illustration(art.key,read):''}
     ${id===art.after?movie(film,escape):''}
   </section>`).join('\n');
@@ -92,6 +94,7 @@ export function article({slug, title, intro, date, sections, escape, render, cat
       <div class="tools"><details><summary>In this article</summary><div class="story-links">${chapters}</div></details>
       <button class="share" hidden>Copy link</button><span class="sr" role="status"></span></div>
       ${content}
+      <p class="next-task"><strong>${escape(nextSteps[slug][0])}</strong> ${escape(nextSteps[slug][1])} <a href="${nextSteps[slug][2]}">${escape(nextSteps[slug][3])} →</a></p>
       <p class="author"><a href="/blog/">All articles</a> · <a href="/blog/feed.xml">Subscribe via RSS</a></p>
     </div>
   </article>

@@ -54,7 +54,7 @@ function page(path = '/', options = {}) {
     localStorage, sessionStorage, fetch: options.fetch ?? fetch});
   const click = (href = dmg, overrides = {}) => events.click?.({
     isTrusted: true, button: 0,
-    target: {closest: () => href && {getAttribute: () => href}}, ...overrides
+    target: {closest: () => href && {dataset:{placement:'hero'},getAttribute: () => href}}, ...overrides
   });
   return {click, requests, events, status, button, localStorage, sessionStorage, location, window, navigator, document};
 }
@@ -85,13 +85,13 @@ test('four direct download anchors stay in sync with the published version and s
   }
 });
 
-test('only the version leaves the page, with no credentials, referrer or retry', async () => {
+test('only version and approved button category leave the page, with no credentials, referrer or retry', async () => {
   const p = page('/?source=example#install');
   assert.equal(p.requests.length, 0);
   p.click();
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(p.requests, [{url:'https://counts.tailrove.com/v1/download', method:'POST',
-    body:version, mode:'cors', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error', keepalive:true}]);
+    body:version+"|hero", mode:'cors', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error', keepalive:true}]);
   assert.equal(p.localStorage.values.size + p.sessionStorage.values.size, 0);
   assert.doesNotThrow(() => page('/', {fetch() { throw new Error('blocked'); }}).click());
 });
@@ -99,7 +99,7 @@ test('only the version leaves the page, with no credentials, referrer or retry',
 test('a direct GitHub installer fallback honors the same exclusions as the download host', () => {
   const p = page();
   p.click(githubDmg);
-  assert.deepEqual(p.requests.map(r => r.body), [version]);
+  assert.deepEqual(p.requests.map(r => r.body), [version+"|hero"]);
   const local = store();
   page('/privacy/#exclude-downloads', {local});
   for (const excluded of [page('/?qa=1'),page('/',{local})]) {
@@ -221,4 +221,25 @@ test('Homebrew stays optional and its tap link never counts as an installer down
   const p = page('/#homebrew');
   p.click(tap);
   assert.deepEqual(p.requests, []);
+});
+
+test('real installer buttons send only their fixed category and honor exclusions', () => {
+  const pages = ['/', '/tailremote-client/', '/platforms/', ...['','es/','fr/','de/','ko/','zh-hans/','pt-br/','ja/'].map(prefix=>'/'+prefix+'setup/')];
+  for (const path of pages) {
+    const buttons = [...read(path.slice(1)+'index.html').matchAll(/href="([^"]+)" data-placement="([^"]+)"/g)];
+    assert.equal(buttons.length, path==='/' ? 4 : 1, path);
+    for (const [,href,placement] of buttons) {
+      assert.equal(href,dmg);
+      const target = {closest:()=>({getAttribute:()=>href,dataset:{placement}})};
+      const normal=page(path);
+      normal.click(href,{target});
+      assert.deepEqual(normal.requests.map(r=>r.body),[version+'|'+placement]);
+      const local=store();
+      page('/privacy/#exclude-downloads',{local});
+      for (const excluded of [page(path+'?qa=1'),page(path,{local})]) {
+        excluded.click(href,{target});
+        assert.equal(excluded.requests.length,0);
+      }
+    }
+  }
 });

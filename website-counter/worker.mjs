@@ -6,6 +6,11 @@ const addClick = `INSERT INTO download_clicks (day_utc, version, clicks)
   VALUES (date('now'), ?, 1)
   ON CONFLICT(day_utc, version) DO UPDATE SET clicks = clicks + 1`;
 
+const placements = new Set(['nav','hero','install','footer','guide','switch','platforms']);
+const addPlacement = `INSERT INTO download_placements (day_utc, version, placement, clicks)
+  VALUES (date('now'), ?, ?, 1)
+  ON CONFLICT(day_utc, version, placement) DO UPDATE SET clicks = clicks + 1`;
+
 function response(status) {
   return new Response(null, { status, headers: {
     'Access-Control-Allow-Origin': site,
@@ -23,7 +28,7 @@ function eligible(request) {
   const ua = h.get('User-Agent') || '';
   if (!ua || /bot|spider|crawl|headless|lighthouse|playwright|puppeteer|selenium|curl|wget|python|node|httpclient|github-actions/i.test(ua)) return false;
   return /^text\/plain(?:;\s*charset=utf-8)?$/i.test(h.get('Content-Type') || '') &&
-    !h.has('Content-Encoding') && /^(?:[5-9]|1[01])$/.test(h.get('Content-Length') || '');
+    !h.has('Content-Encoding') && /^(?:[5-9]|1[0-9]|2[01])$/.test(h.get('Content-Length') || '');
 }
 
 // Restrict the key space to the real installer. Future versions follow the homepage
@@ -45,12 +50,20 @@ export default {
     if (request.url !== endpoint || request.method !== 'POST') return response(404);
     if (!eligible(request)) return response(204);
     try {
-      const version = await request.text();
+      // Older cached pages send just the version. Preserve existing totals.
+      const parts = (await request.text()).split('|');
+      const [version, placement] = parts;
+      if (parts.length > 2 || (parts.length === 2 && !placements.has(placement))) return response(204);
       if (!semver.test(version)) return response(204);
       // One shared bucket per location. Never use an IP or a device as the key.
       if (!(await env.BURST.limit({ key: 'downloads' })).success) return response(429);
       if (!await advertised(version)) return response(204);
-      await env.COUNTS.prepare(addClick).bind(version).run();
+      const total = env.COUNTS.prepare(addClick).bind(version);
+      if (placement) {
+        await env.COUNTS.batch([total, env.COUNTS.prepare(addPlacement).bind(version, placement)]);
+      } else {
+        await total.run();
+      }
       return response(204);
     } catch {
       // Drop failures without logging data, queueing events or requesting retries.

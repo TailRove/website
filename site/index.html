@@ -7,6 +7,7 @@
   <meta name="description" content="Use TailRove, a free native Mac client for TailRemote Server. Connect over Tailscale or a trusted LAN with dual displays, keyboard shortcuts and remote audio.">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffaf5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#190f25">
+  <link rel="alternate" type="application/rss+xml" title="TailRove platform updates" href="/platforms/feed.xml">
   <link rel="canonical" href="https://tailrove.com/">
   <link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="TailRove blog">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -30,7 +31,7 @@
   <meta name="twitter:image" content="https://tailrove.com/assets/share.png">
   <meta name="twitter:image:alt" content="TailRove for Mac with two remote displays showing field notes and a sunset film.">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=5d9a573f4f46">
+  <link rel="stylesheet" href="style.css?v=d4b4e543b80d">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -264,9 +265,9 @@
   </script>
   <script src="video/pitch-timing.js" defer></script>
   <script src="video/tutorials.js?v=1.8.0" defer></script>
-  <script src="/downloads.js?v=a968a2fbe9f3" defer></script>
-  <script type="application/json" id="reading-index">[["/tailremote-client/","TailRemote client for Mac"],["/remote-desktop-for-mac/","Remote desktop for Mac"],["/tailscale-remote-desktop/","Mac remote desktop over Tailscale"],["/multi-monitor-remote-desktop/","Use two remote Mac displays"],["/virtual-display/","Add a virtual display to a remote Mac"],["/remote-desktop-audio/","Hear audio from a remote Mac"],["/remote-desktop-keyboard/","Send Mac shortcuts to a remote desktop"],["/compare/","Which remote desktop fits your Mac?"],["/platforms/","Where can I use TailRove?"],["/compare/tailremote-browser/","TailRove vs. the TailRemote browser viewer"],["/compare/apple-screen-sharing/","TailRove vs. Apple Screen Sharing"],["/compare/jump-desktop/","TailRove vs. Jump Desktop for multiple monitors"],["/blog/lan-vs-tailscale/","LAN vs. Tailscale for Mac remote desktop"],["/blog/tailremote-connection-troubleshooting/","TailRemote won’t connect? Find the failing step"],["/blog/remote-file-transfer/","Transfer files between two Macs with TailRove"],["/blog/macbook-two-monitors/","How to use two monitors with a remote Mac"],["/blog/first-tailremote-connection/","Test your first TailRemote connection over Tailscale"],["/blog/from-browser-to-tailrove/","How to send Command-Tab to a remote Mac"],["/blog/playback-buffer/","Why a 60 FPS remote desktop can still stutter"],["/blog/office-mac-from-home/","Access your office Mac from home with TailRove"],["/blog/headless-mac-mini/","Set up a headless Mac mini with TailRemote"],["/blog/manage-multiple-macs/","Manage multiple Macs in TailRove"],["/setup/","Set up TailRove on two Macs"],["/es/setup/","Cómo configurar TailRove en dos Mac"],["/de/setup/","TailRove auf zwei Macs einrichten"],["/pt-br/setup/","Como configurar o TailRove em dois Macs"],["/fr/setup/","Configurer TailRove sur deux Mac"],["/ja/setup/","2台のMacでTailRoveを設定する"],["/zh-hans/setup/","在两台 Mac 上设置 TailRove"],["/ko/setup/","Mac 두 대에서 TailRove 설정하기"]]</script>
-  <script src="app.js?v=03a962c99919" defer></script>
+  <script src="/downloads.js?v=56578c192d5b" defer></script>
+  <script type="application/json" id="reading-index">[["/tailremote-client/","TailRemote client for Mac"],["/remote-desktop-for-mac/","Remote desktop for Mac"],["/tailscale-remote-desktop/","Mac remote desktop over Tailscale"],["/multi-monitor-remote-desktop/","Use two remote Mac displays"],["/virtual-display/","Add a virtual display to a remote Mac"],["/remote-desktop-audio/","Hear audio from a remote Mac"],["/remote-desktop-keyboard/","Send Mac shortcuts to a remote desktop"],["/compare/","Which remote desktop fits your Mac?"],["/platforms/","Platforms and pricing"],["/security/","How TailRove connects to your Mac"],["/press/","TailRove press kit"],["/compare/tailremote-browser/","TailRove vs. the TailRemote browser viewer"],["/compare/apple-screen-sharing/","TailRove vs. Apple Screen Sharing"],["/compare/jump-desktop/","TailRove vs. Jump Desktop for multiple monitors"],["/blog/lan-vs-tailscale/","LAN vs. Tailscale for Mac remote desktop"],["/blog/tailremote-connection-troubleshooting/","TailRemote won’t connect? Find the failing step"],["/blog/remote-file-transfer/","Transfer files between two Macs with TailRove"],["/blog/macbook-two-monitors/","How to use two monitors with a remote Mac"],["/blog/first-tailremote-connection/","Test your first TailRemote connection over Tailscale"],["/blog/from-browser-to-tailrove/","How to send Command-Tab to a remote Mac"],["/blog/playback-buffer/","Why a 60 FPS remote desktop can still stutter"],["/blog/office-mac-from-home/","Access your office Mac from home with TailRove"],["/blog/headless-mac-mini/","Set up a headless Mac mini with TailRemote"],["/blog/manage-multiple-macs/","Manage multiple Macs in TailRove"],["/setup/","Set up TailRove on two Macs"],["/es/setup/","Cómo configurar TailRove en dos Mac"],["/de/setup/","TailRove auf zwei Macs einrichten"],["/pt-br/setup/","Como configurar o TailRove em dois Macs"],["/fr/setup/","Configurer TailRove sur deux Mac"],["/ja/setup/","2台のMacでTailRoveを設定する"],["/zh-hans/setup/","在两台 Mac 上设置 TailRove"],["/ko/setup/","Mac 두 대에서 TailRove 설정하기"]]</script>
+  <script src="app.js?v=01eb1e6ca0d6" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -293,28 +294,30 @@
     <a href="#tutorials">Tutorials</a><a href="#install">Setup</a><a href="#whats-new">Updates</a><a href="#faq">FAQ</a><a class="journal" href="/blog/">Blog</a>
     <a class="github" href="https://github.com/TailRove/TailRove">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     <a class="support" href="https://ko-fi.com/maikeldorta" rel="noreferrer" aria-label="Support the developer on Ko-fi" title="Support the developer on Ko-fi"><svg aria-hidden="true"><use href="#kofi"/></svg></a>
-    <a class="nav-download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg" hidden>Download<span> for Mac</span></a>
+    <a class="nav-download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg" data-placement="nav" hidden>Download<span> for Mac</span></a>
   </nav>
 </header>
 <main id="main">
   <section class="hero">
     <div class="hero-intro">
-      <h1><span>Your Mac,</span> wherever you are.</h1>
-      <p>Free remote desktop for Mac, on one screen or two.<br>Connect to <a href="#remote-setup">TailRemote Server</a> over Tailscale or a trusted LAN.</p>
+      <h1><span>Control your other Mac</span> <span>without a browser.</span></h1>
+      <p>Use <a href="/multi-monitor-remote-desktop/#toolbar-demo">both monitors at your desk</a>, even if the remote Mac has just one screen. <br>Connect the free TailRove viewer to <a href="#remote-setup">TailRemote Server</a> over Tailscale or a trusted LAN.</p>
       <div class="hero-actions">
-        <a class="download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+        <a class="download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg" data-placement="hero"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
         <a id="playback" href="https://media.tailrove.com/web/videos/pitch.mp4" aria-description="AI narration and optional English captions">
-          <svg aria-hidden="true"><use href="#play"/></svg><span>Play the tour</span> <time>3:36</time>
+          <svg aria-hidden="true"><use href="#play"/></svg><span>Illustrated tour</span> <time>3:36</time>
           <span class="dismiss"><svg aria-hidden="true"><use href="#close"/></svg>Close tour</span>
         </a>
       </div>
       <div class="requirements">
         <span>1.10.3 · Apple silicon · macOS 14+ · 10.2 MB</span>
         <a href="#install">Setup</a>
-        <a href="#verify-download">Verify download</a>
-        <a href="https://github.com/TailRove/TailRove/tree/v1.10.3">Source code</a>
+        <a href="#verify-download">Apple-notarized</a>
+        <a href="https://github.com/TailRove/TailRove/tree/v1.10.3">Open source</a>
+        <a href="/platforms/">Platforms &amp; pricing</a>
       </div>
-      <p class="server-note">Already using TailRemote in a browser? Keep your server. <a href="/tailremote-client/#switch">Switch to TailRove</a></p>
+      <p class="server-note">Keep your TailRemote Server. <a href="/tailremote-client/#switch">Switch to TailRove</a> to use Command-Tab in a window.</p>
+      <div class="handoff" hidden><button type="button" id="copy-setup">Copy Mac setup link</button><span role="status"></span></div>
     </div>
     <figure id="preview" aria-label="TailRove product tour">
       <div class="display-pair" role="img" aria-label="Two remote displays showing field notes and a sunset photo side by side">
@@ -337,7 +340,7 @@
   </section>
   <section class="section" id="tutorials" aria-labelledby="tutorial-title">
     <h2 id="tutorial-title">Learn one feature at a time.</h2>
-    <p>25 short tutorials with AI narration. <a href="/guides/">Browse written guides</a> · <a href="/watch/product-tour/">Full tour with transcript</a> <a class="lesson-jump" href="#lesson-filter" hidden>Browse all 25 tutorials</a></p>
+    <p>25 tutorials with AI narration. <a href="/guides/">Written guides</a> · <a href="/watch/product-tour/">Full tour with transcript</a> <a class="lesson-jump" href="#lesson-filter" hidden>Browse all 25 tutorials</a></p>
     <div class="lesson-layout" id="features">
       <div class="lesson-view">
         <p id="current-lesson" hidden></p>
@@ -656,8 +659,8 @@
     <div class="section split">
       <div>
         <h2>Set up both Macs.</h2>
-        <p>Use <a href="/tailremote-client/">TailRove</a> on the Mac in front of you. Run TailRemote Server on the Mac you want to control.</p>
-        <a class="download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+        <p>Use <a href="/tailremote-client/">TailRove</a> on the Mac in front of you. Run TailRemote Server on the Mac you want to control. You don’t need a TailRove account.</p>
+        <a class="download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg" data-placement="install"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
         <p class="setup-links">Apple silicon · macOS 14 or later<br><a href="#verify-download">Verify download</a> · <a href="/setup/">Setup in eight languages</a><br><a href="https://github.com/TailRove/TailRove/releases/tag/v1.10.3">Download from GitHub</a> · <a href="/privacy/#download-statistics">Download privacy</a></p>
       </div>
       <div class="setup-steps">
@@ -670,7 +673,7 @@
           </li>
           <li><h3>Connect from this Mac</h3>
             <p><b>Tailscale.</b> Connect both Macs to the same Tailscale network. On shared Wi-Fi, choose <b>Use Tailscale Only</b>. Paste the server’s HTTPS address into <b>Quick Connect</b>. Look for <b>Tail</b> in the toolbar.</p>
-            <p><b>Trusted LAN only.</b> Direct Network sends your passcode over unencrypted HTTP. Keep the link private.</p>
+            <p><b>Trusted LAN only.</b> TailRove 1.10.3 sends your passcode over unencrypted HTTP. <a href="/security/">See what travels over the network</a>. Keep the link private.</p>
             <p>Enable <b>Direct Network</b> on the server. Allow Local Network access here and double-click the Mac in <b>Discover</b>. Check the IP address and port before pasting the link or passcode. Look for <b>LAN</b> in the toolbar. <a href="#pair">Pair a saved Mac</a>.</p>
           </li>
         </ol>
@@ -715,7 +718,7 @@
     <h2 id="platform-title">Where can I use TailRove?</h2>
     <div>
       <p>Download TailRove for Mac today. The iPhone and iPad app is in App Store review. Windows is in development, with Linux planned next.</p>
-      <a href="/platforms/">Check platform availability <svg aria-hidden="true"><use href="#next-icon"/></svg></a>
+      <a href="/platforms/">See pricing and follow releases <svg aria-hidden="true"><use href="#next-icon"/></svg></a>
     </div>
   </section>
   <section id="whats-new" aria-labelledby="release-title">
@@ -754,9 +757,9 @@
       <details><summary>Which devices can run TailRove?</summary><p>TailRove is available for Mac. The iPhone and iPad app awaits App Store approval. Windows is in development. Linux is planned after Windows. See <a href="/platforms/">platform availability</a> and <a href="/support/#mobile">mobile controls for testers</a>.</p></details>
       <details><summary>Can I use TailRemote without a browser?</summary><p>Yes. Keep the same server and <a href="/tailremote-client/#switch">switch to TailRove on Mac</a>. Use Quick Connect with the server’s Tailscale HTTPS address. On a trusted LAN you can pair the saved Mac instead. <a href="/compare/tailremote-browser/">Compare both viewers</a>.</p></details>
       <details><summary>Do I need the client on both Macs?</summary><p>You can add a virtual display and remember the layout with just the viewer and server. Run the client on both Macs for cross-display dragging, window restoration, automatic screen positions, Grab Audio and <a href="#desktop-shortcuts">numbered desktop shortcuts</a>. <a href="#desktop-previews">Inactive desktop previews</a> need separate permission. The separate TailRemote host provides the desktop, input, clipboard, supported display changes and standard audio. The viewer requires an Apple silicon Mac running macOS Sonoma 14 or later.</p></details>
-      <details><summary>Do I need TailRemote Server 2.5.1?</summary><p>You can keep using an older server. Version 2.5.1 adds <a href="#device-identity">dual-route discovery</a> and <a href="#korean">Korean input switching</a> on Mac. <a href="#pen-input">Tablet pressure</a> requires a host that reports native pen support. Compatible servers also offer <a href="#hdr">HDR10</a>, <a href="#live-resize">live resizing</a> and <a href="#audio-sync">audio sync</a>. Click the computer name or network badge to check the server version.</p></details>
+      <details><summary>Which server features can I use?</summary><p>Check the <a href="/security/#versions">compatibility guide</a> first. Version 2.5.1 adds <a href="#device-identity">dual-route discovery</a> and <a href="#korean">Korean input switching</a> on Mac. <a href="#pen-input">Tablet pressure</a> requires a host that reports native pen support. Compatible servers also offer <a href="#hdr">HDR10</a>, <a href="#live-resize">live resizing</a> and <a href="#audio-sync">audio sync</a>. Click the computer name or network badge to check the server version.</p></details>
       <details><summary>Will I get 120 FPS?</summary><p>120 FPS is a target. Neither LAN nor Tailscale sustained it in our <a href="/blog/playback-buffer/#limit">earlier tests</a>. A still desktop may send very few frames. Choose a <a href="#streaming">streaming profile</a>, then compare the remote refresh rate and actual frame rate in <a href="#diagnostics">Connection details</a>.</p></details>
-      <details id="privacy"><summary>When should I use Tailscale only?</summary><p>Use Tailscale only on untrusted networks. The viewer encrypts saved passcodes on your Mac. Direct Network sends setup and passcodes over HTTP. Clipboard data, file names and contents also travel in plain text unless you <a href="#secure-transfers">require HTTPS for transfers</a>. Forget old pairings in <b>Manage Trusted Networks</b>. A Tailscale HTTPS setup can still use a direct media path. Select <b>Use Tailscale Only</b> to restrict both.</p></details>
+      <details id="privacy"><summary>When should I use Tailscale only?</summary><p>Use Tailscale only on untrusted networks. The viewer encrypts saved passcodes on your Mac. TailRove 1.10.3 sends Direct Network setup and passcodes over HTTP. Clipboard data, file names and contents also travel in plain text unless you <a href="#secure-transfers">require HTTPS for transfers</a>. Forget old pairings in <b>Manage Trusted Networks</b>. A Tailscale HTTPS setup can still use a direct media path. Select <b>Use Tailscale Only</b> to restrict both.</p></details>
       <details><summary>What if a computer disappears?</summary><p>Check that TailRemote Server is running and reachable. Refresh Discover or try Quick Connect. Confirm Local Network permission and the host’s HTTPS or Direct Network settings. Saved computers stay in the sidebar even when offline. Check <a href="#recovery">reconnection settings</a> if an active session drops.</p></details>
       <details><summary>How do I update to TailRove?</summary><p>If you still use TailRemote Client 1.7.2 or earlier, follow the <a href="#migration">manual upgrade steps</a>. On TailRove 1.8.0 or later, choose <b>TailRove → Check for Updates…</b>. Versions through 1.10.2 get 1.10.3 first. Choose <b>Install Now</b> to quit and reopen or <b>Install on Restart</b> to update when you quit. <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/CHANGELOG.md">Read the release history</a>.</p></details>
       <details><summary>Can I build it from source?</summary><p>Yes. This independent SwiftUI and AppKit client uses the public TailRemote protocol. Read the <a href="https://github.com/TailRove/TailRove/tree/v1.10.3#build-locally">build instructions</a> and <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/LICENSE">AGPLv3 license</a>. Local development builds use the name <b>TailRove Dev</b> and a teal and blue icon. The public release keeps the TailRove name and includes the native WebRTC library. See the <a href="https://github.com/TailRove/TailRove/blob/main/Licensing/Third%20Party%20Notices.txt">third-party notices</a>.</p></details>
@@ -768,7 +771,7 @@
       <div><h2 id="get-title">TailRove for Mac</h2>
         <p>1.10.3 · Apple silicon · macOS 14+ · 10.2 MB</p>
       </div>
-      <a class="download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+      <a class="download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg" data-placement="footer"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
     </div>
   </section>
 </main>
@@ -785,8 +788,8 @@
   </a>
   <div class="resources">
     <a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/compare/">Compare</a><a href="/platforms/">Platforms</a>
-    <a href="/support/">Support</a>
-    <a href="/privacy/">Privacy</a>
+    <a href="/security/">Security</a><a href="/press/">Press</a><a href="/support/">Support</a>
+    <a href="/support/#feedback">Share feedback</a><a href="/privacy/">Privacy</a>
     <a href="/terms/">Terms</a>
     <a href="mailto:contact@tailrove.com">Contact</a>
   </div>

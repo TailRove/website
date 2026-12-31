@@ -4,13 +4,16 @@
 
 Install the client on the viewing Mac. The client cannot host a desktop. The public download uses Developer ID signing and Apple notarization. Use the Mac download on tailrove.com. On GitHub, choose Download TailRove for Mac (Apple silicon). TailRove 1.8.0 and later can use Check for Updates to handle the signing transition automatically.
 
-Use Tailscale HTTPS or a trusted LAN. Direct Network uses HTTP for setup and passcodes. By default, it also sends clipboard data, file names and file contents over HTTP. You can require HTTPS for those transfers via the saved Tailscale address. Choose HTTPS setup to protect setup too, or **Use Tailscale Only** to keep media on Tailscale. Keep passcodes and pairing links private.
+Use Tailscale HTTPS or a trusted LAN. TailRove 1.10.3 for Mac uses HTTP on Direct Network for setup and passcodes. By default, it also sends clipboard data, file names and file contents over HTTP. You can require HTTPS for those transfers via the saved Tailscale address. Choose HTTPS setup to protect setup too, or **Use Tailscale Only** to keep media on Tailscale. Keep passcodes and pairing links private.
 
 The viewer supports keyboard capture, text and link sharing, audio, multiple monitors and one virtual display. Optional numbered desktop shortcuts, window movement, window restoration and Grab Audio require a second copy of the client with appropriate permissions on the remote Mac.
 
 ## Platforms and guides
 
-- [Availability](https://tailrove.com/platforms/): Mac is available. iPhone and iPad await App Store approval. Windows is in development. Linux is planned after Windows. No release dates have been announced here.
+- [Security and permissions](https://tailrove.com/security/): How the Mac viewer connects, what the companion adds, and why TailRove 1.10.3 still requires a trusted LAN for HTTP pairing.
+- [Press kit](https://tailrove.com/press/): Project facts, artwork, sample controls and review materials.
+
+- [Availability](https://tailrove.com/platforms/): Mac is available. iPhone and iPad await App Store approval. Windows is in development. Linux is planned after Windows. Follow [platform updates](https://tailrove.com/platforms/feed.xml).
 - [TailRemote client for Mac](https://tailrove.com/tailremote-client/): TailRove is independent of TailRemote and Tailscale. Keep TailRemote Server running when switching from the browser.
 - [Setup](https://tailrove.com/setup/): Instructions in eight languages. Videos have English narration and captions.
 - [Remote desktop guides](https://tailrove.com/guides/): Connections, virtual displays, dual monitors, audio and keyboard capture.

@@ -214,7 +214,7 @@ ${header}
       <p class="description">${escape(f.description)}</p>
       <p class="disclosure">Illustrated demo with AI-generated narration.</p>${f.id === 'updates' ? '\n      <p><a href="/#migration">Moving from TailRemote Client? Install TailRove manually.</a></p>' : ''}
       ${lesson(page,f.id)}
-      <a class="guide" href="${guide}">${index ? 'Open in the tutorial library' : 'Set up both Macs'} ${icon('next-icon')}</a>
+      <a class="guide" href="${guide}">${index ? 'Open in the tutorial library' : 'Get the Mac viewer'} ${icon('next-icon')}</a>
       <details>
         <summary id="transcript">${index ? 'Transcript' : 'Chapters and transcript'}</summary>
         <p class="credit">AI narration · English captions</p>

@@ -4,6 +4,15 @@ This optional Cloudflare Worker counts eligible clicks on the Mac installer at
 tailrove.com. The website links directly to the installer on downloads.tailrove.com. Older pages link to GitHub. The app, updater,
 command-line downloads, and GitHub releases do not call this Worker.
 
+## Deployment order
+
+Apply the additive, idempotent `schema.sql` to the existing D1 database first.
+Deploy the worker second, then the website. The old worker rejects the new body.
+Legacy pages still contribute to `download_clicks` without a placement. The worker
+batches both writes for new pages. Do not add placement counts to total clicks.
+The seven fixed labels represent four homepage actions and the setup, switch
+and platforms pages. The guide category groups every language.
+
 ## Read the counts
 
 In the Cloudflare dashboard, open D1 → tailrove-downloads → Console. Run
@@ -19,8 +28,15 @@ For daily results, use the Data tab or run
 SELECT day_utc, version, clicks FROM download_clicks ORDER BY day_utc DESC, version;
 ```
 
+Compare placements within a release, allowing for legacy clicks without placement.
+
+```sql
+SELECT day_utc, version, placement, clicks
+FROM download_placements ORDER BY day_utc DESC, version, placement;
+```
+
 There is no public reporting API or per-click table. The Worker writes only a UTC
-day, the published version and a total. No user identifier, IP, device or
+day, the published version, a fixed placement category and totals. No user identifier, IP, device or
 account is saved in D1. Worker logs and traces are off. The hosting providers
 still process standard network requests.
 

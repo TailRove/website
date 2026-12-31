@@ -2,7 +2,7 @@ export default [
   '2026-12-31',
   'lan-vs-tailscale',
   'LAN vs. Tailscale for Mac remote desktop',
-  'We measured 20 sessions between two Macs. Both routes averaged about 60 FPS on one screen. Both also had gaps long enough to interrupt motion.',
+  'We tested TailRove’s video receiver in 20 sessions between two Macs on the same network. Both routes averaged about 60 FPS on one screen. Both also had gaps long enough to interrupt motion.',
   [
     'measurements', 'What we saw on the same network',
     'On a trusted network, try LAN first and check the gaps during motion. If access rules require Tailscale, our results give little reason to change them for smoother video.',
@@ -56,7 +56,7 @@ export default [
       '3. Disconnect and choose **Options → Use Tailscale Only**. Confirm **Tail** and note whether the connection is direct or relayed. Play the same segment and repeat the measurement.',
       '4. Alternate the order until you have five complete runs per route. Repeat mixed or incomplete runs. Keep direct Tailscale results separate from relay results.',
     ].join('\n'),
-    'You can allow local video while keeping setup on HTTPS. TailRemote Direct Network pairing sends setup and passcodes over plain HTTP. Only use it on a trusted LAN.',
+    'You can allow local video while keeping setup on HTTPS. TailRove 1.10.3 Direct Network pairing sends setup and passcodes over plain HTTP. Only use it on a trusted LAN.',
   ],
   [
     'readings', 'Read the numbers together',
@@ -73,6 +73,11 @@ export default [
     'Choose [Separate Windows](/blog/macbook-two-monitors/#place) and put motion on both screens. Record the delivered size for each stream. TailRove can reduce the video dimensions on large desktops. A smoother second run at a smaller frame size answers a different question.',
     'Compare each display’s frame rate separately. In our dual runs, we added the two streams’ traffic within each session. Median combined traffic was **15.18 Mbps on LAN** and **15.27 Mbps on Tailscale**. If your tool already combines streams, use that total once.',
     'If only the second stream slows down on both paths, repeat in Single. Check encoder load and rendering before changing the route. For uneven arrivals, compare [playback buffers](/blog/playback-buffer/) with the route held fixed.',
+  ],
+  [
+    'usage', 'How much data would an hour use?',
+    'At the measured two-display LAN median of 15.18 Mbps, an hour at the same rate would move about 6.83 GB between the Macs. This estimate extends short samples. We did not run an hour-long transfer.',
+    'A local path can carry that traffic without sending it through your internet provider. For a mobile hotspot, check Connection details during your own workload and compare the result with your provider’s usage meter.',
   ],
   [
     'decision', 'Which route should you keep?',

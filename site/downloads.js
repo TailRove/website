@@ -28,26 +28,33 @@
     return ok && storage.getItem(key) === null;
   }
 
+  // Fixed categories only. No URL, language, referrer or campaign identifier.
+  const path = location.pathname.replace(/index\.html$/, '');
+  const allowed = path === '/' ? ['nav','hero','install','footer'] :
+    /^\/(?:de\/|es\/|fr\/|ja\/|ko\/|pt-br\/|zh-hans\/)?setup\/$/.test(path) ? ['guide'] :
+    path === '/tailremote-client/' ? ['switch'] : path === '/platforms/' ? ['platforms'] : [];
+
   function count(event) {
     if (!event.isTrusted || event.defaultPrevented || event.button !== 0 ||
         document.visibilityState !== 'visible' || !navigator.userActivation?.isActive) return;
     const link = event.target.closest?.('a.download, a.nav-download');
     const href = link?.getAttribute('href');
     const version = href && (release.exec(href) ?? githubRelease.exec(href))?.[1];
-    if (!version) return;
+    const placement = link?.dataset?.placement;
+    if (!version || !allowed.includes(placement)) return;
     try {
       if (testPage || navigator.webdriver || !navigator.userAgent || automated.test(navigator.userAgent) ||
           privacySignal() || sessionStorage.getItem(qa) !== null ||
           localStorage.getItem(exclusion) !== null || !usable(sessionStorage) || !usable(localStorage)) return;
       // A string body gives text/plain;charset=UTF-8 without custom headers.
       fetch('https://counts.tailrove.com/v1/download', {
-        method: 'POST', body: version, mode: 'cors', credentials: 'omit',
+        method: 'POST', body: version + '|' + placement, mode: 'cors', credentials: 'omit',
         referrerPolicy: 'no-referrer', redirect: 'error', keepalive: true
       }).catch(() => {});
     } catch { /* No retries or fallback tracking. */ }
   }
 
-  if (location.pathname === '/' || location.pathname === '/index.html') {
+  if (allowed.length) {
     window.addEventListener('click', count);
     return;
   }

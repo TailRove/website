@@ -17,7 +17,7 @@ const metrics = [
 const groups = [[1,1,'Single display'],[2,1,'Dual · physical'],[2,2,'Dual · virtual']];
 
 // Fail closed on private columns, unexpected paths and incomparable trials.
-export function summarize(csv) {
+function validatedRows(csv) {
   const [heading,...lines] = csv.trim().split(/\r?\n/);
   assert.equal(heading,header);
   assert.equal(lines.length,30,'Expected ten single and ten dual runs');
@@ -50,6 +50,38 @@ export function summarize(csv) {
   for (const row of rows.filter(r=>r.streams===2)) {
     assert.ok(rows.some(r=>r.run===row.run && r.streams===2 && r.pane!==row.pane && r.media===row.media),'Missing matching stream');
   }
+  return rows;
+}
+
+// Add simultaneous streams within a run before finding the median.
+export function volumePresets(csv) {
+  const rows = validatedRows(csv);
+  return [1,2].flatMap(streams => ['LAN','Tail'].map(route => {
+    const runs = new Map();
+    for (const row of rows.filter(r => r.streams === streams && r.media === route)) {
+      runs.set(row.run,(runs.get(row.run) || 0) + row.traffic_mbps);
+    }
+    assert.equal(runs.size,5);
+    const mbps = [...runs.values()].sort((a,b)=>a-b)[2];
+    return {streams, route, mbps};
+  }));
+}
+
+export function volumeFigure(csv) {
+  const presets = volumePresets(csv);
+  return `<figure class="experiment volume">
+    <figcaption>Estimated traffic at a steady rate</figcaption>
+    <div class="rate-picker" hidden>
+      <label>Test condition<select id="workload">${presets.map(({streams,route,mbps})=>`<option value="${mbps}">${streams===1?'One display':'Two displays'} · ${route==='Tail'?'Tailscale':route}</option>`).join('')}</select></label>
+      <label>Minutes<input type="number" id="minutes" min="1" max="1440" step="1" value="60"></label>
+      <output for="workload minutes" aria-live="polite"></output>
+    </div>
+    <small>Five runs per condition, continuous motion, no audio. We add both displays within each run. Multiply median Mbps by seconds and divide by 8,000 for decimal GB. Actual use varies with content, audio and network overhead.</small>
+  </figure>`;
+}
+
+export function summarize(csv) {
+  const rows = validatedRows(csv);
   return groups.map(([streams,pane,label])=>{
     const trials=rows.filter(row=>row.streams===streams && row.pane===pane);
     assert.equal(new Set(trials.map(row=>row.delivered_pixels)).size,1,'Mixed resolutions');

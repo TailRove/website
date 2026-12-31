@@ -675,7 +675,33 @@ const aliases = {
 };
 const searchIndex = new Map();
 const matches = new Map();
+// Copy the canonical setup link only. Never share referral or QA parameters.
+const handoff = document.querySelector('.handoff');
+if (handoff) {
+  handoff.hidden = false;
+  const action = handoff.querySelector('button');
+  action.addEventListener('click', async () => {
+    const status = handoff.querySelector('[role="status"]');
+    try {
+      await navigator.clipboard.writeText('https://tailrove.com/setup/');
+      status.textContent = 'Copied. Open the link on your Mac.';
+    } catch {
+      status.textContent = 'Copy this link manually: https://tailrove.com/setup/';
+    }
+  });
+}
+
 const reading = [
+  ['/terms/#mac','Mac source code and open-source license'],
+  ['/privacy/','Privacy and download counts'],
+  ['/tailremote-client/#viewer','Which download do I need? Viewer and server'],
+  ['/platforms/#mac','Mac requirements and Intel alternatives'],
+  ['/security/#versions','TailRemote Server compatibility'],
+  ['/security/#companion','When does the other Mac need TailRove?'],
+  ['/security/#route','Use Tailscale Only for setup and video'],
+  ['/platforms/#mobile','iPhone and iPad availability'],
+  ['/platforms/#updates','Release notifications'],
+  ['#current-updates','Update an existing TailRove installation'],
   ...JSON.parse(select('#reading-index')?.textContent || '[]'),
   ['#verify-download','Verify the download'],
   ['#homebrew','Install with Homebrew'],
@@ -714,6 +740,22 @@ function readingResults(query, terms) {
   if (!query) return [];
   // Promote direct tasks above incidental mentions in long transcripts.
   const intent = [
+    ['#current-updates', /^(?:tailrove |tailremote |tailremote client )?(?:updates?|upgrade|migration)(?: tailrove| tailremote client)?$/],
+    ['/platforms/#mobile', /^(?:tailremote|tailrove|tail remote) (?:ios|ipados|iphone|ipad)(?: app| download)?$/],
+    ['/platforms/#mac', /\bintel\b/],
+    ['/platforms/#updates', /^(?:notify me|notifications|release alerts|release feed)$/],
+    ['/platforms/', /^(?:(?:tailrove|tailremote|mac|ipad|iphone|windows) )?(?:how much|cost|pricing|price|free|subscription|paid|buy|plans?)$/],
+    ['/terms/#mac', /^(?:open source|source code|license|agpl|github)$/],
+    ['/privacy/', /^(?:privacy|tracking|analytics|download counts)$/],
+    ['/security/', /^(?:safe|security|secure|is tailrove safe|encryption|https|tls|http)$/],
+    ['/security/#versions', /^(?:server version|compatibility|(?:tailremote )?\d+ \d+ \d+)$/],
+    ['/tailremote-client/#viewer', /^(?:(?:tail ?remote|tailrove) download|download tail ?remote|server|tailremote server|which mac)$/],
+    ['/tailremote-client/', /^tail ?remote(?: com| app| client| mac| desktop| client for mac)?$/],
+    ['/blog/headless-mac-mini/', /mac ?mini|headless/],
+    ['/blog/tailremote-connection-troubleshooting/', /connection failed|failed to connect|server offline|cannot find/],
+    ['/press/', /^(?:press|press kit|logo|media kit)$/],
+    ['/security/#route', /^(?:use )?tailscale only$/],
+    ['/security/#companion', /^(?:companion|both macs|remote helper)$/],
     ['#verify-download', /\b(verif\w*|checksum|sha ?256|notarized)\b/],
     ['#homebrew', /\b(brew|homebrew|cask)\b/],
     ['/support/#troubleshooting', /^(black screen|blank screen|frozen screen|no video|no picture)$/],
@@ -738,7 +780,7 @@ function readingResults(query, terms) {
     if (!primary && !terms.every(term => keywords.includes(term))) return [];
     const link = document.createElement('a');
     link.href = path;
-    link.textContent = path === '/platforms/' ? 'Check platform availability' : title;
+    link.textContent = path === '/platforms/' ? 'Platforms, pricing and availability' : title;
     return [{link, primary}];
   }).sort((a,b) => Number(b.primary) - Number(a.primary));
 }

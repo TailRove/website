@@ -1,3 +1,4 @@
+import { security, press, installers } from './decisions.mjs';
 import { summarize, measurementsText } from './measurements.mjs';
 import { guides, platforms, compare } from './guides.mjs';
 import { article, artwork as coverArt, journalIndex } from './journal.mjs';
@@ -7,6 +8,29 @@ import { locales, practice, pairing } from './setup.mjs';
 
 export function buildEditorial({ home, escape, output, version, catalog, read, mkdir }) {
   const records = [];
+  const dmg = read('index.html').match(/"downloadUrl":\s*"(https:\/\/downloads\.tailrove\.com\/TailRove-[\d.]+\.dmg)"/)[1];
+  function action(path, id, setup, lang) {
+    const placement = setup && id === 'viewer' ? 'guide' :
+      path === '/tailremote-client/' && id === 'switch' ? 'switch' :
+      path === '/platforms/' && id === 'mac' ? 'platforms' : '';
+    if (placement) return `<p class="guide-download"><a class="download" href="${dmg}" data-placement="${placement}">${escape(installers[lang])}</a></p>`;
+    if (path === '/multi-monitor-remote-desktop/' && id === 'layout') return `
+          <figure id="toolbar-demo">
+            <video controls playsinline preload="none" width="1280" height="720" poster="/assets/controls/displays.jpg" aria-label="Choose a display in TailRove" aria-describedby="toolbar-text" src="/video/display-controls.mp4"></video>
+            <figcaption id="toolbar-text">16 seconds · Silent recording of the TailRove 1.10.3 toolbar with example displays. The active number turns blue and shows its resolution. Select 2 to bring its window forward. Combined shows both desktops in one window.</figcaption>
+          </figure>`;
+    if (path === '/security/' && id === 'route') return `
+          <figure class="route-map">
+            <div><strong>Viewing Mac</strong><span>TailRove</span></div>
+            <div aria-hidden="true"><span>Setup</span><span>Video</span></div>
+            <div><strong>Remote Mac</strong><span>TailRemote Server</span></div>
+            <figcaption>Example on a trusted network. HTTPS can carry setup while a local path carries video. Both ends exchange control information.</figcaption>
+          </figure>`;
+    if (path === '/press/' && id === 'artwork') return `<div class="press-gallery">${[
+      ['display','Display selector'], ['connection','Connection details']
+    ].map(([asset,title]) => `<a href="/assets/controls/${asset}.webp" download><img loading="lazy" src="/assets/controls/${asset}.webp" alt="">${title} ↓</a>`).join('')}</div>`;
+    return '';
+  }
   const publisher = {
     '@type': 'Organization',
     '@id': home + '/#project',
@@ -27,6 +51,7 @@ export function buildEditorial({ home, escape, output, version, catalog, read, m
   const dateLabel = (date) =>
     new Date(date + 'T00:00Z').toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
   const feed = '/blog/feed.xml';
+  const platformFeed = '/platforms/feed.xml';
   function add({
     path,
     title,
@@ -112,8 +137,9 @@ export function buildEditorial({ home, escape, output, version, catalog, read, m
           <h2>${escape(label)}</h2>
           ${paras.map((p, index) => {
             const route = setup && id === 'connect' ? ['Tailscale', 'LAN'][index] : '';
-            return (route ? '<h3>' + route + '</h3>' : '') + '<p>' + render(p) + '</p>';
-          }).join('\n          ')}
+            return (route ? '<h3>' + route + '</h3>' : '') + '<p>' + render(p) + '</p>' +
+              (id === 'switch' && index === 0 ? action(path,id,setup,lang) : '');
+          }).join('\n          ')}${id === 'switch' ? '' : action(path,id,setup,lang)}
 
         </section>`
       )
@@ -134,7 +160,7 @@ export function buildEditorial({ home, escape, output, version, catalog, read, m
     const contents = `<strong>${setup ? language : listing ? 'Explore' : 'On this page'}</strong><ul>${menu}</ul>`;
     const compact = !setup && !listing && sections.length >= 4;
     const nav = translated
-      ? link('/#install', download)
+      ? link('#viewer', download)
       : link('/guides/', 'Guides') +
         link('/blog/', 'Blog') +
         link('/#tutorials', 'Tutorials') +
@@ -142,7 +168,7 @@ export function buildEditorial({ home, escape, output, version, catalog, read, m
     const signoff = translated
       ? link('/support/', help) + link('/platforms/', other)
       : link('/setup/', 'Setup languages') +
-        link('/platforms/', 'Platforms') +
+        link('/platforms/', 'Platforms & pricing') + link('/security/', 'Security') + link('/press/', 'Press') +
         link('/support/', 'Support') +
         link('/privacy/', 'Privacy') +
         link('/terms/', 'Terms');
@@ -163,7 +189,7 @@ export function buildEditorial({ home, escape, output, version, catalog, read, m
   <link rel="canonical" href="${url}">
 ${setup ? alternatives : ''}
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-  <link rel="alternate" type="application/rss+xml" title="TailRove Blog" href="${feed}">
+  ${path === '/platforms/' ? '<link rel="alternate" type="application/rss+xml" title="TailRove platform updates" href="' + platformFeed + '">\n  ' : ''}<link rel="alternate" type="application/rss+xml" title="TailRove Blog" href="${feed}">
   <link rel="icon" href="/assets/icon.png">
   <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="${main.headline ? 'article' : 'website'}">
@@ -173,6 +199,8 @@ ${setup ? alternatives : ''}
   <meta property="og:description" content="${escape(intro)}">
   <meta property="og:image" content="${main.image}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${main.image}">
+  <meta property="og:image:alt" content="${escape(title)}">
   <link rel="stylesheet" href="/${version('style.css')}">
   <link rel="stylesheet" href="/${version(journal ? 'journal.css' : 'guide.css')}">
   ${reviewed ? '<link rel="stylesheet" href="/'+version('compare.css')+'">' : ''}
@@ -203,7 +231,7 @@ ${setup ? alternatives : ''}
       ${comparison ? comparisonTable(comparison,escape) : reviewed ? comparisonLinks(escape) : ''}
       ${body}
 ${extra ? "      " + extra : ""}
-      ${comparison ? '<a class="back" href="/compare/">Compare all viewers</a>' : listing ? '' : `<a class="back" href="${setup ? '/#install' : '/guides/'}">${setup ? download : 'All guides'}</a>`}
+      ${comparison ? '<a class="back" href="/compare/">Compare all viewers</a>' : listing ? '' : `<a class="back" href="${setup ? '#viewer' : '/guides/'}">${setup ? download : 'All guides'}</a>`}
     </article>
   </div>`}
 </main>
@@ -227,15 +255,16 @@ ${extra ? "      " + extra : ""}
     'remote-desktop-keyboard': 'keyboard',
   };
   const cover = (slug) => catalog.find((f) => f.artwork === covers[slug]);
-  for (const [slug, title, intro, ...sections] of [...guides, compare, platforms]) {
+  for (const [slug, title, intro, ...sections] of [...guides, compare, platforms, security, press]) {
     add({
       path: '/' + slug + '/',
       title,
       intro,
       sections,
-      artwork: cover(slug)?.poster,
+      artwork: ['tailremote-client','multi-monitor-remote-desktop','security','remote-desktop-keyboard','virtual-display','remote-desktop-audio','platforms','tailscale-remote-desktop','remote-desktop-for-mac'].includes(slug)
+        ? home + '/assets/share/' + slug + '.jpg' : cover(slug)?.poster,
       modified: ['compare','tailremote-client'].includes(slug) ? '2026-12-31' : undefined,
-      type: slug === 'platforms' ? 'WebPage' : 'Article',
+      type: ['platforms','press','security'].includes(slug) ? 'WebPage' : 'Article',
     });
   }
   for (const comparison of comparisons) {
@@ -293,7 +322,8 @@ ${extra ? "      " + extra : ""}
     toc: [
       ['/setup/', 'Setup in eight languages'],
       ['/compare/', 'Compare viewers'],
-      ['/platforms/', 'Available platforms'],
+      ['/platforms/', 'Platforms and pricing'],
+      ['/security/', 'Security and permissions'],
       ['/blog/', 'TailRove blog'],
     ],
   });
@@ -309,7 +339,7 @@ ${extra ? "      " + extra : ""}
       type: 'WebPage',
       sections: [
         ['host', host, h.replace('TailRemote Server', '[TailRemote Server](https://tailremote.com/)')],
-        ['viewer', viewer, v.replace('TailRove', '[TailRove](/#install)')],
+        ['viewer', viewer, v],
         ['connect', connect, c, warning, pairing[lang]],
         ['test', test, steps, '[' + watch + '](/watch/keyboard-shortcuts/)'],
       ],
@@ -330,6 +360,22 @@ ${posts
 </channel></rss>
 `
   );
+  // One current item per platform. A status or Mac version change creates a new feed identity.
+  const macVersion = dmg.match(/TailRove-([\d.]+)\.dmg$/)[1];
+  const updates = platforms.slice(3).filter(([id]) => id !== 'updates');
+  output(platformFeed.slice(1), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+  <title>TailRove platform updates</title><link>${home}/platforms/</link>
+  <description>Mac releases and platform availability for TailRove.</description>
+  <language>en</language><atom:link href="${home + platformFeed}" rel="self" type="application/rss+xml"/>
+${updates.map(([id, heading, first]) => {
+    const label = id === 'mac' ? heading + ' · ' + macVersion : heading;
+    const url = home + '/platforms/#' + id;
+    const summary = first.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+    return `  <item><title>TailRove · ${escape(label)}</title><link>${url}</link><guid isPermaLink="false">${url}/${encodeURIComponent(label)}</guid><description>${escape(summary)}</description></item>`;
+  }).join('\n')}
+</channel></rss>
+`);
   const measured = summarize(read('blog/lan-vs-tailscale/runs.csv'));
   const english = records.filter((r) => r.lang === 'en' && r.sections.length);
   output(
