@@ -23,3 +23,5 @@ Run `node scripts/build-watch.mjs` after changing video pages or their shared na
 4. After checks pass, push to main. GitHub Pages publishes only `site/`. Verify the live homepage, links, guides, download and HTTPS. The [optional website counter](website-counter/README.md) deploys separately.
 
 The website moved from the [original source tree](https://github.com/TailRove/TailRove/tree/v1.10.3/site). Its existing license and attribution continue to apply.
+
+[Editorial, search checks and reporting](docs/search.md) cover the blog, guides, video lessons, languages and optional discovery workflow.

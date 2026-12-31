@@ -4,6 +4,8 @@ import {readFileSync, writeFileSync, mkdirSync, readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {buildEditorial} from './editorial/build.mjs';
+import {lesson} from './editorial/lessons.mjs';
 
 process.chdir(fileURLToPath(new URL('../site/', import.meta.url)));
 const check = process.argv.includes('--check');
@@ -38,32 +40,32 @@ const guides = new Map([...page.matchAll(/<article id="([^"]+)" data-films="([^"
   .map(([,anchor,id]) => [id,anchor]));
 
 const catalog = [
-  ['pitch','product-tour','TailRove product tour','Connect to another Mac, add a second desktop, send keyboard shortcuts and bring remote audio to your speakers.'],
-  ['discover','discover-a-mac','Discover and save a Mac','Find Macs running TailRemote Server on your LAN or Tailscale network. Save a computer so you can connect again from the sidebar.'],
-  ['quick','quick-connect','Connect to a Mac by address','Use Quick Connect to open a remote Mac by name or Tailscale HTTPS address without saving it first.'],
-  ['pair','lan-pairing','Pair a Mac on a trusted LAN','Pair a saved Mac with its Direct Network passcode, then switch to Tailscale when you use a shared network.'],
-  ['routes','lan-or-tailscale','Choose LAN or Tailscale','Check which route carries your remote desktop and switch to Tailscale when you leave a trusted network.'],
-  ['recovery','reconnect','Recover a dropped connection','Enable automatic reconnection for brief Wi-Fi interruptions and see how to retry if all three attempts fail.'],
-  ['wake','wake-on-lan','Wake a Mac over LAN','Learn the network address of a compatible Mac while it’s awake. Then send a wake request on its local network.'],
-  ['library','saved-macs','Pin your favorite Macs','Add a saved Mac to Favorites in the sidebar. Open a new viewer window to keep your other Macs within reach.'],
-  ['preferences','per-mac-settings','Set preferences for each Mac','Choose playback settings for one saved computer and return to the app defaults without changing your other Macs.'],
-  ['keyboard','keyboard-shortcuts','Send shortcuts to a remote Mac','Capture Command-Tab and other keyboard shortcuts in a window or in full screen. Release capture when you need local control.'],
-  ['release','pause-keyboard-capture','Pause and resume keyboard capture','Move the pointer outside the viewer to use shortcuts locally, then return to the remote desktop to resume keyboard capture.'],
-  ['clipboard','shared-clipboard','Copy and paste between Macs','Choose which way text and links can travel, then use Command-C and Command-V between your Mac and the remote desktop.'],
-  ['fit','full-screen','Match your Mac’s screen size','Use borderless full screen and automatic display matching to fit the remote desktop to the monitor in front of you.'],
-  ['screens','switch-displays','Switch between remote displays','Select a numbered monitor in Single view and use Control-Command with a number to switch screens from the keyboard.'],
-  ['layouts','multiple-monitors','View two remote displays at once','Compare Combined and Separate Windows. Keep both desktops in one window or give each desktop its own full-screen monitor.'],
-  ['virtual','virtual-display','Add a virtual display','Give a Mac with one built-in screen a second desktop. See how to view both screens together or on separate monitors.'],
-  ['sidecar','ipad-sidecar','Use an iPad as a second display','Extend the remote Mac’s desktop onto an iPad with Sidecar. Use the numbered toolbar controls to switch between both displays.'],
-  ['windows','window-management','Resize windows in full screen','Set up window management on the remote Mac so maximized windows fit a virtual display and return to their original size.'],
-  ['workspace','keep-virtual-display','Keep a virtual desktop open','Return to a single screen without closing your second desktop. Bring it back with its windows in place during the same session.'],
-  ['restore','restore-workspace','Restore your remote workspace','Remember a display layout and restore open windows to a virtual desktop when you reconnect to your Mac.'],
-  ['playback','playback-modes','Choose a playback mode','Compare Interactive, Balanced and Smooth playback for typing, working over Wi-Fi and watching video on another Mac.'],
-  ['motion','motion-and-detail','Balance motion and detail','Adjust multi-display streaming for smoother motion or sharper text without changing the size of the remote desktops.'],
-  ['diagnostics','connection-details','Read connection details','Compare round-trip time and decoded frame rate in the toolbar graphs. Check jitter and packet loss when a video pauses.'],
-  ['audio','remote-audio','Listen to a remote Mac','Start and stop remote audio with the speaker button. Use your Mac’s volume keys to control what you hear locally.'],
-  ['grab','grab-audio','Play audio only on this Mac','Allow Grab Audio on the remote Mac, silence its speakers during playback and restore the original volume when you finish.'],
-  ['updates','app-updates','Update TailRove','Check for updates in TailRove. If you still use TailRemote Client 1.7.2 or earlier, follow the manual upgrade steps.']
+  ['pitch','product-tour','TailRove tour: remote desktop on Mac','Connect to another Mac, add a second desktop, send keyboard shortcuts and bring remote audio to your speakers.'],
+  ['discover','discover-a-mac','Find a Mac running TailRemote Server','Find Macs running TailRemote Server on your LAN or Tailscale network. Save a computer so you can connect again from the sidebar.'],
+  ['quick','quick-connect','Connect by Tailscale HTTPS address on Mac','Use Quick Connect to open a remote Mac by name or Tailscale HTTPS address without saving it first.'],
+  ['pair','lan-pairing','Pair TailRove with a Mac over a trusted LAN','Pair a saved Mac with its Direct Network passcode, then switch to Tailscale when you use a shared network.'],
+  ['routes','lan-or-tailscale','Check whether a remote Mac uses LAN or Tailscale','Check which route carries your remote desktop and switch to Tailscale when you leave a trusted network.'],
+  ['recovery','reconnect','Reconnect after a remote desktop connection drops','Enable automatic reconnection for brief Wi-Fi interruptions and see how to retry if all three attempts fail.'],
+  ['wake','wake-on-lan','Wake a sleeping Mac with Wake on LAN','Learn the network address of a compatible Mac while it’s awake. Then send a wake request on its local network.'],
+  ['library','saved-macs','Save and pin Macs in the TailRove sidebar','Add a saved Mac to Favorites in the sidebar. Open a new viewer window to keep your other Macs within reach.'],
+  ['preferences','per-mac-settings','Set playback preferences for each remote Mac','Choose playback settings for one saved computer and return to the app defaults without changing your other Macs.'],
+  ['keyboard','keyboard-shortcuts','Send Command-Tab to a remote Mac','Capture Command-Tab and other keyboard shortcuts in a window or in full screen. Release capture when you need local control.'],
+  ['release','pause-keyboard-capture','Pause and resume remote keyboard capture','Move the pointer outside the viewer to use shortcuts locally, then return to the remote desktop to resume keyboard capture.'],
+  ['clipboard','shared-clipboard','Copy and paste text between two Macs','Choose which way text and links can travel, then use Command-C and Command-V between your Mac and the remote desktop.'],
+  ['fit','full-screen','Match a remote Mac to your full-screen display','Use borderless full screen and automatic display matching to fit the remote desktop to the monitor in front of you.'],
+  ['screens','switch-displays','Switch between monitors on a remote Mac','Select a numbered monitor in Single view and use Control-Command with a number to switch screens from the keyboard.'],
+  ['layouts','multiple-monitors','Use multiple monitors with Mac remote desktop','Compare Combined and Separate Windows. Keep both desktops in one window or give each desktop its own full-screen monitor.'],
+  ['virtual','virtual-display','Add a virtual second display to a remote Mac','Give a Mac with one built-in screen a second desktop. See how to view both screens together or on separate monitors.'],
+  ['sidecar','ipad-sidecar','Use Sidecar as a second remote Mac display','Extend the remote Mac’s desktop onto an iPad with Sidecar. Use the numbered toolbar controls to switch between both displays.'],
+  ['windows','window-management','Move and resize windows on a remote Mac','Set up window management on the remote Mac so maximized windows fit a virtual display and return to their original size.'],
+  ['workspace','keep-virtual-display','Keep a virtual display open in Single view','Return to a single screen without closing your second desktop. Bring it back with its windows in place during the same session.'],
+  ['restore','restore-workspace','Restore your Mac workspace after reconnecting','Remember a display layout and restore open windows to a virtual desktop when you reconnect to your Mac.'],
+  ['playback','playback-modes','Choose a playback buffer for a remote Mac','Compare Interactive, Balanced and Smooth playback for typing, working over Wi-Fi and watching video on another Mac.'],
+  ['motion','motion-and-detail','Balance motion and detail on two remote screens','Adjust multi-display streaming for smoother motion or sharper text without changing the size of the remote desktops.'],
+  ['diagnostics','connection-details','Check remote desktop FPS, latency and bandwidth','Compare round-trip time and decoded frame rate in the toolbar graphs. Check jitter and packet loss when a video pauses.'],
+  ['audio','remote-audio','Listen to remote Mac audio in TailRove','Start and stop remote audio with the speaker button. Use your Mac’s volume keys to control what you hear locally.'],
+  ['grab','grab-audio','Use Grab Audio to silence the remote Mac','Allow Grab Audio on the remote Mac, silence its speakers during playback and restore the original volume when you finish.'],
+  ['updates','app-updates','Update TailRove or migrate from TailRemote Client','Check for updates in TailRove. If you still use TailRemote Client 1.7.2 or earlier, follow the manual upgrade steps.']
 ].map(([id,slug,title,description]) => {
   const path = '/watch/' + slug + '/';
   const artwork = id === 'pitch' ? 'cover' : id;
@@ -85,7 +87,12 @@ function video(f) {
     '@type':'VideoObject', '@id':home + f.path + '#video', url:home + f.path,
     name:f.title, description:f.description, about:{'@id':home + '/#app'},
     thumbnailUrl:f.poster, contentUrl:f.source + '.mp4',
-    uploadDate:published, duration:iso(f.duration), inLanguage:'en'
+    uploadDate:published, duration:iso(f.duration), inLanguage:'en',
+    ...(f.chapters ? {hasPart:f.chapters.map(([start,,,name],i) => ({
+      '@type':'Clip',name,startOffset:Math.floor(start),
+      endOffset:Math.floor(f.chapters[i+1]?.[0] ?? f.duration),
+      url:home+f.path+'?t='+Math.floor(start)+'#player'
+    }))} : {})
   };
 }
 
@@ -94,7 +101,8 @@ const shared = fragment => fragment.replaceAll('href="#','href="/#').replaceAll(
   .replaceAll('src="assets/', 'src="/assets/').replaceAll('<use href="/#','<use href="#');
 const header = shared(page.match(/<header>[\s\S]*?<\/header>/)[0])
   .replace('<header>', '<header class="pinned">')
-  .replace(/class="nav-download" href="[^"]+" hidden/, 'class="nav-download" href="/#install"');
+  .replace(/<a href="\/#install">Setup<\/a>/, '')
+  .replace(/<a class="nav-download" [^>]+>.*?<\/a>/, '<a class="nav-download" href="/#install">Mac setup</a>');
 const footer = shared(page.match(/<footer>[\s\S]*?<\/footer>/)[0]);
 const symbols = page.match(/<symbol id="(?:arrow|kofi|next-icon|play)"[\s\S]*?<\/symbol>/g).join('\n');
 const icon = name => '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
@@ -128,6 +136,10 @@ function watch(f, next, index) {
   const json = {
     '@context':'https://schema.org', '@type':'WebPage', '@id':url, url, name:title,
     description:f.description, inLanguage:'en', isPartOf:{'@id':home + '/#website'},
+    breadcrumb:{'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:'TailRove',item:home+'/'},
+      {'@type':'ListItem',position:2,name:f.title,item:url}
+    ]},
     mainEntity:{...video(f), transcript:f.cues.map(c => c[2]).join(' ')}
   };
   const guide = index ? '/#' + guides.get(f.id) : '/#install';
@@ -194,11 +206,17 @@ ${header}
   </div>
   <div class="reading">
     <div>
+      <div class="playback-help">
+        <p role="status"></p>
+        <button type="button" hidden>Retry video</button>
+        <a href="#transcript">Read transcript</a>
+      </div>
       <p class="description">${escape(f.description)}</p>
       <p class="disclosure">Illustrated demo with AI-generated narration.</p>${f.id === 'updates' ? '\n      <p><a href="/#migration">Moving from TailRemote Client? Install TailRove manually.</a></p>' : ''}
-      <a class="guide" href="${guide}">${index ? 'Read the steps' : 'Set up both Macs'} ${icon('next-icon')}</a>
+      ${lesson(page,f.id)}
+      <a class="guide" href="${guide}">${index ? 'Open in the tutorial library' : 'Set up both Macs'} ${icon('next-icon')}</a>
       <details>
-        <summary>${index ? 'Transcript' : 'Chapters and transcript'}</summary>
+        <summary id="transcript">${index ? 'Transcript' : 'Chapters and transcript'}</summary>
         <p class="credit">AI narration · English captions</p>
         ${transcript(f)}
       </details>
@@ -248,18 +266,29 @@ for (const path of pages) {
   assert(html.trim(), 'Missing sitemap page ' + path);
   if (path !== '/') output(file, versionAssets(html));
 }
+const records = buildEditorial({home, escape, output, version, catalog, read,
+  mkdir:path=>{if (!check) mkdirSync('.'+path,{recursive:true});}});
 output('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 ${pages.map(path => `  <url><loc>${home + path}</loc></url>`).join('\n')}
+${records.map(({path,date})=>`  <url><loc>${home+path}</loc>${date?'<lastmod>'+date+'</lastmod>':''}</url>`).join('\n')}
 ${catalog.map(entry).join('\n')}
 </urlset>
 `);
 
 // Keep the inline guide and the dedicated player independently accessible.
 const tour = catalog[0];
-const updated = page.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (_, data) => {
+// Include translated setup guides and English publication titles in local search, with no extra request.
+const readingIndex = records.filter(r => !['/blog/', '/guides/'].includes(r.path))
+  .map(({path, title}) => [path, title]);
+const updated = page.replace(/(<script type="application\/json" id="reading-index">).*?(<\/script>)/,
+  (_, open, close) => open + JSON.stringify(readingIndex).replaceAll('<', '\\u003c') + close)
+.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (_, data) => {
   const graph = JSON.parse(data);
+  const org = {'@type':'Organization','@id':home+'/#project',name:'TailRove',url:home+'/',logo:home+'/assets/icon.png'};
+  graph['@graph'] = graph['@graph'].filter(e=>e['@id']!==org['@id']).concat(org);
   graph['@graph'] = graph['@graph'].map(entity => {
+    if (['WebSite','SoftwareApplication'].includes(entity['@type'])) entity.publisher={'@id':org['@id']};
     if (entity['@type'] === 'VideoObject') return video(tour);
     if (entity['@type'] === 'WebPage') entity.video = {'@id':video(tour)['@id']};
     return entity;

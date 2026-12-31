@@ -2,34 +2,73 @@
 const player = document.querySelector('#player');
 const start = document.querySelector('.start');
 const header = document.querySelector('header');
+const preview = document.querySelector('.next img');
+preview.addEventListener('error', () => { preview.hidden = true; });
+if (preview.complete && !preview.naturalWidth) preview.hidden = true;
 function updateHeader() {
   header.classList.toggle('floating', scrollY > 10);
 }
 updateHeader();
 window.addEventListener('scroll', updateHeader, {passive:true});
 
-start.hidden = false;
-player.addEventListener('play', () => { start.hidden = true; }, {once:true});
-start.addEventListener('click', () => {
+const retry = document.querySelector('.playback-help button');
+const statusText = document.querySelector('.playback-help p');
+const transcript = document.querySelector('#transcript');
+const read = document.querySelector('.playback-help a');
+let pendingTime = cueTime(new URL(location.href));
+let attempt = 0;
+
+function unavailable() {
+  start.hidden = true;
+  retry.hidden = false;
+  statusText.textContent = 'The video couldn’t load. Try again or read the transcript.';
+}
+function play(seconds = 0) {
+  const id = ++attempt;
+  if (!retry.hidden) player.load();
+  pendingTime = seconds;
+  player.currentTime = seconds;
   player.focus({preventScroll:true});
-  player.play().catch(() => { start.hidden = true; });
+  player.play().catch(error => {
+    if (id === attempt && error.name !== 'AbortError') unavailable();
+  });
+}
+
+start.hidden = false;
+player.addEventListener('playing', () => {
+  start.hidden = true;
+  statusText.textContent = '';
+  retry.hidden = true;
+});
+player.addEventListener('error', unavailable);
+// With nested sources, some browsers only signal failure on the final source.
+player.querySelector('source:last-of-type').addEventListener('error', unavailable);
+start.addEventListener('click', () => play(pendingTime));
+retry.addEventListener('click', () => play(player.currentTime || pendingTime));
+function revealTranscript() {
+  if (location.hash === '#transcript') transcript.parentElement.open = true;
+}
+revealTranscript();
+window.addEventListener('hashchange', revealTranscript);
+read.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  transcript.parentElement.open = true;
+  transcript.focus({preventScroll:true});
 });
 
 // Shared transcript links cue the video without autoplaying it.
-function seek(url) {
-  if (!url.searchParams.has('t')) return;
+function cueTime(url) {
+  if (!url.searchParams.has('t')) return 0;
   const seconds = Number(url.searchParams.get('t'));
-  if (Number.isFinite(seconds) && seconds >= 0) player.currentTime = seconds;
+  return Number.isFinite(seconds) && seconds >= 0 ? seconds : 0;
 }
-seek(new URL(location.href));
+if (pendingTime) player.currentTime = pendingTime;
 for (const link of document.querySelectorAll('details a')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    seek(new URL(link.href));
-    player.focus({preventScroll:true});
     player.scrollIntoView({block:'center'});
-    player.play().catch(() => { start.hidden = true; });
+    play(cueTime(new URL(link.href)));
   });
 }
 

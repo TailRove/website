@@ -1,0 +1,25 @@
+import Foundation
+func ms(_ v: Double) -> String { String(format: "%.2f", v * 1000) }
+for fps in [60,120] {
+  for burstMS in [0,40,150] {
+    for mode in PlaybackMode.allCases {
+      var pacing = FramePacing()
+      pacing.rate(fps)
+      var last = -1.0, arrival = -1.0, worst = 0.0, delay = 0.0, long = 0
+      for i in 0..<(fps * 30) {
+        let t = Double(i) / Double(fps)
+        let late = i % (fps * 5) == fps * 2 ? Double(burstMS)/1000 : 0
+        arrival = max(t + late, arrival + 0.001)
+        let due = pacing.schedule(source:t, now:arrival, mode:mode, jitter:0.006)
+        precondition(due >= arrival && due > last && due - arrival <= 0.11500001)
+        if i > 0 {
+          worst = max(worst, due - last)
+          if due - last > 2.0 / Double(fps) + 1e-8 { long += 1 }
+        }
+        last = due
+        delay += due - arrival
+      }
+      print(fps,burstMS,mode.rawValue,ms(worst),ms(delay / Double(30 * fps)),long)
+    }
+  }
+}

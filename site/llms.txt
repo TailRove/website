@@ -8,6 +8,17 @@ Use Tailscale HTTPS or a trusted LAN. Direct Network uses HTTP for setup and pas
 
 The viewer supports keyboard capture, text and link sharing, audio, multiple monitors and one virtual display. Optional numbered desktop shortcuts, window movement, window restoration and Grab Audio require a second copy of the client with appropriate permissions on the remote Mac.
 
+## Platforms and guides
+
+- [Availability](https://tailrove.com/platforms/): Mac is available. iPhone and iPad await App Store approval. Windows is in development. Linux is planned after Windows. No release dates have been announced here.
+- [TailRemote client for Mac](https://tailrove.com/tailremote-client/): TailRove is independent of TailRemote and Tailscale. Keep TailRemote Server running when switching from the browser.
+- [Setup](https://tailrove.com/setup/): Instructions in eight languages. Videos have English narration and captions.
+- [Remote desktop guides](https://tailrove.com/guides/): Connections, virtual displays, dual monitors, audio and keyboard capture.
+- [Compare viewers](https://tailrove.com/compare/): Documented differences in host requirements and workflows.
+- [TailRove blog](https://tailrove.com/blog/): First connections and playback research. [RSS](https://tailrove.com/blog/feed.xml).
+- [Playback experiments](https://tailrove.com/blog/playback-buffer/): Synthetic scheduling results are separate from historical compatibility checks. Neither tested route sustained 120 FPS.
+- [Long-form reference](https://tailrove.com/llms-full.txt): English guides, articles and tutorial transcripts.
+
 ## Install and update
 
 - [TailRove 1.10.3 for Mac](https://github.com/TailRove/TailRove/releases/tag/v1.10.3): With automatic checks enabled, the public app checks GitHub hourly while running. Restarting the same version preserves the remaining interval. Manual checks remain available under TailRove → Check for Updates…
@@ -22,7 +33,7 @@ The viewer supports keyboard capture, text and link sharing, audio, multiple mon
 
 ## Support and policies
 
-- [Support](https://tailrove.com/support/): Mac setup, connection troubleshooting and help for iPhone and iPad development builds. The mobile app is not publicly available.
+- [Support](https://tailrove.com/support/): Mac setup, connection troubleshooting and help for iPhone and iPad development builds. The mobile app awaits App Store approval.
 - [Privacy policy](https://tailrove.com/privacy/): Session data, saved computers, LAN credentials, transfers, diagnostics and deletion.
 - [Terms and licenses](https://tailrove.com/terms/): Authorized use, the public Mac license, source and third-party notices.
 

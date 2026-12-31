@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TailRove — Remote desktop for Apple silicon Macs</title>
-  <meta name="description" content="TailRove is a free native remote desktop app for Apple silicon Macs. Connect over Tailscale or LAN, preview displays and switch remote desktops.">
+  <title>TailRove — Free Mac Remote Desktop Client for TailRemote</title>
+  <meta name="description" content="Use TailRove, a free native Mac client for TailRemote Server. Connect over Tailscale or a trusted LAN with dual displays, keyboard shortcuts and remote audio.">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffaf5">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#190f25">
   <link rel="canonical" href="https://tailrove.com/">
+  <link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="TailRove blog">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="alternate" type="text/plain" title="AI guide to TailRove" href="/llms.txt">
   <link rel="preconnect" href="https://media.tailrove.com">
@@ -29,7 +30,7 @@
   <meta name="twitter:image" content="https://tailrove.com/assets/share.png">
   <meta name="twitter:image:alt" content="TailRove for Mac with two remote displays showing field notes and a sunset film.">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=5d621da25fc8">
+  <link rel="stylesheet" href="style.css?v=5d9a573f4f46">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,12 +40,15 @@
         "@id": "https://tailrove.com/#website",
         "name": "TailRove",
         "url": "https://tailrove.com/",
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://tailrove.com/#project"
+        }
       },
       {
         "@type": "WebPage",
         "@id": "https://tailrove.com/",
-        "name": "TailRove — Remote desktop for Apple silicon Macs",
+        "name": "TailRove — Free Mac Remote Desktop Client for TailRemote",
         "url": "https://tailrove.com/",
         "isPartOf": {
           "@id": "https://tailrove.com/#website"
@@ -79,13 +83,16 @@
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://tailrove.com/#project"
         }
       },
       {
         "@type": "VideoObject",
         "@id": "https://tailrove.com/watch/product-tour/#video",
         "url": "https://tailrove.com/watch/product-tour/",
-        "name": "TailRove product tour",
+        "name": "TailRove tour: remote desktop on Mac",
         "description": "Connect to another Mac, add a second desktop, send keyboard shortcuts and bring remote audio to your speakers.",
         "about": {
           "@id": "https://tailrove.com/#app"
@@ -94,7 +101,163 @@
         "contentUrl": "https://media.tailrove.com/web/videos/pitch.mp4",
         "uploadDate": "2026-12-25T19:11:56Z",
         "duration": "PT3M36S",
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "hasPart": [
+          {
+            "@type": "Clip",
+            "name": "Find your Mac",
+            "startOffset": 0,
+            "endOffset": 13,
+            "url": "https://tailrove.com/watch/product-tour/?t=0#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Connect your Macs",
+            "startOffset": 13,
+            "endOffset": 22,
+            "url": "https://tailrove.com/watch/product-tour/?t=13#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Discover and save",
+            "startOffset": 22,
+            "endOffset": 31,
+            "url": "https://tailrove.com/watch/product-tour/?t=22#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Choose a connection",
+            "startOffset": 31,
+            "endOffset": 40,
+            "url": "https://tailrove.com/watch/product-tour/?t=31#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Match your display",
+            "startOffset": 40,
+            "endOffset": 48,
+            "url": "https://tailrove.com/watch/product-tour/?t=40#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Capture shortcuts",
+            "startOffset": 48,
+            "endOffset": 58,
+            "url": "https://tailrove.com/watch/product-tour/?t=48#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Copy and paste",
+            "startOffset": 58,
+            "endOffset": 71,
+            "url": "https://tailrove.com/watch/product-tour/?t=58#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Add a second desktop",
+            "startOffset": 71,
+            "endOffset": 81,
+            "url": "https://tailrove.com/watch/product-tour/?t=71#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Compare layouts",
+            "startOffset": 81,
+            "endOffset": 94,
+            "url": "https://tailrove.com/watch/product-tour/?t=81#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Switch and arrange",
+            "startOffset": 94,
+            "endOffset": 103,
+            "url": "https://tailrove.com/watch/product-tour/?t=94#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Move windows between displays",
+            "startOffset": 103,
+            "endOffset": 113,
+            "url": "https://tailrove.com/watch/product-tour/?t=103#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Listen locally",
+            "startOffset": 113,
+            "endOffset": 121,
+            "url": "https://tailrove.com/watch/product-tour/?t=113#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Grab Audio",
+            "startOffset": 121,
+            "endOffset": 134,
+            "url": "https://tailrove.com/watch/product-tour/?t=121#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Inspect playback",
+            "startOffset": 134,
+            "endOffset": 144,
+            "url": "https://tailrove.com/watch/product-tour/?t=134#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Balance motion and detail",
+            "startOffset": 144,
+            "endOffset": 152,
+            "url": "https://tailrove.com/watch/product-tour/?t=144#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Keep your second desktop",
+            "startOffset": 152,
+            "endOffset": 161,
+            "url": "https://tailrove.com/watch/product-tour/?t=152#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Restore your workspace",
+            "startOffset": 161,
+            "endOffset": 172,
+            "url": "https://tailrove.com/watch/product-tour/?t=161#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Open another Mac",
+            "startOffset": 172,
+            "endOffset": 181,
+            "url": "https://tailrove.com/watch/product-tour/?t=172#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Save your favorite Macs",
+            "startOffset": 181,
+            "endOffset": 195,
+            "url": "https://tailrove.com/watch/product-tour/?t=181#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Update on restart",
+            "startOffset": 195,
+            "endOffset": 203,
+            "url": "https://tailrove.com/watch/product-tour/?t=195#player"
+          },
+          {
+            "@type": "Clip",
+            "name": "Get TailRove",
+            "startOffset": 203,
+            "endOffset": 216,
+            "url": "https://tailrove.com/watch/product-tour/?t=203#player"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://tailrove.com/#project",
+        "name": "TailRove",
+        "url": "https://tailrove.com/",
+        "logo": "https://tailrove.com/assets/icon.png"
       }
     ]
   }
@@ -102,7 +265,8 @@
   <script src="video/pitch-timing.js" defer></script>
   <script src="video/tutorials.js?v=1.8.0" defer></script>
   <script src="/downloads.js?v=a968a2fbe9f3" defer></script>
-  <script src="app.js?v=c953bdde0f78" defer></script>
+  <script type="application/json" id="reading-index">[["/tailremote-client/","TailRemote client for Mac"],["/remote-desktop-for-mac/","Remote desktop for Mac"],["/tailscale-remote-desktop/","Mac remote desktop over Tailscale"],["/multi-monitor-remote-desktop/","Use two remote Mac displays"],["/virtual-display/","Add a virtual display to a remote Mac"],["/remote-desktop-audio/","Hear audio from a remote Mac"],["/remote-desktop-keyboard/","Send Mac shortcuts to a remote desktop"],["/compare/","Which remote desktop fits your Mac?"],["/platforms/","Where can I use TailRove?"],["/blog/from-browser-to-tailrove/","From a TailRemote browser tab to a Mac window"],["/blog/first-tailremote-connection/","Your first TailRemote connection, before leaving home"],["/blog/headless-mac-mini/","A Mac mini without a monitor"],["/blog/office-mac-from-home/","Connect to your office Mac from home"],["/blog/manage-multiple-macs/","Managing several Macs in a home datacenter"],["/blog/macbook-two-monitors/","Use a MacBook as a two-monitor remote workstation"],["/blog/playback-buffer/","When does a smoother remote desktop feel slower?"],["/setup/","Set up TailRove on two Macs"],["/es/setup/","Cómo configurar TailRove en dos Mac"],["/de/setup/","TailRove auf zwei Macs einrichten"],["/pt-br/setup/","Como configurar o TailRove em dois Macs"],["/fr/setup/","Configurer TailRove sur deux Mac"],["/ja/setup/","2台のMacでTailRoveを設定する"],["/zh-hans/setup/","在两台 Mac 上设置 TailRove"],["/ko/setup/","Mac 두 대에서 TailRove 설정하기"]]</script>
+  <script src="app.js?v=b216855512db" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -126,7 +290,7 @@
 <header>
   <nav aria-label="Main">
     <a class="brand" href="#main"><img alt="" src="assets/mark.webp" width="46" height="46">TailRove</a>
-    <a href="#whats-new">What’s new</a><a href="#tutorials">Tutorials</a><a href="#install">Setup</a><a href="#faq">FAQ</a>
+    <a href="#tutorials">Tutorials</a><a href="#install">Setup</a><a href="#whats-new">Updates</a><a href="#faq">FAQ</a><a class="journal" href="/blog/">Blog</a>
     <a class="github" href="https://github.com/TailRove/TailRove">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     <a class="support" href="https://ko-fi.com/maikeldorta" rel="noreferrer" aria-label="Support the developer on Ko-fi" title="Support the developer on Ko-fi"><svg aria-hidden="true"><use href="#kofi"/></svg></a>
     <a class="nav-download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg" hidden>Download<span> for Mac</span></a>
@@ -136,7 +300,7 @@
   <section class="hero">
     <div class="hero-intro">
       <h1><span>Your Mac,</span> wherever you are.</h1>
-      <p>Bring your other Mac to the screen in front of you.<br>Or spread it across two.</p>
+      <p>Free remote desktop for Mac, on one screen or two.<br>Connect to <a href="#remote-setup">TailRemote Server</a> over Tailscale or a trusted LAN.</p>
       <div class="hero-actions">
         <a class="download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
         <a id="playback" href="https://media.tailrove.com/web/videos/pitch.mp4" aria-description="AI narration and optional English captions">
@@ -146,10 +310,11 @@
       </div>
       <div class="requirements">
         <span>1.10.3 · Apple silicon · macOS 14+ · 10.2 MB</span>
-        <a href="#install">How to connect</a>
+        <a href="#install">Setup</a>
+        <a href="#verify-download">Verify download</a>
         <a href="https://github.com/TailRove/TailRove/tree/v1.10.3">Source code</a>
       </div>
-      <p class="server-note">Run <a href="#remote-setup">TailRemote Server</a> on the Mac you want to control.</p>
+      <p class="server-note">Already using TailRemote in a browser? Keep your server. <a href="/blog/from-browser-to-tailrove/">Switch to TailRove</a></p>
     </div>
     <figure id="preview" aria-label="TailRove product tour">
       <div class="display-pair" role="img" aria-label="Two remote displays showing field notes and a sunset photo side by side">
@@ -166,33 +331,13 @@
       <figcaption>
         <p id="film-error" role="status"></p>
         <button type="button" id="film-retry" hidden>Retry tour</button>
+        <a href="/watch/product-tour/#transcript" id="film-transcript" hidden>Read transcript</a>
       </figcaption>
     </figure>
   </section>
-  <section id="whats-new" aria-labelledby="release-title">
-    <div class="section split">
-      <div>
-        <h2 id="release-title">What’s new in 1.10.3</h2>
-        <div class="new-mark">
-          <svg aria-hidden="true" width="48" height="48" viewBox="0 0 18 18" fill="currentColor">
-            <path d="M1 17 5.5 4H2.6l.55-1.45Q3.69 1 5.5 1h6.8C18.85 1 19.35 8.55 13.59 10.86L7.7 13.1l1.24-3.59 3.07-1.17C14.49 7.39 14.4 4 11.8 4H9.3L5.5 15Q4.8 17 2.89 17ZM9.86 13.54l3.64-1.39L16.9 17h-3.44Q12 17 11.19 15.65Z"/>
-          </svg>
-          <span>Hourly checks</span>
-        </div>
-        <p>TailRove checks GitHub for updates every hour while it’s running. Restarting the app keeps the next check on schedule.</p>
-        <a href="https://github.com/TailRove/TailRove/releases/tag/v1.10.3">Read the release notes <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="highlights">
-        <h3>You choose when to install</h3>
-        <p>TailRove downloads an update only when you choose to install it. To check now, choose <b>TailRove → Check for Updates…</b>.</p>
-        <h3><a href="#updates">Already using TailRove? <svg aria-hidden="true"><use href="#next-icon"/></svg></a></h3>
-        <p>Versions 1.8.0 through 1.10.2 can update directly to 1.10.3. Future releases come from <a href="https://github.com/TailRove/TailRove">TailRove on GitHub</a>. For older versions, follow the <a href="#migration">manual steps</a>.</p>
-      </div>
-    </div>
-  </section>
   <section class="section" id="tutorials" aria-labelledby="tutorial-title">
     <h2 id="tutorial-title">Learn one feature at a time.</h2>
-    <p>25 short tutorials with AI narration and written guides. <a href="/watch/product-tour/">Full tour with transcript</a> <a class="lesson-jump" href="#lesson-filter" hidden>Browse all 25 tutorials</a></p>
+    <p>25 short tutorials with AI narration. <a href="/guides/">Browse written guides</a> · <a href="/watch/product-tour/">Full tour with transcript</a> <a class="lesson-jump" href="#lesson-filter" hidden>Browse all 25 tutorials</a></p>
     <div class="lesson-layout" id="features">
       <div class="lesson-view">
         <p id="current-lesson" hidden></p>
@@ -222,58 +367,58 @@
           <h4 id="session-checks">Check who’s connected</h4>
           <p>If someone else is connected, review the prompt before taking over. If another viewer joins, TailRove cancels clipboard and file requests it cannot verify. Reversing control requires separate approval over Tailscale. The viewer checks the session again before connecting.</p>
           <p>If the Mac has no display, you can approve a 1920 × 1080 virtual desktop. It stays available after you disconnect. If setup fails, reconnect and check the display list before trying again.</p>
-          <p class="watch-link"><a href="/watch/discover-a-mac/" aria-label="Watch with transcript — Discover and save a Mac">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/discover-a-mac/" aria-label="Watch with transcript — Find a Mac running TailRemote Server">Watch with transcript</a></p>
         </article>
         <article id="quick" data-films="quick">
           <h3>Quick Connect</h3>
           <p>Open <b>Quick Connect</b> and enter the machine name or its Tailscale HTTPS address. TailRemote Server uses port 7443 for HTTPS by default.</p>
           <p>To add a computer, press Shift-Command-N.</p>
-          <p class="watch-link"><a href="/watch/quick-connect/" aria-label="Watch with transcript — Connect to a Mac by address">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/quick-connect/" aria-label="Watch with transcript — Connect by Tailscale HTTPS address on Mac">Watch with transcript</a></p>
         </article>
         <article id="pair" data-films="pair">
           <h3>Pair on a trusted LAN</h3>
+          <p>Direct Network uses unencrypted HTTP for setup and passcodes. By default, this also applies to clipboard data, file names and contents. You can <a href="#secure-transfers">require HTTPS for transfers</a>. On shared networks, choose <b>Use Tailscale Only</b>. <a href="#privacy">Review network safety</a>.</p>
           <p>Enable <b>Direct Network</b> on the remote Mac. In the viewer, select the saved Mac and choose <b>Options → Pair with LAN…</b>.</p>
           <p>Enter the passcode or paste the full Direct Network link. Its IP address and port must match the pairing window. The viewer reads the passcode locally without opening or saving the link. Keep the link private. TailRove keeps each LAN pairing’s authentication cookies separate.</p>
-          <p>Direct Network uses unencrypted HTTP for setup and passcodes. By default, this also applies to clipboard data, file names and contents. You can <a href="#secure-transfers">require HTTPS for transfers</a>. On shared networks, choose <b>Use Tailscale Only</b>. <a href="#privacy">Review network safety</a>.</p>
-          <p class="watch-link"><a href="/watch/lan-pairing/" aria-label="Watch with transcript — Pair a Mac on a trusted LAN">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/lan-pairing/" aria-label="Watch with transcript — Pair TailRove with a Mac over a trusted LAN">Watch with transcript</a></p>
         </article>
         <article id="routes" data-films="routes">
           <h3>Choose LAN or Tailscale</h3>
           <p>The viewer prefers a paired Mac on a trusted LAN. If WebRTC stalls before video or controls arrive, the viewer can retry once and start the network checks itself. If LAN setup fails, it can fall back to Tailscale when available. Tailscale-only connections stay on Tailscale.</p>
           <p>The first toolbar pill shows <b>LAN</b> or <b>Tail</b> for the media route. The pill next to it shows the <a href="#hdr">video range</a>. Click a reading to see why it switched.</p>
           <p>On a shared network, choose <a href="#privacy">Use Tailscale Only</a> to keep setup and media on Tailscale.</p>
-          <p class="watch-link"><a href="/watch/lan-or-tailscale/" aria-label="Watch with transcript — Choose LAN or Tailscale">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/lan-or-tailscale/" aria-label="Watch with transcript — Check whether a remote Mac uses LAN or Tailscale">Watch with transcript</a></p>
         </article>
         <article id="recovery" data-films="recovery">
           <h3>Recover a connection</h3>
           <p>Click a toolbar reading to open <b>Connection details</b>. It shows whether the viewer retried LAN setup and whether the connection, video or controls timed out.</p>
           <p>If video stalls, the viewer requests a fresh keyframe. If the connection drops, it releases input and can retry up to three times. Automatic retries stop if someone takes over, reverses control or locks the session. Choose <b>Try Again</b> to reconnect manually. Check that TailRemote Server is running. Refresh Discover or use <a href="#quick">Quick Connect</a>.</p>
           <p>Saved computers stay in the sidebar even when offline. Check Local Network permission and the host’s HTTPS or Direct Network settings.</p>
-          <p class="watch-link"><a href="/watch/reconnect/" aria-label="Watch with transcript — Recover a dropped connection">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/reconnect/" aria-label="Watch with transcript — Reconnect after a remote desktop connection drops">Watch with transcript</a></p>
         </article>
         <article id="library" data-films="library">
           <h3>Pin and open Macs</h3>
           <p>Pin favorites, revisit your five most recent saved computers or open the library from the menu bar. Double-click a saved Mac to connect. Use a new window for each additional Mac. Press Command-N for a new window.</p>
-          <p class="watch-link"><a href="/watch/saved-macs/" aria-label="Watch with transcript — Pin your favorite Macs">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/saved-macs/" aria-label="Watch with transcript — Save and pin Macs in the TailRove sidebar">Watch with transcript</a></p>
         </article>
         <article id="preferences" data-films="preferences">
           <h3>Set defaults for each Mac</h3>
           <p>Set shared defaults in Settings and override individual options per computer. <b>Use Defaults</b> resets those overrides. Enable Open at Login to keep the app available.</p>
-          <p class="watch-link"><a href="/watch/per-mac-settings/" aria-label="Watch with transcript — Set preferences for each Mac">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/per-mac-settings/" aria-label="Watch with transcript — Set playback preferences for each remote Mac">Watch with transcript</a></p>
         </article>
         <article id="wake" data-films="wake">
           <h3>Wake on LAN</h3>
           <p>For compatible Macs, learn the network adapter address while the Mac is awake. Choose <b>Options → Wake on LAN</b> to send a wake request on its original network.</p>
           <p>To wake a computer on another network, connect to a TailRemote host there. Click the computer name or the LAN or Tail badge in the toolbar. Choose <b>Wake a computer</b>. This option appears only when the host reports eligible offline computers over Tailscale. Sending a wake request does not guarantee the computer will start.</p>
           <p>For eligible offline computers in the local host’s directory, select the saved computer and choose <b>Wake via TailRemote</b>. The host chooses the wake route.</p>
-          <p class="watch-link"><a href="/watch/wake-on-lan/" aria-label="Watch with transcript — Wake a Mac over LAN">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/wake-on-lan/" aria-label="Watch with transcript — Wake a sleeping Mac with Wake on LAN">Watch with transcript</a></p>
         </article>
         <article id="input" data-films="keyboard">
           <h3>Capture keyboard shortcuts</h3>
-          <p>When a display uses scaling, the viewer pauses mouse and keyboard input until it verifies that the picture matches the selected screen. The toolbar explains the pause. You can open Connection details with assistive controls. The viewer keeps checking even after ten seconds. Input resumes automatically once the picture matches.</p>
           <p>System shortcuts stay local until you click the keyboard in the title bar or full-screen toolbar, or press <b>Control-Option-Shift-G</b>. On the viewing Mac, grant the client access under Privacy &amp; Security → Device Control and Data Access (Accessibility on earlier macOS versions).</p>
           <p>With capture on, Command-Tab and Command-Q go to the remote Mac. F20 sends the four Hyper modifiers by default. For a literal key, choose <b>Settings → Input → F20 during capture → Send F20</b>, then release and resume capture.</p>
           <p>Entering or leaving full screen turns capture off. Click the keyboard again to restart it. Change shortcuts in <b>Settings → Input</b>.</p>
+          <p>When a display uses scaling, the viewer pauses mouse and keyboard input until it verifies that the picture matches the selected screen. The toolbar explains the pause. You can open Connection details with assistive controls. The viewer keeps checking even after ten seconds. Input resumes automatically once the picture matches.</p>
           <h4 id="pen-input">Draw with a tablet</h4>
           <p>Connect a drawing tablet to the viewing Mac. Open <b>Connection details → Tablet input</b>. With <b>Native pen</b>, the viewer sends pressure, tilt, rotation and pen releases to the host. Each stroke stays on the display where it started. With <b>Pointer</b>, the tablet works like a mouse.</p>
           <h4 id="korean">Switch between Korean and English</h4>
@@ -292,7 +437,7 @@
           <p>The active desktop uses the incoming picture. Other desktops show their last confirmed view from this session or just a number. TailRove never switches desktops to collect previews.</p>
           <p>To see unvisited desktops, turn on <b>Share inactive desktop previews</b> separately for the same viewer. Allow Screen Recording for TailRove on the remote Mac and reopen it if asked. <a href="/privacy/#previews">These images can show private content</a>. You can turn off image sharing and keep the numbered shortcuts.</p>
           <p>This experimental option works on macOS 26 and 27. Multiple displays require separate Spaces. Hover to check the source of a preview. If macOS cannot supply an image, TailRove keeps the last view or the number.</p>
-          <p class="watch-link"><a href="/watch/keyboard-shortcuts/" aria-label="Watch with transcript — Send shortcuts to a remote Mac">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/keyboard-shortcuts/" aria-label="Watch with transcript — Send Command-Tab to a remote Mac">Watch with transcript</a></p>
         </article>
         <article id="release" data-films="release">
           <h3>Pause and resume capture</h3>
@@ -302,7 +447,7 @@
           <p>Press <b>Control-Option-Shift-Command-Escape</b> (Hyper–Escape) or choose <b>Window → Hide All Remote Windows</b>. The client hides all its windows, including Settings, and releases held keys and mouse buttons. Your sessions and virtual displays stay active. Hiding the viewer does not lock the remote Mac.</p>
           <p>Press the shortcut again from any app or click the client in the Dock. Your windows return to their monitors with the same full-screen layout. The last active viewer regains keyboard focus and can resume keyboard capture.</p>
           <p>Under <b>Settings → Input → Hide or show all remote windows</b>, click the shortcut and press a new combination. Press Escape alone to cancel. Open the <b>…</b> menu to disable the shortcut or restore the default.</p>
-          <p class="watch-link"><a href="/watch/pause-keyboard-capture/" aria-label="Watch with transcript — Pause and resume keyboard capture">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/pause-keyboard-capture/" aria-label="Watch with transcript — Pause and resume remote keyboard capture">Watch with transcript</a></p>
         </article>
         <article id="clipboard" data-films="clipboard">
           <h3>Copy and paste</h3>
@@ -318,7 +463,7 @@
           <p><b>Paste a file or screenshot.</b> Enable local paste, copy the item on this Mac and press Command-V in the viewer. Confirm the transfer. When the remote clipboard is ready, press Command-V again in the destination app.</p>
           <p><b>Download from remote Finder.</b> Enable remote copy, select up to 16 nonempty files and press Command-C. Choose a local folder and confirm. Save remote screenshots as files and compress folders first.</p>
           <p>The progress sheet shows transfer speed and completed items. Cancel to stop remaining items. Retry restarts only the failed item. Before downloading, the viewer checks free space on both the destination drive and this Mac’s temporary storage. The viewer verifies each download before making it available. Incomplete or canceled files stay out of the destination. Downloads never replace existing files or links and never open automatically.</p>
-          <p class="watch-link"><a href="/watch/shared-clipboard/" aria-label="Watch with transcript — Copy and paste between Macs">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/shared-clipboard/" aria-label="Watch with transcript — Copy and paste text between two Macs">Watch with transcript</a></p>
         </article>
         <article id="fullscreen" data-films="fit">
           <h3>Match your screen in full screen</h3>
@@ -331,7 +476,7 @@
           <h4 id="actual-pixels">See actual pixels</h4>
           <p>Click the eye to open <b>Viewing options</b>. In Single or Separate Windows, turn on <b>Actual pixels</b> for a 1:1 view. Hold Option and scroll to pan locally. Press <b>Control-Option-Command-0</b> to return to Fit. The viewer reserves this shortcut for <b>Reset to Fit</b>. Choose a different shortcut for <a href="#hide-viewers">Hide All Viewers</a>. Pinch still zooms in the remote app.</p>
           <p>Choose <b>Pin full-screen toolbar</b> to keep the controls visible or <b>Show compact statistics</b> to see readings over the video.</p>
-          <p class="watch-link"><a href="/watch/full-screen/" aria-label="Watch with transcript — Match your Mac’s screen size">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/full-screen/" aria-label="Watch with transcript — Match a remote Mac to your full-screen display">Watch with transcript</a></p>
         </article>
         <article id="arrange" data-films="screens">
           <h3>Switch and arrange displays</h3>
@@ -348,7 +493,7 @@
           <h4 id="physical-resolution">Change the physical resolution</h4>
           <p>In <b>Single</b>, select the physical screen in <b>Displays</b> and open <b>Display settings → Physical resolution</b> to choose a mode the remote Mac reports. The viewer checks that yours is the only active session. This changes the screen for anyone at that Mac and may move windows. Confirm only when it’s safe to do so. Choose <b>Restore original resolution</b> when available.</p>
           <p>To leave the physical screen unchanged, use <a href="#displays">a virtual display</a> for automatic matching.</p>
-          <p class="watch-link"><a href="/watch/switch-displays/" aria-label="Watch with transcript — Switch between remote displays">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/switch-displays/" aria-label="Watch with transcript — Switch between monitors on a remote Mac">Watch with transcript</a></p>
         </article>
         <article id="layouts" data-films="layouts">
           <h3>Compare display layouts</h3>
@@ -356,7 +501,7 @@
           <p><b>Separate Windows</b> lets you put each desktop on its own monitor. Start in full screen to open both windows full screen. A <a href="#match-monitor">virtual desktop can match its own monitor</a> while the physical screen keeps its resolution.</p>
           <p><b>Combined</b> fits both desktops in one window. Click either screen to control it. With <a href="#companion">window management</a>, drag windows between desktops in either layout.</p>
           <p><a href="#workspace">Keep your workspace between sessions</a></p>
-          <p class="watch-link"><a href="/watch/multiple-monitors/" aria-label="Watch with transcript — View two remote displays at once">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/multiple-monitors/" aria-label="Watch with transcript — Use multiple monitors with Mac remote desktop">Watch with transcript</a></p>
         </article>
         <article id="displays" data-films="virtual">
           <h3>Add a virtual display</h3>
@@ -370,13 +515,13 @@
           <p>Turn on <b>Match display size in full screen</b> and choose <b>Separate Windows</b>. The virtual desktop starts at your chosen size. The first time you take it full screen, it matches that monitor’s size and Retina scaling. This applies only to a virtual display this connection created.</p>
           <p>Return to a window to keep that resolution. Drag the window to a monitor with a different size or scale. The viewer waits until you finish dragging before it resizes the desktop. It checks the incoming video dimensions before resuming input.</p>
           <p>Use <b>Apply Resolution</b> to override matching until you enter full screen again. Automatic changes leave your manual preset intact.</p>
-          <p class="watch-link"><a href="/watch/virtual-display/" aria-label="Watch with transcript — Add a virtual display">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/virtual-display/" aria-label="Watch with transcript — Add a virtual second display to a remote Mac">Watch with transcript</a></p>
         </article>
         <article id="sidecar" data-films="sidecar">
           <h3>Use Sidecar</h3>
           <p>Connect an iPad to the remote Mac with Sidecar and use it as an extended display. Open the display menu and choose <a href="#layouts">Combined or Separate Windows</a>.</p>
           <p>If the iPad extends the <b>viewing Mac</b> instead, drag the separate virtual desktop onto the iPad. Enter full screen to <a href="#match-monitor">match its display size</a>.</p>
-          <p class="watch-link"><a href="/watch/ipad-sidecar/" aria-label="Watch with transcript — Use an iPad as a second display">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/ipad-sidecar/" aria-label="Watch with transcript — Use Sidecar as a second remote Mac display">Watch with transcript</a></p>
         </article>
         <article id="companion" data-films="windows">
           <h3>Move and resize windows</h3>
@@ -384,7 +529,7 @@
           <p>On the remote Mac, open <b>Settings → Access → Window Management</b>. Enable <b>Move windows on this Mac</b> and grant the client Accessibility access.</p>
           <p>For cross-display dragging and window restoration, enable <b>Allow workspace restore and cross-display dragging</b>. Grab Audio can stay off.</p>
           <p>Maximized windows resize to fit. Apps, full-screen windows and Spaces can restrict movement.</p>
-          <p class="watch-link"><a href="/watch/window-management/" aria-label="Watch with transcript — Resize windows in full screen">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/window-management/" aria-label="Watch with transcript — Move and resize windows on a remote Mac">Watch with transcript</a></p>
         </article>
         <article id="workspace" data-films="workspace">
           <h3>Hide a desktop</h3>
@@ -392,7 +537,7 @@
           <p><b>Keep virtual display until disconnect.</b> Choose Single on the main screen or close the extra window. Its video stops, but its windows stay on the second desktop. Switch back to see them again. A normal disconnect removes the temporary display this viewer created and brings its windows back to the main screen.</p>
           <p>To work on your local Mac while keeping every viewer connected, <a href="#hide-viewers">hide all viewers with Hyper–Escape</a>.</p>
           <p><a href="#restore">Restore windows when you reconnect</a></p>
-          <p class="watch-link"><a href="/watch/keep-virtual-display/" aria-label="Watch with transcript — Keep a virtual desktop open">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/keep-virtual-display/" aria-label="Watch with transcript — Keep a virtual display open in Single view">Watch with transcript</a></p>
         </article>
         <article id="restore" data-films="restore">
           <h3>Restore your windows</h3>
@@ -405,7 +550,7 @@
           <p><b>Restore window positions on reconnect.</b> The <a href="#companion">remote client</a> moves still-open windows back to the new desktop and fits them to its size. It retries saves, warns when a save goes unconfirmed and checks where windows actually landed. Positions stay in memory only. It never reads window titles or reopens closed apps.</p>
           <p>The viewer recovers individual workspace settings without resetting unrelated choices. If a connection drops during cleanup, check the remote Mac’s display controls for a leftover virtual display.</p>
           <p><a href="https://github.com/TailRove/TailRove/blob/main/CHANGELOG.md">Read the changelog</a></p>
-          <p class="watch-link"><a href="/watch/restore-workspace/" aria-label="Watch with transcript — Restore your remote workspace">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/restore-workspace/" aria-label="Watch with transcript — Restore your Mac workspace after reconnecting">Watch with transcript</a></p>
         </article>
         <article id="performance" data-films="playback">
           <h3>Choose a playback mode</h3>
@@ -430,7 +575,7 @@
           <p>HDR is on by default. To use SDR, turn it off in <b>Settings → Display</b> or in <b>Computer Settings</b> for one Mac. The Data Saver and Low Data profiles always use SDR.</p>
           <p>After you move the window between monitors, an idle session showing one physical display can reconnect automatically once the change stays stable for two seconds. Shortcut capture, file transfers, active audio, virtual displays or multiple streams can delay the switch. Reconnect manually when you’re ready.</p>
           <p>Older servers keep using SDR. If HEVC fails to start, the viewer can retry with H.264, which always uses SDR. <a href="#diagnostics">Check the format of each stream</a>.</p>
-          <p class="watch-link"><a href="/watch/playback-modes/" aria-label="Watch with transcript — Choose a playback mode">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/playback-modes/" aria-label="Watch with transcript — Choose a playback buffer for a remote Mac">Watch with transcript</a></p>
         </article>
         <article id="motion" data-films="motion">
           <h3>Balance motion and detail</h3>
@@ -442,7 +587,7 @@
           <p>When the server confirms the change, motion optimization adjusts the video resolution without reconnecting. If the server cannot confirm it, the viewer briefly reconnects the affected stream.</p>
           <p>In <b>Single</b>, leave motion optimization on and enable <b>Adapt secondary streams under sustained load</b>. It starts off. Select <b>Preserve detail</b> to protect one secondary screen. Adaptive changes use live resizing when available. On older servers, only the affected secondary stream reconnects.</p>
           <p>Combined and Separate Windows use one audio stream. Switching layouts keeps your playback preference. <a href="#grab">Multi-display Grab Audio</a> requires separate approval.</p>
-          <p class="watch-link"><a href="/watch/motion-and-detail/" aria-label="Watch with transcript — Balance motion and detail">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/motion-and-detail/" aria-label="Watch with transcript — Balance motion and detail on two remote screens">Watch with transcript</a></p>
         </article>
         <article id="diagnostics" data-films="diagnostics">
           <h3>Read the diagnostics</h3>
@@ -454,7 +599,7 @@
           <p>The report separates idle time, playback stalls and missing measurements. The time-weighted decoded frame rate includes measured pauses. The report keeps the longest gap between frames even after the sample buffer fills.</p>
           <p>If a run shows <b>Incomplete benchmark</b>, repeat with continuous video. The viewer needs measurements for at least 24 seconds and 80% of the test. For a <b>Mixed benchmark</b>, keep the same route, display, resolution and profile throughout the run. Neither result replaces your last valid comparison in memory.</p>
           <p>Choose <b>Preview Diagnostics</b> to review the report before copying it locally. It omits names, addresses, device and session IDs, files, clipboard content and original error messages.</p>
-          <p class="watch-link"><a href="/watch/connection-details/" aria-label="Watch with transcript — Read connection details">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/connection-details/" aria-label="Watch with transcript — Check remote desktop FPS, latency and bandwidth">Watch with transcript</a></p>
         </article>
         <article id="sound" data-films="audio">
           <h3>Play remote audio</h3>
@@ -463,42 +608,43 @@
           <h4 id="audio-sync">Audio and video sync</h4>
           <p>When the server groups audio and video in one WebRTC stream, the viewer drains its extra video buffer while sound plays. WebRTC handles synchronization. Mute or stop playback to return to your <a href="#performance">selected buffering mode</a>.</p>
           <p>Older servers can send audio and video separately. If the picture falls behind the sound, try <b>Interactive</b> to reduce the delay.</p>
-          <p class="watch-link"><a href="/watch/remote-audio/" aria-label="Watch with transcript — Listen to a remote Mac">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/remote-audio/" aria-label="Watch with transcript — Listen to remote Mac audio in TailRove">Watch with transcript</a></p>
         </article>
         <article id="grab" data-films="grab">
           <h3>Grab Audio</h3>
           <p>Run TailRove 1.10.3 alongside the server on the remote Mac. <a href="https://github.com/TailRove/TailRove/tree/v1.10.3">View the matching source</a>. In <b>Settings → Access</b>, choose an approved viewer. Changing the viewer resets its permissions. Keep both Macs on Tailscale, even with LAN video. The server stays unchanged.</p>
           <p>Enable <b>Allow Grab Audio</b>. For Combined or Separate Windows, also enable <b>Allow Grab Audio across multiple displays</b>. This starts off. Both Macs need a local TailRemote address. The remote output must support mute.</p>
           <p>Click the headphones to silence that output for everyone and listen here. The speaker now mutes local playback. Click the headphones again to restore remote output at its previous volume and stop streaming audio. Disconnecting also releases Grab Audio for the display group so the remote Mac can restore sound.</p>
-          <p class="watch-link"><a href="/watch/grab-audio/" aria-label="Watch with transcript — Play audio only on this Mac">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/grab-audio/" aria-label="Watch with transcript — Use Grab Audio to silence the remote Mac">Watch with transcript</a></p>
         </article>
         <article id="updates" data-films="updates">
           <h3>Update the viewer</h3>
+          <h4 id="current-updates">Choose when to check and install</h4>
+          <p>Starting with 1.10.3, the public app checks GitHub every hour while running. If you reopen the same version 40 minutes after a check, the next one is due in 20 minutes. For manual checks only, turn off <b>Settings → General → Check GitHub for updates hourly</b>. You can always choose <b>TailRove → Check for Updates…</b>.</p>
+          <p>Disconnect active sessions first. Choose <b>Install Now</b> to quit and reopen, or <b>Install on Restart</b> to apply the update the next time you quit. Closing a window may leave TailRove running in the menu bar.</p>
+          <p>The updater checks macOS requirements before installing and preserves unrelated files if it needs to roll back. Development builds use local signed updates.</p>
+          <p>If the viewer reports an available TailRemote Server update, manage it on the remote Mac. The viewer does not install server updates.</p>
+          <h4>Update from 1.8.0 through 1.10.2</h4>
+          <p>Choose <b>TailRove → Check for Updates…</b>. The original update feed offers 1.10.3 even after newer versions ship. You can skip any releases in between. Install it once, then check again for newer releases from <a href="https://github.com/TailRove/TailRove/releases">TailRove’s GitHub organization</a>.</p>
+          <p>From public TailRove 1.8.0 through 1.9.1, the updater selects the required transition package even if you skip versions. On reopening, TailRove verifies the included Apple-notarized viewer and installs it in place. macOS may ask for privacy permissions again. After the transition, updates use the notarized image directly.</p>
           <h4 id="migration">Moving from TailRemote Client</h4>
           <p>TailRemote Client became TailRove in <a href="https://github.com/TailRove/TailRove/releases/tag/v1.8.0">version 1.8.0</a>. Your saved Macs and pairings stay with you. Keep using the same server on your other Mac.</p>
           <p>On version 1.7.2 or earlier, disconnect and quit the old app, including its menu bar item. The old updater cannot follow the renamed repository. <a href="#install">Download and verify TailRove</a>, then install it in the same Applications folder. Keep your preferences and pairing files. Never run both copies together.</p>
           <p>Open TailRove and check saved computers, permissions and your login item before retiring the old copy. macOS may ask you to confirm access. If the app shows TailRove 1.8.0 or later, use the built-in updater even if Finder still calls it TailRemote Client.app.</p>
           <p>Starting with 1.9.4, the first normal launch after an update renames <b>TailRemote Client.app</b> to <b>TailRove.app</b>. The old name stays if the destination already exists, another account owns the app, or the viewer cannot safely rename it. Check any shortcuts that use the old path.</p>
-          <h4>Update from 1.8.0 through 1.10.2</h4>
-          <p>Choose <b>TailRove → Check for Updates…</b>. The original update feed offers 1.10.3 even after newer versions ship. You can skip any releases in between. Install it once, then check again for newer releases from <a href="https://github.com/TailRove/TailRove/releases">TailRove’s GitHub organization</a>.</p>
-          <p>From public TailRove 1.8.0 through 1.9.1, the updater selects the required transition package even if you skip versions. On reopening, TailRove verifies the included Apple-notarized viewer and installs it in place. macOS may ask for privacy permissions again. After the transition, updates use the notarized image directly.</p>
-          <h4>Choose when to check and install</h4>
-          <p>Starting with 1.10.3, the public app checks GitHub every hour while running. If you reopen the same version 40 minutes after a check, the next one is due in 20 minutes. For manual checks only, turn off <b>Settings → General → Check GitHub for updates hourly</b>. You can always choose <b>TailRove → Check for Updates…</b>.</p>
-          <p>Disconnect active sessions first. Choose <b>Install Now</b> to quit and reopen, or <b>Install on Restart</b> to apply the update the next time you quit. Closing a window may leave TailRove running in the menu bar.</p>
-          <p>The updater checks macOS requirements before installing and preserves unrelated files if it needs to roll back. Development builds use local signed updates.</p>
-          <p>If the viewer reports an available TailRemote Server update, manage it on the remote Mac. The viewer does not install server updates.</p>
-          <p class="watch-link"><a href="/watch/app-updates/" aria-label="Watch with transcript — Update TailRove">Watch with transcript</a></p>
+          <p class="watch-link"><a href="/watch/app-updates/" aria-label="Watch with transcript — Update TailRove or migrate from TailRemote Client">Watch with transcript</a></p>
         </article>
+        <a class="lesson-jump" href="#lesson-filter" hidden>Browse tutorials</a>
       </div>
       <div class="lesson-index" hidden>
         <label class="lesson-search">
           <svg aria-hidden="true"><use href="#search"/></svg>
-          <input id="lesson-filter" type="search" placeholder="Search features" aria-label="Search features" aria-controls="lesson-list">
+          <input id="lesson-filter" type="search" placeholder="Tutorials &amp; guides" aria-label="Search tutorials and guides" aria-controls="lesson-list">
           <span id="lesson-count" role="status"></span>
         </label>
         <div id="lesson-list" role="group" aria-label="Choose a tutorial"></div>
         <div id="no-results" hidden>
-          <p>Try a feature or shortcut.</p>
+          <p>Try a feature or shortcut, or <a href="/support/">get help</a>.</p>
           <button type="button">Displays</button><button type="button">Audio</button><button type="button">Cmd Tab</button>
         </div>
         <button type="button" id="clear-filter" hidden>Show all tutorials</button>
@@ -510,9 +656,9 @@
     <div class="section split">
       <div>
         <h2>Set up both Macs.</h2>
-        <p>Use TailRove on the Mac in front of you. Run TailRemote Server on the Mac you want to control.</p>
+        <p>Use <a href="/tailremote-client/">TailRove</a> on the Mac in front of you. Run TailRemote Server on the Mac you want to control.</p>
         <a class="download" href="https://downloads.tailrove.com/TailRove-1.10.3.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
-        <p class="setup-links"><a href="https://github.com/TailRove/TailRove/releases/tag/v1.10.3">Download from GitHub</a> · <a href="/privacy/#download-statistics">Download privacy</a></p>
+        <p class="setup-links">Apple silicon · macOS 14 or later<br><a href="#verify-download">Verify download</a> · <a href="/setup/">Setup in eight languages</a><br><a href="https://github.com/TailRove/TailRove/releases/tag/v1.10.3">Download from GitHub</a> · <a href="/privacy/#download-statistics">Download privacy</a></p>
       </div>
       <div class="setup-steps">
         <ol>
@@ -520,11 +666,12 @@
             <p>Open the download, drag TailRove to Applications, then open it from there.</p>
           </li>
           <li id="remote-setup"><h3>Start the server on the other Mac</h3>
-            <p>Install and open <a href="https://tailremote.com/">TailRemote Server</a> (macOS Host). Allow Screen Recording and Accessibility.</p>
-            <p>On the same trusted network, turn on <b>Direct Network</b>. From elsewhere, connect both Macs to the same Tailscale network.</p>
+            <p>Install and open <a href="https://tailremote.com/">TailRemote Server</a> (macOS Host). Allow Screen Recording and Accessibility. Leave the Mac awake.</p>
           </li>
           <li><h3>Connect from this Mac</h3>
-            <p>Allow Local Network access in TailRove. Double-click the other Mac in <b>Discover</b>. Paste its Direct Network link if asked.</p>
+            <p><b>Tailscale.</b> Connect both Macs to the same Tailscale network. On shared Wi-Fi, choose <b>Use Tailscale Only</b>. Paste the server’s HTTPS address into <b>Quick Connect</b>. Look for <b>Tail</b> in the toolbar.</p>
+            <p><b>Trusted LAN only.</b> Direct Network sends your passcode over unencrypted HTTP. Keep the link private.</p>
+            <p>Enable <b>Direct Network</b> on the server. Allow Local Network access here and double-click the Mac in <b>Discover</b>. Check the IP address and port before pasting the link or passcode. Look for <b>LAN</b> in the toolbar. <a href="#pair">Pair a saved Mac</a>.</p>
           </li>
         </ol>
         <details id="connection-help">
@@ -564,13 +711,51 @@
       </div>
     </div>
   </section>
+  <section class="section split availability" aria-labelledby="platform-title">
+    <h2 id="platform-title">Where can I use TailRove?</h2>
+    <div>
+      <p>Download TailRove for Mac today. The iPhone and iPad app is in App Store review. Windows is in development, with Linux planned next.</p>
+      <a href="/platforms/">Check platform availability <svg aria-hidden="true"><use href="#next-icon"/></svg></a>
+    </div>
+  </section>
+  <section id="whats-new" aria-labelledby="release-title">
+    <div class="section split">
+      <div>
+        <h2 id="release-title">What’s new in 1.10.3</h2>
+        <div class="new-mark">
+          <svg aria-hidden="true" width="48" height="48" viewBox="0 0 18 18" fill="currentColor">
+            <path d="M1 17 5.5 4H2.6l.55-1.45Q3.69 1 5.5 1h6.8C18.85 1 19.35 8.55 13.59 10.86L7.7 13.1l1.24-3.59 3.07-1.17C14.49 7.39 14.4 4 11.8 4H9.3L5.5 15Q4.8 17 2.89 17ZM9.86 13.54l3.64-1.39L16.9 17h-3.44Q12 17 11.19 15.65Z"/>
+          </svg>
+          <span>Hourly checks</span>
+        </div>
+        <p>TailRove checks GitHub for updates every hour while it’s running. Restarting the app keeps the next check on schedule.</p>
+        <a href="https://github.com/TailRove/TailRove/releases/tag/v1.10.3">Read the release notes <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="highlights">
+        <h3>You choose when to install</h3>
+        <p>TailRove downloads an update only when you choose to install it. To check now, choose <b>TailRove → Check for Updates…</b>.</p>
+        <h3><a href="#current-updates">Already using TailRove? <svg aria-hidden="true"><use href="#next-icon"/></svg></a></h3>
+        <p>Versions 1.8.0 through 1.10.2 can update directly to 1.10.3. Future releases come from <a href="https://github.com/TailRove/TailRove">TailRove on GitHub</a>. For older versions, follow the <a href="#migration">manual steps</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section split reading-links" aria-labelledby="read-title">
+    <h2 id="read-title">From the blog</h2>
+    <div>
+      <a href="/blog/first-tailremote-connection/">Make your first connection</a>
+      <a href="/blog/macbook-two-monitors/">Use two displays with a remote MacBook</a>
+      <a href="/blog/playback-buffer/">When does smoother video feel slower?</a>
+      <p><a href="/blog/">All articles</a> · <a href="/guides/">Written guides</a></p>
+    </div>
+  </section>
   <section class="section split faq" id="faq">
     <h2>Common questions</h2>
     <div class="topics">
-      <details><summary>Can I connect from an iPhone or iPad?</summary><p>TailRove for iPhone and iPad is in development. The public download is for Mac. If you have a development build, see <a href="/support/#mobile">mobile setup and controls</a>.</p></details>
+      <details><summary>Which devices can run TailRove?</summary><p>TailRove is available for Mac. The iPhone and iPad app awaits App Store approval. Windows is in development. Linux is planned after Windows. See <a href="/platforms/">platform availability</a> and <a href="/support/#mobile">mobile controls for testers</a>.</p></details>
+      <details><summary>Can I use TailRemote without a browser?</summary><p>Yes. Keep the same server and <a href="/blog/from-browser-to-tailrove/">switch to TailRove on Mac</a>. Use Quick Connect with the server’s Tailscale HTTPS address. On a trusted LAN you can pair the saved Mac instead. <a href="/compare/">Compare remote desktop options</a>.</p></details>
       <details><summary>Do I need the client on both Macs?</summary><p>You can add a virtual display and remember the layout with just the viewer and server. Run the client on both Macs for cross-display dragging, window restoration, automatic screen positions, Grab Audio and <a href="#desktop-shortcuts">numbered desktop shortcuts</a>. <a href="#desktop-previews">Inactive desktop previews</a> need separate permission. The separate TailRemote host provides the desktop, input, clipboard, supported display changes and standard audio. The viewer requires an Apple silicon Mac running macOS Sonoma 14 or later.</p></details>
       <details><summary>Do I need TailRemote Server 2.5.1?</summary><p>You can keep using an older server. Version 2.5.1 adds <a href="#device-identity">dual-route discovery</a> and <a href="#korean">Korean input switching</a> on Mac. <a href="#pen-input">Tablet pressure</a> requires a host that reports native pen support. Compatible servers also offer <a href="#hdr">HDR10</a>, <a href="#live-resize">live resizing</a> and <a href="#audio-sync">audio sync</a>. Click the computer name or network badge to check the server version.</p></details>
-      <details><summary>Will I get 120 FPS?</summary><p>120 FPS is a target. A still desktop may send very few frames. Choose a <a href="#streaming">streaming profile</a>, then compare the remote refresh rate and actual frame rate in <a href="#diagnostics">Connection details</a>.</p></details>
+      <details><summary>Will I get 120 FPS?</summary><p>120 FPS is a target. Neither LAN nor Tailscale sustained it in our <a href="/blog/playback-buffer/#live">earlier tests</a>. A still desktop may send very few frames. Choose a <a href="#streaming">streaming profile</a>, then compare the remote refresh rate and actual frame rate in <a href="#diagnostics">Connection details</a>.</p></details>
       <details id="privacy"><summary>When should I use Tailscale only?</summary><p>Use Tailscale only on untrusted networks. The viewer encrypts saved passcodes on your Mac. Direct Network sends setup and passcodes over HTTP. Clipboard data, file names and contents also travel in plain text unless you <a href="#secure-transfers">require HTTPS for transfers</a>. Forget old pairings in <b>Manage Trusted Networks</b>. A Tailscale HTTPS setup can still use a direct media path. Select <b>Use Tailscale Only</b> to restrict both.</p></details>
       <details><summary>What if a computer disappears?</summary><p>Check that TailRemote Server is running and reachable. Refresh Discover or try Quick Connect. Confirm Local Network permission and the host’s HTTPS or Direct Network settings. Saved computers stay in the sidebar even when offline. Check <a href="#recovery">reconnection settings</a> if an active session drops.</p></details>
       <details><summary>How do I update to TailRove?</summary><p>If you still use TailRemote Client 1.7.2 or earlier, follow the <a href="#migration">manual upgrade steps</a>. On TailRove 1.8.0 or later, choose <b>TailRove → Check for Updates…</b>. Versions through 1.10.2 get 1.10.3 first. Choose <b>Install Now</b> to quit and reopen or <b>Install on Restart</b> to update when you quit. <a href="https://github.com/TailRove/TailRove/blob/v1.10.3/CHANGELOG.md">Read the release history</a>.</p></details>
@@ -599,6 +784,7 @@
     Support the developer on Ko-fi
   </a>
   <div class="resources">
+    <a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/compare/">Compare</a><a href="/platforms/">Platforms</a>
     <a href="/support/">Support</a>
     <a href="/privacy/">Privacy</a>
     <a href="/terms/">Terms</a>

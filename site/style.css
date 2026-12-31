@@ -6,6 +6,7 @@
 }
 :root {
   --nav-space:76px;
+  --measure:min(58ch,33em);
   scroll-padding-top:var(--nav-space);
   --ink: #24152e;
   --text: #544456;
@@ -84,7 +85,7 @@ nav::before {
     .floating nav::before { background:color-mix(in srgb,var(--paper) 87%,transparent); backdrop-filter:blur(18px) saturate(1.3) }
   }
 }
-.nav-download { min-height:36px; border-radius:24px; padding:0 16px; margin-right:-9px; background:#aa214f; color:white; font-weight:600 }
+.nav-download { min-height:44px; border-radius:24px; padding:0 16px; margin-right:-9px; background:#aa214f; color:white; font-weight:600 }
 .nav-download:hover { background:#872046; color:white }
 .hero {
   container-type:inline-size; --display-width:min(1070px,81cqw);
@@ -110,7 +111,7 @@ nav::before {
 .hero-actions,.download,#playback,.requirements { display:flex; align-items:center; justify-content:center }
 .hero-actions { gap:14px; flex-wrap:wrap }
 .hero-intro .server-note { margin:5px auto 0; font-size:14px; color:var(--text); letter-spacing:normal }
-.server-note a { color:inherit }
+.hero-intro > p a { color:inherit }
 .requirements { flex-wrap:wrap; gap:4px 17px; color:var(--text); font-size:14px; margin:16px auto 0 }
 .requirements a { display:inline-flex; align-items:center; min-height:32px; color:inherit; font-weight:500 }
 .download,#playback {
@@ -141,6 +142,7 @@ nav::before {
 #preview:has(.display-pair[hidden]) { padding-top:20px }
 figcaption { background:var(--night); margin:0 -4% }
 #film-error:not(:empty) { margin:0 auto; color:white; padding:16px 12px 0 }
+#film-transcript { display:inline-flex; align-items:center; min-height:44px; margin-inline:14px; color:var(--link) }
 #film-retry,#lesson-retry { min-height:44px; color:var(--accent); font-weight:600; text-decoration:underline }
 #film-retry { color:var(--link) }
 .chapters {
@@ -228,6 +230,8 @@ figcaption { background:var(--night); margin:0 -4% }
 .lesson-view { min-width:0 }
 .lesson-layout:not(:has(.lesson-index:not([hidden]))) .lesson-view { grid-column:1/-1 }
 .lesson-view article { scroll-margin:30px }
+.lesson-view article p { max-width:var(--measure) }
+.lesson-view .lesson-jump { margin-top:18px }
 .lesson-view h3 { font-size:clamp(1.23rem,2.1vw,1.64rem); min-height:44px; display:flex; align-items:center; margin-top:22px }
 .lesson-view h4 { margin-top:25px; scroll-margin-top:30px }
 .lesson-view article p,#lesson-error:not(:empty) { margin-top:12px }
@@ -267,7 +271,7 @@ figcaption { background:var(--night); margin:0 -4% }
 
 #lesson-list h3 { margin:22px 10px 7px; font:750 14px/1.45 var(--face); color:var(--muted); letter-spacing:0 }
 #lesson-list div:first-child h3 { margin-top:8px }
-#lesson-list button { width:100%; padding:9px 21px 9px 9px; gap:12px; border-radius:11px; text-align:left; line-height:1.32; font-weight:530 }
+#lesson-list button { width:100%; min-height:44px; padding:9px 21px 9px 9px; gap:12px; border-radius:11px; text-align:left; line-height:1.32; font-weight:530 }
 #lesson-list button img { flex:none; border-radius:5px }
 #lesson-list button:focus-visible { outline-offset:-3px }
 .lesson-name { flex:1; min-width:0; overflow-wrap:anywhere }
@@ -301,6 +305,8 @@ summary:hover,details[open]:not([data-closing]) summary { color:var(--accent) }
 .setup-steps ol { margin-bottom:28px }
 .setup-steps li+li { margin-top:24px }
 .setup-steps li p { margin-top:5px }
+.setup-steps li p+p { margin-top:14px }
+.setup-steps li b { color:white }
 .setup-steps details { border-color:#ffffff35 }
 .setup-steps ol+details { border-top:1px solid #ffffff35 }
 .setup-steps summary { font-size:1rem; padding:16px 0 }
@@ -419,7 +425,7 @@ footer .support {
   #playback time { font-size:12px }
   .requirements { margin-top:14px; font-size:13px }
   .lesson-jump { display:flex; width:fit-content; min-height:44px; align-items:center }
-  .lesson-search { scroll-margin-top:24px }
+  #lesson-filter { scroll-margin-top:34px }
   header.pinned { top:-54px; padding:10px 0 }
   nav,footer { flex-wrap:wrap; justify-content:center; gap:0 14px; font-size:13px }
   nav { width:96%; padding:0 6px }
@@ -435,7 +441,8 @@ footer .support {
   .new-mark { margin:20px 0 }
 }
 @media (max-width:530px) {
-  .requirements { display:grid; gap:4px; justify-items:center }
+  .requirements { gap:0 12px }
+  .requirements span { flex-basis:100% }
   .requirements a { min-height:40px }
   nav { column-gap:3vw; font-size:clamp(12px,3.45vw,13px) }
   nav:has(.nav-download:not([hidden])) .github { display:none }
@@ -486,4 +493,36 @@ footer .resources {
 }
 @media (max-width:960px) {
   footer .resources { justify-content:center }
+}
+
+/* Keep the blog in reach. GitHub and Ko-fi stay in the footer on small screens. */
+@media (max-width:760px) {
+  nav:has(.journal) .github { display:none }
+}
+@media (max-width:460px) {
+  nav:has(.journal) .support { display:none }
+}
+@media (max-width:365px) {
+  nav:has(.journal) { column-gap:2vw }
+}
+.availability a,.reading-links a { display:inline-flex; align-items:center; min-height:44px; gap:4px }
+.availability a { margin-top:10px }
+.reading-links { border-bottom:1px solid var(--rule); padding-bottom:clamp(36px,5vw,70px) }
+.reading-links div > a { display:flex; padding:10px 0; text-decoration:none; color:var(--ink); font-weight:600 }
+.reading-links div > a:hover { text-decoration:underline; color:var(--accent) }
+.reading-links div > a+a { border-top:1px solid var(--rule) }
+.reading-links p { margin-top:12px }
+
+@media (max-width:530px) {
+  .hero-intro .server-note { max-width:46ch; text-wrap:balance }
+}
+
+#lesson-list a { display:flex; align-items:center; min-height:44px; padding:8px 12px; border-radius:12px; line-height:1.35 }
+#lesson-list a:focus-visible { outline-offset:-3px }
+#lesson-list a:hover { background:var(--tint) }
+.lesson-search { min-height:46px }
+#lesson-count { white-space:nowrap }
+
+@media (max-width:760px) {
+  nav a:is(.journal,[href$="#faq"]) { justify-content:center; padding-inline:min(1vw,6px); margin-inline:max(-1vw,-6px) }
 }

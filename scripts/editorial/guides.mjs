@@ -1,0 +1,233 @@
+// Body copy is plain text with Markdown links. Each section owns a stable anchor.
+export const guides = [
+  [
+    'tailremote-client',
+    'TailRemote client for Mac',
+    'TailRove is a free, independent Mac app for connecting to TailRemote Server. Keep the server on the remote Mac and use TailRove instead of a browser on the Mac in front of you.',
+    [
+      'viewer',
+      'Which download do I need?',
+      'If your browser already shows the remote desktop, the host is set up. Install [TailRove for Mac](/#install) on the viewing computer. It needs Apple silicon and macOS 14 or later. You can keep the browser viewer available.',
+      'For a new connection, start with [setup on both Macs](/setup/). TailRemote Server shares the desktop. TailRove displays it. Tailscale can connect the computers across networks. These are three separate projects.',
+    ],
+    [
+      'switch',
+      'How do I switch from the browser?',
+      'Finish any file transfers and close the browser session. Open Quick Connect and enter the same Tailscale HTTPS address. For a trusted LAN, use the saved computer’s pairing window instead. Keep any link containing a passcode private.',
+      'Save the computer in Discover. Open it again from the sidebar and check the route in the toolbar. [Follow the browser migration](/blog/from-browser-to-tailrove/) if a saved bookmark no longer connects.',
+    ],
+    [
+      'features',
+      'When is a native viewer useful?',
+      'Try [sending Command-Tab](/remote-desktop-keyboard/) to the remote Mac or putting [two remote desktops](/multi-monitor-remote-desktop/) on separate monitors. If you only need occasional access from a borrowed computer, the [TailRemote browser viewer](https://tailremote.com/) avoids a viewer installation.',
+      'Earlier versions used the name TailRemote Client. If you still have 1.7.2 or earlier, follow the [manual upgrade instructions](/#migration).',
+    ],
+  ],
+  [
+    'remote-desktop-for-mac',
+    'Remote desktop for Mac',
+    'To control one Mac from another, run TailRemote Server on the Mac you leave behind. Install the free TailRove viewer on the Apple silicon Mac you take with you.',
+    [
+      'choose',
+      'Choose the right setup',
+      'For occasional access on the same network, first check whether [Apple Screen Sharing](/compare/#apple) covers your needs. If you already use TailRemote, start with its browser viewer or connect with [TailRove](/tailremote-client/). TailRove requires TailRemote Server, even if macOS Screen Sharing is enabled. [Watch the Mac tour](/watch/product-tour/).',
+      'At an office desk with two monitors, try [one remote desktop per monitor](/multi-monitor-remote-desktop/). From a smaller laptop, use Single and switch screens by number.',
+    ],
+    [
+      'prepare',
+      'Before you leave home',
+      'Follow the [three setup steps](/setup/). On the host, approve screen access and input. Check that you can open a window and move it from the viewer. Then test again over a different allowed network using [Tailscale](/tailscale-remote-desktop/).',
+      'A successful local connection only tests that route. Check power and sleep settings and arrange a recovery method before relying on unattended access. For a Mac mini without a monitor, [test the headless setup](/blog/headless-mac-mini/).',
+    ],
+    [
+      'boundaries',
+      'What do I need to pay for?',
+      'The Mac viewer is free and open source under [AGPLv3](/terms/). You supply the remote Mac and network. Check the separate services’ terms for your use. For work, check the [office connection checklist](/blog/office-mac-from-home/). See [available platforms](/platforms/) before choosing a viewing device.',
+    ],
+  ],
+  [
+    'tailscale-remote-desktop',
+    'Mac remote desktop over Tailscale',
+    'Connect both Macs to the same Tailscale network. Start TailRemote Server on the remote Mac, then enter its Tailscale HTTPS address in TailRove’s Quick Connect.',
+    [
+      'route',
+      'Connect from home or work',
+      'Use a Mac you have permission to control. Confirm that the network policy permits access to the host. Copy the HTTPS address shown by the server, including the port. The default HTTPS port is 7443.',
+      'Open [Quick Connect](/watch/quick-connect/) on the viewing Mac. Save the computer after confirming its identity. The Use Tailscale Only option keeps setup and media on Tailscale. Choose it on shared Wi-Fi.',
+    ],
+    [
+      'verify',
+      'Did the connection use Tailscale?',
+      'Look for Tail in the viewer toolbar. The address used for setup and the path used for video can differ. Open Connection details to check for a direct or relayed path when available. [Compare the indicators](/watch/lan-or-tailscale/).',
+      'On your own trusted LAN, [optional pairing](/watch/lan-pairing/) can provide a local route. Direct Network uses HTTP for setup and passcodes. Clipboard and file transfers also use HTTP by default. Requiring HTTPS for transfers does not protect HTTP setup.',
+    ],
+    [
+      'diagnose',
+      'If the host is missing',
+      'Confirm that the host is awake and TailRemote Server is listening. A Tailscale peer alone will not appear in Discover. Check the server address, certificate and network permissions before retrying. Keep certificate verification enabled.',
+      'If video starts and stops, [inspect the session](/watch/connection-details/) before changing quality. A low frame count on an idle desktop is normal.',
+    ],
+  ],
+  [
+    'multi-monitor-remote-desktop',
+    'Use two remote Mac displays',
+    'Choose Combined to see two remote displays in one TailRove window. Choose Separate Windows to put each desktop on its own monitor. Single streams only the selected screen.',
+    [
+      'layout',
+      'One laptop or two monitors?',
+      'On a laptop, open Displays and select Combined to watch both screens. Click a preview to choose which screen to adjust. For small text, switch to Single and use the numbered buttons.',
+      'At a two-monitor desk, choose Separate Windows. Move one viewer to each screen and use full screen in each. The numbered buttons bring the matching window forward. [Build a two-monitor MacBook desk](/blog/macbook-two-monitors/). [Watch both layouts](/watch/multiple-monitors/).',
+    ],
+    [
+      'second',
+      'If the host has only one screen',
+      'Add [one virtual display](/virtual-display/) to keep the physical desktop available. An iPad already connected to the host through [Sidecar](/watch/ipad-sidecar/) can also serve as an extended display. Sidecar is different from running a viewer on the iPad.',
+    ],
+    [
+      'move',
+      'When a window stops at the edge',
+      'Viewing both screens and moving windows across them have different requirements. Run TailRove alongside the server on the remote Mac. Approve the viewer in Settings → Access and enable Window Management, Accessibility and cross-display dragging. Keep both Macs on Tailscale.',
+      'Test with a regular window. Full-screen apps and Spaces can limit movement. If fine text looks soft across two displays, [compare motion and detail](/watch/motion-and-detail/).',
+    ],
+  ],
+  [
+    'virtual-display',
+    'Add a virtual display to a remote Mac',
+    'TailRove can ask TailRemote Server for one virtual display. Keep the built-in screen as your first desktop and use the virtual one for a second workspace.',
+    [
+      'create',
+      'Choose a size for the second screen',
+      'In Single, open Displays → Add virtual display. Select Match local monitor or choose a preset. Select Separate Windows if each desktop has its own physical monitor. [Watch the setup](/watch/virtual-display/).',
+      'Select the new preview and open Display settings → Apply Resolution to adjust it later. Retina doubles each pixel dimension. If motion suffers, try a smaller size before raising the streaming target.',
+    ],
+    [
+      'lifetime',
+      'Will windows stay there?',
+      'With Keep virtual display until disconnect enabled, return to Single on the main screen. The second stream stops and the desktop stays available. A normal disconnect removes this temporary display and returns windows to the main screen.',
+      'Remembering the layout and [restoring individual windows](/watch/restore-workspace/) are separate options. Window restoration needs the approved TailRove companion on the host. Some apps restrict repositioning.',
+    ],
+    [
+      'remove',
+      'Remove an extra desktop',
+      'Check for other users, then choose Remove Virtual Display in Workspace settings. For a [host with no physical display](/blog/headless-mac-mini/), the initial virtual desktop has a different lifetime. Keep a working way back in.',
+    ],
+  ],
+  [
+    'remote-desktop-audio',
+    'Hear audio from a remote Mac',
+    'For normal playback, click the speaker in TailRove. To listen privately and silence the remote output, enable Grab Audio on the remote Mac first.',
+    [
+      'standard',
+      'Play on both Macs',
+      'With only TailRemote Server on the host, new computers start muted in the viewer. Start playback with the speaker button. The remote speakers keep playing. Your volume keys change local playback. The Mac viewer does not send microphone audio.',
+      'Test with spoken audio. If you hear an echo in the same room, both sets of speakers may be playing. [See standard playback](/watch/remote-audio/).',
+    ],
+    [
+      'grab',
+      'Play only here',
+      'Run TailRove alongside the server on the host. Keep both Macs on Tailscale. In Settings → Access, approve the viewer and enable Allow Grab Audio. The output device must support mute.',
+      'Click the headphones to listen here. This silences the remote output for everyone. The speaker now mutes only local playback. Release the headphones to stop the stream and restore the remote output at its previous volume. [Watch Grab Audio](/watch/grab-audio/).',
+    ],
+    [
+      'trouble',
+      'Troubleshoot a missing control',
+      'For Combined or Separate Windows, also allow Grab Audio across multiple displays. Both Macs need a local TailRemote address. Test Single first. If video trails audio on an older server, try [Interactive playback](/watch/playback-modes/).',
+    ],
+  ],
+  [
+    'remote-desktop-keyboard',
+    'Send Mac shortcuts to a remote desktop',
+    'Press Control-Option-Shift-G or click the keyboard in TailRove to send system shortcuts to the remote Mac. Capture works in a window and in full screen.',
+    [
+      'enable',
+      'Test with Command-Tab',
+      'On the viewing Mac, grant TailRove the requested input permission in Privacy & Security. Look for Device Control and Data Access or Accessibility, depending on macOS. The server’s permission on the remote Mac is separate.',
+      'Enable capture and hold Command while tapping Tab. The app switcher should appear on the remote desktop. Release Command to choose the app. [See the shortcut demonstration](/watch/keyboard-shortcuts/).',
+    ],
+    [
+      'pause',
+      'Switch back to local apps',
+      'Moving out of the viewer or switching apps pauses capture. Returning can resume it. To require a click, open Settings → Input. To turn capture off completely, press Control-Option-Shift-G again.',
+      'Changing full-screen mode turns capture off. Re-enable it after the transition. If a local shortcut manager uses the same keys, try the keyboard button first. [Review capture behavior](/watch/pause-keyboard-capture/).',
+    ],
+    [
+      'privacy',
+      'Keep clipboard sharing separate',
+      'Capturing keys decides where shortcuts go. [Clipboard settings](/watch/shared-clipboard/) decide which text crosses the connection. Review both settings before copying sensitive information.',
+    ],
+  ],
+];
+
+export const compare = [
+  'compare',
+  'Which remote desktop fits your Mac?',
+  'Already running TailRemote Server? Use a browser for occasional access. Choose TailRove for Mac keyboard shortcuts and a desktop across two displays. You can keep the same server.',
+  [
+    'browser',
+    'TailRove or the TailRemote browser viewer?',
+    'The [TailRemote project](https://tailremote.com/apps) offers its browser viewer free of charge. For a quick connection from a computer where you cannot install software, use the [TailRemote browser viewer](https://tailremote.com/). TailRove is an independent, free Mac download. Both approaches can reach the same TailRemote host.',
+    'Choose [TailRove](/tailremote-client/) for a saved Mac sidebar, system shortcut capture and separate full-screen windows. Start with [the browser migration checklist](/blog/from-browser-to-tailrove/) to keep your existing host.',
+  ],
+  [
+    'apple',
+    'Apple Screen Sharing',
+    'If both Macs already use Apple’s built-in Screen Sharing, try that first. [Apple’s High Performance mode](https://support.apple.com/guide/mac-help/mchl1883115d/mac) supports stereo audio and high frame rates on compatible hardware. Check Apple’s virtual display limits if you need a second screen. For an existing TailRemote host, TailRove avoids changing sharing systems.',
+  ],
+  [
+    'screens',
+    'Screens 5',
+    '[Screens display selection](https://help.edovia.com/en/screens-5/features/display-selection) lets you switch Mac displays from several Apple devices. Check support on the VNC server if connecting to a PC. Edovia offers [subscriptions and a one-time purchase](https://help.edovia.com/en/screens-5/faq/s5-pricing). Its [VNC connection does not carry sound](https://help.edovia.com/en-GB/screens-5/faq/audio-video). TailRove cannot open a VNC address. It can show [two TailRemote screens together](/multi-monitor-remote-desktop/).',
+  ],
+  [
+    'jump',
+    'Jump Desktop',
+    '[Jump Desktop’s Fluid workflow](https://changelog.jumpdesktop.com/new-multi-monitor-experience-for-fluid-4aUVfq) lets you dedicate selected local monitors to remote screens. Jump documents [system shortcuts](https://docs.jumpdesktop.com/viewer/session/system-shortcuts/) and [remote audio](https://docs.jumpdesktop.com/viewer/session/audio/). Check [which plan covers your devices](https://jumpdesktop.com/pricing-plans.html). If your host already runs Fluid, use a compatible client. With TailRemote, choose Separate Windows in TailRove.',
+  ],
+  [
+    'anydesk',
+    'AnyDesk',
+    'For an existing AnyDesk connection, [session controls](https://support.anydesk.com/docs/session-settings) include numbered displays and an option to follow remote window focus. Session permissions govern keyboard control and audio. AnyDesk offers [limited free personal use and professional licenses](https://anydesk.com/en/pricing). TailRove uses its own saved Macs and display previews. An AnyDesk address cannot pair with TailRove.',
+  ],
+  [
+    'teamviewer',
+    'TeamViewer',
+    '[TeamViewer documents unattended support](https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/remote-control/provide-unattended-remote-support/) with its Host or full client. The [session toolbar](https://www.teamviewer.com/en/global/support/knowledge-base/teamviewer-remote/remote-control/remote-session-toolbar/) supports forwarding key combinations. The [free version](https://www.teamviewer.com/en-us/download/macos/) covers personal use only. Keep that workflow for computers already configured for TeamViewer support. For your own Mac running TailRemote Server, check [network access](/tailscale-remote-desktop/) before leaving it unattended.',
+  ],
+  [
+    'rustdesk',
+    'RustDesk',
+    '[RustDesk](https://rustdesk.com/docs/en/) offers a free open-source server and a paid professional server for people managing their own infrastructure. On Macs, review [RustDesk’s control and input permissions](https://rustdesk.com/docs/en/client/mac/). TailRove uses a separate TailRemote host on the Mac you control. It does not connect to RustDesk servers.',
+  ],
+  [
+    'test',
+    'Compare on the same task',
+    'The [TailRove tour](/watch/product-tour/) shows the Mac workflow. Support for sound and special keys can vary with the host operating system, permissions and plan. Omitted features are unverified. Use the same pair of computers and network. Try switching apps, reading small text, playing speech and recovering after disconnecting. Check licensing for your use directly with each provider. See [what our playback test measures](/blog/playback-buffer/) before comparing numbers.',
+  ],
+];
+
+export const platforms = [
+  'platforms',
+  'Where can I use TailRove?',
+  'The Mac viewer is available today. The iPhone and iPad app awaits App Store approval. Windows is in development. Linux is planned after Windows.',
+  [
+    'mac',
+    'Mac · available',
+    'Download [TailRove for Mac](/#install) on an Apple silicon Mac running macOS 14 or later. The Mac viewer is free. Run [TailRemote Server](https://tailremote.com/) on the computer you want to control. [Check your first connection](/setup/).',
+  ],
+  [
+    'mobile',
+    'iPhone and iPad · in review',
+    'The app is awaiting App Store approval. There is no public App Store download yet. Testers can read the [touch, keyboard and pointer instructions](/support/#mobile). The Mac installer will not run on iPhone or iPad.',
+    'Extending a Mac display with [Sidecar](/watch/ipad-sidecar/) uses an iPad as a monitor. That works independently of the TailRove mobile app.',
+  ],
+  [
+    'windows',
+    'Windows · in development',
+    'There is no public TailRove installer for Windows yet. If your remote computer already runs TailRemote Server, check its [browser viewer](https://tailremote.com/) for access from a Windows computer.',
+  ],
+  [
+    'linux',
+    'Linux · planned',
+    'Work on the Linux viewer is planned after Windows. No Linux package or release date is available. Follow the [TailRove blog](/blog/) for project news.',
+  ],
+];

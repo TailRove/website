@@ -17,6 +17,7 @@ nav a[aria-current] { color:var(--accent); font-weight:700 }
   gap:clamp(40px,7vw,100px); padding-block:clamp(36px,5vw,72px);
 }
 aside { align-self:start; font-size:.94rem }
+.long-contents > details { display:none }
 aside strong { font:750 1rem var(--face) }
 aside ul { padding:0; margin:14px 0 0; list-style:none }
 aside li { padding:0; margin:0 }
@@ -26,8 +27,9 @@ aside a:hover,.guide-text a:hover { color:var(--accent); text-decoration:underli
 .guide-text { min-width:0; overflow-wrap:anywhere; line-height:1.68 }
 .guide-text h2 { font-size:clamp(1.65rem,3vw,2.2rem); line-height:1.2 }
 .guide-text h3 { margin-top:1.65em; font-size:1.19rem }
-.guide-text :is(p,ol) { color:var(--text); margin-top:1em; max-width:68ch }
+.guide-text :is(p,ol) { color:var(--text); margin-top:1em; max-width:var(--measure) }
 .guide-text h3 + p { margin-top:.5em }
+.guide-text li { text-wrap:pretty }
 .guide-text li + li { margin-top:.6em }
 .guide-text li::marker { font-weight:700; color:var(--accent) }
 .guide-text strong { color:var(--ink); font-weight:650 }
@@ -39,6 +41,11 @@ footer { border-top:1px solid var(--rule) }
 }
 @media (max-width:860px) {
   .guide { display:block }
+  .long-contents > :is(strong,ul) { display:none }
+  .long-contents > details { display:block; border:none }
+  .long-contents summary { min-height:44px; padding:8px 0; font-size:1rem }
+  .guide .long-contents { margin-bottom:24px; padding-bottom:10px }
+  .guide:has(.long-contents) { padding-top:16px }
   aside { margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid var(--rule) }
   aside ul { display:flex; flex-wrap:wrap; gap:0 20px; margin-top:6px }
   aside a { color:var(--accent); text-decoration:underline }
@@ -65,3 +72,33 @@ footer { border-top:1px solid var(--rule) }
   color:var(--paper); background:var(--accent); font-weight:650;
 }
 .count-preference button:hover { background:var(--ink) }
+
+.guide-intro .byline,.story time { font-size:.92rem; color:var(--text) }
+aside a[aria-current] { font-weight:750; color:var(--accent); text-decoration:underline }
+.guide-text .story { display:flow-root }
+.story a { text-decoration:none; color:var(--ink) }
+.story img { float:right; width:32%; height:auto; margin:0 0 12px 24px; border-radius:14px }
+.story h2 { font-size:clamp(1.45rem,2.7vw,1.9rem) }
+.story time { display:block; margin-top:12px }
+.story p { margin-top:10px }
+.story a:focus-visible h2 { outline:3px solid var(--accent); outline-offset:4px }
+.guide-intro h1,.guide-text h2 { overflow-wrap:anywhere; hyphens:manual }
+:lang(ko) :is(h1,h2,p) { word-break:keep-all; overflow-wrap:anywhere }
+@media (max-width:540px) {
+  .story img { width:100%; float:none; margin:0 0 16px }
+}
+@media (max-height:640px) {
+  .guide aside { position:static }
+}
+
+@media (max-width:860px) {
+  .directory aside { margin-bottom:24px; padding-bottom:14px }
+  .directory aside strong { display:none }
+  .directory aside ul { margin:0 }
+}
+
+.guide-text table { margin-top:1.6em; width:100%; border-collapse:collapse; font-size:clamp(.85rem,2vw,1rem) }
+.guide-text caption { text-align:left; font-weight:700; padding-bottom:.5em }
+.guide-text :is(th,td) { text-align:right; padding:.6em 0; border-bottom:1px solid var(--rule) }
+.guide-text th:first-child { text-align:left }
+.guide-text td { white-space:nowrap }

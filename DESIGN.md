@@ -61,6 +61,10 @@ typography:
     fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
     fontSize: "17px"
     lineHeight: 1.55
+  metadata:
+    fontFamily: "-apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "13px"
+    lineHeight: 1.55
   summary:
     fontFamily: "Manrope, -apple-system, system-ui, sans-serif"
     fontSize: "1.15rem"
@@ -68,6 +72,8 @@ typography:
     lineHeight: 1.32
     letterSpacing: "-.02em"
 rounded:
+  lesson: "11px"
+  navigation-action: "24px"
   row: "12px"
   keycap: ".56em"
   poster: "14px"
@@ -115,9 +121,9 @@ components:
 Name: TailRove
 Colors: primary: rose #a21e50; secondary: reachable #31dd85; neutral: ink #24152e; primary: rose-hover #872046; neutral: text #544456; neutral: paper #fffdf9; neutral: rule #e9d5d7 (+6 more in the sidecar)
 Fonts: Manrope (display, headline, title, summary); -apple-system (body)
-Type sizes: display clamp(3.2rem,5.25vw,4.6rem), headline clamp(36px,3.5vw,52px), title 1.32rem, body 17px, summary 1.15rem
+Type sizes: display clamp(3.2rem,5.25vw,4.6rem), headline clamp(36px,3.5vw,52px), title 1.32rem, body 17px, metadata 13px, summary 1.15rem
 Spacing: icon-gap 10px, row-gap 14px, column-gap 7%, section clamp(64px,7vw,104px)
-Radius: row 12px, keycap .56em, poster 14px, navigation 28px, window 22px, toolbar 40px, download 50px
+Radius: lesson 11px, navigation-action 24px, row 12px, keycap .56em, poster 14px, navigation 28px, window 22px, toolbar 40px, download 50px
 North Star: "One Mac desktop"
 Don't:
 - Don't present example computers or readings as live data.
@@ -134,7 +140,9 @@ Use the two transparent display renders from the TailRove studio. Place Alpine o
 
 Place the primary download and a single outlined tour action side by side. Keep requirements and verification together below them. Expand the film in place of the illustration and preserve its position when visitors open a guide. Show the download in the floating navigation after the primary action scrolls out of sight. Leave clearance for the navigation above sticky headings and linked content.
 
-Lead the release section with the name change. Show upgrade instructions for both old and new versions. Reserve disclosure controls for common questions.
+Lead with the first connection. Follow setup with platform availability and release notes. Link directly to current update controls and preserve the older migration instructions. Keep the blog in compact navigation.
+
+Use muted text (#6b5464 on light paper, #d7b9c6 on dark paper) for tutorial group labels, durations and secondary context. Use a 24px radius for the 44px navigation download button. The floating navigation surface uses a 28px radius. Keep long instructions around 58ch wide. Let media and comparison tables use the full column.
 
 Introduce the displays 120 ms apart. Reveal the app mark and name once as they enter view. Keep motion optional, including the tour transition and FAQ expansion. Use an opaque navigation surface when reduced transparency is requested.
 

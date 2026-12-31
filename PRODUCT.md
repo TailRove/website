@@ -24,7 +24,7 @@ TailRove is an independent SwiftUI viewer for the separate TailRemote host. Nati
 
 ## Capabilities and Constraints
 
-The viewer requires Apple silicon and macOS 14 or later. It uses Tailscale or a trusted LAN. Direct Network uses HTTP for setup and passcodes. It can require verified HTTPS for clipboard and file transfers. Optional remote client features supplement the host. Releases are self-signed. New users need clear verification instructions.
+The viewer requires Apple silicon and macOS 14 or later. It uses Tailscale or a trusted LAN. Direct Network uses HTTP for setup and passcodes. It can require verified HTTPS for clipboard and file transfers. Optional remote client features supplement the host. Apple has notarized the current Mac app and disk image. Older self-signed releases have separate migration instructions. New users need clear verification instructions.
 
 ## Evidence on Hand
 

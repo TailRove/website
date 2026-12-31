@@ -384,6 +384,7 @@ function showRetry(kind, message) {
   select('#' + kind + '-error').textContent = message;
   const retry = select('#' + kind + '-retry');
   retry.hidden = false;
+  if (kind === 'film') select('#film-transcript').hidden = false;
   retry.focus({preventScroll:true});
   retry.scrollIntoView({block:'center'});
 }
@@ -463,6 +464,7 @@ function fitTour() {
 }
 function startPitch() {
   select('#film-retry').hidden = true;
+  select('#film-transcript').hidden = true;
   resume.remove();
   select('#film-error').textContent = '';
   setTourOpen(true);
@@ -544,6 +546,16 @@ window.addEventListener('storage', event => {
 
 // Load the selected lesson's large poster only as the viewer approaches it.
 // Until then, the cover reuses the first list thumbnail.
+// A missing thumbnail should never replace the lesson label with a broken image.
+const still = cover.querySelector('img');
+function fallbackPoster(image) {
+  const fallback = new URL('assets/share.png', document.baseURI).href;
+  if (image.src !== fallback) image.src = fallback;
+}
+cover.addEventListener('error', event => {
+  if (event.target instanceof HTMLImageElement) fallbackPoster(event.target);
+}, true);
+if (still.complete && !still.naturalWidth) fallbackPoster(still);
 let postersReady = false;
 const posterObserver = new IntersectionObserver(([entry], observer) => {
   if (!entry.isIntersecting) return;
@@ -593,16 +605,36 @@ function selectLesson(name) {
   for (const [slug, row] of rows) row.setAttribute('aria-current', String(name === slug));
   const row = rows.get(name);
   const offset = row.getBoundingClientRect().top - list.getBoundingClientRect().top;
-  if (offset < 0 || offset + row.offsetHeight > list.clientHeight) {
+  if (row.isConnected && (offset < 0 || offset + row.offsetHeight > list.clientHeight)) {
     list.scrollTop += offset - list.clientHeight / 2 + row.offsetHeight / 2;
   }
   updateSteps();
 }
 
-function choose(name) {
+function focusTopic(topic) {
+  topic.tabIndex = -1;
+  topic.focus({preventScroll:true});
+  topic.scrollIntoView({block:'start'});
+}
+
+// Keep search terms in this document only, never in URLs or persistent storage.
+const searches = new Map();
+let searchSerial = 0;
+function rememberLesson() {
+  const key = ++searchSerial;
+  searches.set(key, {query:filter.value, top:list.scrollTop});
+  if (searches.size > 50) searches.delete(searches.keys().next().value);
+  return {lesson:currentLesson, searchKey:key};
+}
+function choose(name, focus = false) {
   if (!name) return;
+  const topic = matches.get(name);
+  const hash = '#' + (topic || guides.get(name)).id;
+  if (location.hash !== hash) history.replaceState({...history.state, ...rememberLesson()}, '');
   selectLesson(name);
-  history.replaceState(null, '', '#' + guides.get(name).id);
+  if (location.hash !== hash) history.pushState(rememberLesson(), '', hash);
+  if (topic) return focusTopic(topic);
+  if (focus) cover.focus({preventScroll:true});
   const bounds = stage.getBoundingClientRect();
   if (bounds.top < header.getBoundingClientRect().bottom || bounds.bottom > innerHeight) stage.scrollIntoView({block:'start'});
 }
@@ -630,20 +662,73 @@ function updateSteps() {
   if (!note.hidden) note.textContent = 'Current tutorial · ' + guides.get(currentLesson).querySelector('h3').textContent;
 }
 const aliases = {
+  quick:'Browser · Bookmark · Switch from browser',
   keyboard:'Windowed capture · Command Tab · Hyper Key · Remote Spaces · Numbered desktops · Inactive desktop thumbnails · Accessibility · Drawing tablet · Stylus pressure · Korean input · Hangul 한/영',
   release:'Release keyboard · Return to local Mac', clipboard:'Clipboard · Copy paste · Command C · Command V',
-  diagnostics:'Latency · Ping · Speed · Frame rate · Bandwidth', motion:'Stuttering · Buffering · Smooth video',
+  diagnostics:'Latency · Ping · Speed · Frame rate · Bandwidth', motion:'Lag · Stuttering · Buffering · Smooth video',
   virtual:'Add virtual display · Remove virtual display · Change resolution · Second monitor',
-  layouts:'Dual monitors · Multiple screens · Side by side', screens:'Reorder monitors · Switch monitor · Live display thumbnails',
+  layouts:'2 monitors · Second screen · Two screens · Two monitors · Dual monitors · Multiple screens · Side by side', screens:'Reorder monitors · Switch monitor · Live display thumbnails',
   fit:'Pin toolbar · Unpin toolbar · Viewing options', playback:'Per-display playback · This stream · Display preferences',
   windows:'Window management · Move across screens', audio:'Sound · Volume', grab:'Mute remote speakers',
-  pair:'LAN password · Local connection', discover:'Find a Mac · Sidebar status · Online indicator · Local network permission · Device ID · Bonjour',
+  pair:'LAN passcode · LAN password · Local connection', discover:'Find a Mac · Sidebar status · Online indicator · Local network permission · Device ID · Bonjour',
   routes:'Wi-Fi · Tailscale connection', recovery:'Offline · Reconnect', updates:'Upgrade · Install update'
 };
 const searchIndex = new Map();
+const matches = new Map();
+const reading = [
+  ...JSON.parse(select('#reading-index')?.textContent || '[]'),
+  ['#verify-download','Verify the download'],
+  ['#homebrew','Install with Homebrew'],
+  ['/support/','TailRove support'],
+  ['/support/#troubleshooting','Black screen or frozen picture? Check permissions and reconnect'],
+  ['/setup/#host','Screen Recording and Accessibility on the remote Mac'],
+];
+const related = {
+  '/blog/from-browser-to-tailrove/':'bookmark switch from browser browser viewer web client',
+  '/platforms/':'iphone ipad ios ipados windows linux macos app client version availability',
+  '/multi-monitor-remote-desktop/':'second screen dual displays 2 monitors',
+  '/blog/headless-mac-mini/':'headless',
+  '/blog/playback-buffer/':'lag jitter stuttering latency',
+  '/setup/':'install installation setup download connect pair mac',
+  '/support/':'help contact troubleshoot',
+  '#verify-download':'verify download verification checksum sha256 sha 256 notarized dmg',
+  '#homebrew':'brew cask',
+  '/setup/#host':'permissions screen recording black screen blank screen',
+  '/es/setup/':'spanish español',
+  '/de/setup/':'german deutsch',
+  '/fr/setup/':'french français',
+  '/pt-br/setup/':'portuguese português brazilian',
+  '/ja/setup/':'japanese 日本語',
+  '/ko/setup/':'korean 한국어',
+  '/zh-hans/setup/':'chinese 中文 简体中文',
+};
+function readingResults(query, terms) {
+  if (!query) return [];
+  // Promote direct tasks above incidental mentions in long transcripts.
+  const intent = [
+    ['#verify-download', /\b(verif\w*|checksum|sha ?256|notarized)\b/],
+    ['#homebrew', /\b(brew|homebrew|cask)\b/],
+    ['/support/#troubleshooting', /^(black screen|blank screen|frozen screen|no video|no picture)$/],
+    ['/support/', /^(help|support|contact|troubleshoot\w*)$/],
+    ['/setup/#host', /^(permissions|screen recording|accessibility)$/],
+    ['/platforms/', /^(iphone|ipad|ios|ipados|linux|windows)( app| client| version)?$/],
+    ['/blog/from-browser-to-tailrove/', /browser|bookmark/],
+    ['/setup/', /^(install|installation|setup|set up|download)( tailrove| mac)?$/],
+  ].find(([, pattern]) => pattern.test(query))?.[0];
+  return reading.flatMap(([path, title]) => {
+    const keywords = normalize(title + ' ' + (related[path] || ''));
+    const primary = path === intent ||
+      (path.endsWith('/setup/') && path !== '/setup/' && related[path]?.split(' ').includes(query));
+    if (!primary && !terms.every(term => keywords.includes(term))) return [];
+    const link = document.createElement('a');
+    link.href = path;
+    link.textContent = path === '/platforms/' ? 'Check platform availability' : title;
+    return [{link, primary}];
+  }).sort((a,b) => Number(b.primary) - Number(a.primary));
+}
 function normalize(text) {
-  return text.normalize('NFC').toLowerCase().replaceAll('⌘',' command ').replace(/\bcmd\b/g,'command')
-    .replace(/\bctrl\b/g,'control').replace(/\bopt\b/g,'option').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  return text.normalize('NFC').toLowerCase().replaceAll('⌘',' command ').replace(/\bcmdtab\b/g,'command tab').replace(/\bcmd\b/g,'command')
+    .replace(/\bwi[\s-]?fi\b/g,'wifi').replace(/\bctrl\b/g,'control').replace(/\bopt\b/g,'option').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 }
 function highlight(label, text, terms) {
   label.replaceChildren();
@@ -660,18 +745,25 @@ function searchLessons() {
   const query = normalize(filter.value);
   const terms = query ? query.split(' ') : [];
   const ranked = [];
+  matches.clear();
   for (const [name, row] of rows) {
-    const {title, keywords, guide, narration} = searchIndex.get(name);
+    const {title, keywords, guide, narration, topics} = searchIndex.get(name);
     const fields = [normalize(title), normalize(keywords), guide, narration];
     row.hidden = !terms.every(term => fields.some(field => field.includes(term)));
     if (row.hidden) continue;
     const match = fields.findIndex(field => field.includes(query));
-    const score = fields[0] === query ? 0 : match < 0 ? 5 : match + 1;
+    const topic = query.length >= 3 && topics.find(h => {
+      const heading = normalize(h.textContent);
+      return heading === query || (terms.length > 1 && terms.every(term => heading.includes(term))) ||
+        (!fields[0].includes(query) && heading.includes(query));
+    });
+    if (topic) matches.set(name, topic);
+    const score = fields[0] === query ? 0 : topic ? 1 : match < 0 ? 6 : match + 2;
     ranked.push({name,score});
     const label = row.querySelector('.lesson-name');
     highlight(label, title, terms);
-    if (query && match === 1) {
-      const hint = keywords.split(' · ').find(term => normalize(term).includes(query));
+    if (topic || (query && match === 1)) {
+      const hint = topic ? topic.textContent : keywords.split(' · ').find(term => normalize(term).includes(query));
       if (hint) {
         const detail = document.createElement('small');
         highlight(detail, hint, terms);
@@ -680,8 +772,22 @@ function searchLessons() {
     }
   }
   results = ranked.sort((a,b) => a.score - b.score).map(result => result.name);
+  const links = readingResults(query, terms);
   if (query) {
-    list.replaceChildren(...results.map(name => rows.get(name)));
+    const lessons = results.map(name => rows.get(name));
+    const articles = document.createElement('div');
+    if (links.length) {
+      const heading = document.createElement('h3');
+      heading.textContent = 'Guides and articles';
+      articles.append(heading, ...links.map(item => item.link));
+      if (lessons.length) {
+        const title = document.createElement('h3');
+        title.textContent = 'Tutorials';
+        lessons.unshift(title);
+      }
+    }
+    if (links[0]?.primary) list.replaceChildren(articles, ...lessons);
+    else list.replaceChildren(...lessons, articles);
   } else {
     list.replaceChildren();
     for (const [topic, names] of groups) {
@@ -693,8 +799,11 @@ function searchLessons() {
     }
   }
   list.scrollTop = 0;
-  clear.hidden = select('#no-results').hidden = results.length !== 0;
-  select('#lesson-count').textContent = results.length ? results.length + (results.length === 1 ? ' lesson' : ' lessons') : 'No matches';
+  const count = results.length + links.length;
+  clear.hidden = !query;
+  select('#no-results').hidden = count !== 0;
+  select('#lesson-count').textContent = !query ? results.length + ' lessons' :
+    !count ? 'No matches' : count + (count === 1 ? ' result' : ' results');
   updateSteps();
 }
 for (const suggestion of document.querySelectorAll('#no-results button')) {
@@ -710,11 +819,16 @@ function clearSearch() {
 }
 clear.addEventListener('click', () => { clearSearch(); filter.focus(); });
 filter.addEventListener('input', searchLessons);
+// History traversal can restore an input value after the page scripts ran.
+window.addEventListener('pageshow', () => {
+  requestAnimationFrame(() => {
+    if (rows.size && filter.value) searchLessons();
+  });
+});
 filter.addEventListener('keydown', event => {
-  if (event.key === 'Enter' && results.length && !event.isComposing) {
+  if (event.key === 'Enter' && !event.isComposing) {
     event.preventDefault();
-    choose(results[0]);
-    cover.focus({preventScroll:true});
+    list.querySelector('a,button:not([hidden])')?.click();
   }
 });
 function buildIndex() {
@@ -733,23 +847,25 @@ function buildIndex() {
       row.innerHTML = '<img width="64" height="36" loading="lazy" alt=""><span class="lesson-name"></span>' +
         '<svg class="completed" role="img" aria-label="Watched" viewBox="0 0 24 24" hidden><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><time></time>';
       const thumbnail = row.querySelector('img');
+      thumbnail.addEventListener('error', () => { thumbnail.hidden = true; });
       thumbnail.dataset.src = imageURL(name, 128);
       thumbnails.observe(thumbnail);
       row.querySelector('time').textContent = clock(tutorials[name].duration);
       searchIndex.set(name, {
+        topics:[...article.querySelectorAll('h4[id]')],
         title:article.querySelector('h3').textContent, keywords:aliases[name] || '',
         guide:normalize(article.textContent), narration:normalize(tutorials[name].cues.map(cue => cue[2]).join(' '))
       });
       row.setAttribute('aria-controls', article.id);
       row.addEventListener('click', event => {
-        choose(name);
-        if (event.detail === 0 || matchMedia('(max-width:760px)').matches) cover.focus({preventScroll:true});
+        const focus = event.detail === 0 || matchMedia('(max-width:760px)').matches;
+        choose(name, focus);
       });
       rows.set(name, row);
     }
   }
   showProgress();
-  for (const node of [stage, select('.lesson-index'), select('.lesson-steps'), select('.lesson-jump')]) node.hidden = false;
+  for (const node of [stage, select('.lesson-index'), select('.lesson-steps'), ...document.querySelectorAll('.lesson-jump')]) node.hidden = false;
   searchLessons();
   selectLesson(rows.keys().next().value);
   posterObserver.observe(stage);
@@ -829,9 +945,14 @@ function followLink() {
   if (target?.matches('#faq details, .setup details')) setAnswer(target, true);
   const article = target?.closest('[data-films]');
   if (!article || !rows.size) return;
-  clearSearch();
-  selectLesson(article.dataset.films);
-  const anchor = target === article ? (resume.parentElement === stage.parentElement ? resume : stage) : target;
+  if (history.state?.lesson !== article.dataset.films) {
+    clearSearch();
+    selectLesson(article.dataset.films);
+  } else if (currentLesson !== article.dataset.films) {
+    selectLesson(article.dataset.films);
+  }
+  if (target !== article) return focusTopic(target);
+  const anchor = resume.parentElement === stage.parentElement ? resume : stage;
   anchor.scrollIntoView({block:'start'});
   if (anchor === stage) cover.focus({preventScroll:true});
   else if (anchor === resume) resume.focus({preventScroll:true});
@@ -842,6 +963,19 @@ document.addEventListener('click', event => {
     // Repeated links don't fire hashchange. Only lessons need a custom scroll target.
     if (rows.size && document.getElementById(link.hash.slice(1))?.closest('[data-films]')) event.preventDefault();
     followLink();
+  }
+});
+window.addEventListener('popstate', event => {
+  const lesson = event.state?.lesson;
+  if (!rows.has(lesson)) return;
+  const saved = searches.get(event.state.searchKey);
+  filter.value = saved?.query ?? '';
+  searchLessons();
+  selectLesson(lesson);
+  list.scrollTop = saved?.top ?? 0;
+  if (location.hash === '#lesson-filter') {
+    filter.focus({preventScroll:true});
+    filter.scrollIntoView({block:'start'});
   }
 });
 window.addEventListener('hashchange', followLink);
