@@ -75,7 +75,7 @@ test('platform notifications link to current availability and identify each rele
   const page = read('platforms/index.html');
   const ids = new Set([...feed.matchAll(/<guid isPermaLink="false">([^<]+)<\/guid>/g)].map(m=>m[1]));
   assert.equal(ids.size,4);
-  assert.ok(feed.includes(installer.match(/TailRove-([\d.]+)\.dmg/)[1]));
+  assert.ok(feed.includes(installer.match(/TailRove-([\d.]+)(?:-arm64-notarized)?\.dmg/)[1]));
   for (const target of ['mac','mobile','windows','linux']) {
     assert.ok(page.includes('id="'+target+'"'));
     assert.ok(feed.includes('<link>https://tailrove.com/platforms/#'+target+'</link>'));

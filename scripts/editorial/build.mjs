@@ -8,7 +8,7 @@ import { locales, practice, pairing } from './setup.mjs';
 
 export function buildEditorial({ home, escape, output, version, catalog, read, mkdir }) {
   const records = [];
-  const dmg = read('index.html').match(/"downloadUrl":\s*"(https:\/\/downloads\.tailrove\.com\/TailRove-[\d.]+\.dmg)"/)[1];
+  const dmg = JSON.parse(read('index.html').match(/"downloadUrl":\s*("[^"]+")/)[1]);
   function action(path, id, setup, lang) {
     const placement = setup && id === 'viewer' ? 'guide' :
       path === '/tailremote-client/' && id === 'switch' ? 'switch' :
@@ -362,7 +362,7 @@ ${posts
 `
   );
   // One current item per platform. A status or Mac version change creates a new feed identity.
-  const macVersion = dmg.match(/TailRove-([\d.]+)\.dmg$/)[1];
+  const macVersion = dmg.match(/TailRove-([\d.]+)(?:-arm64-notarized)?\.dmg$/)[1];
   const updates = platforms.slice(3).filter(([id]) => id !== 'updates');
   output(platformFeed.slice(1), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>

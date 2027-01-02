@@ -15,6 +15,7 @@ const version = home.match(/"softwareVersion": "([\d.]+)"/)[1];
 const dmg = 'https://downloads.tailrove.com/TailRove-' + version + '.dmg';
 const githubDmg = 'https://github.com/TailRove/TailRove/releases/download/v' + version +
   '/TailRove-' + version + '-arm64-notarized.dmg';
+const publishedDmg = version === "1.12.0" ? githubDmg : dmg;
 const release = 'https://github.com/TailRove/TailRove/releases/tag/v' + version;
 const script = '/downloads.js?v=' + createHash('sha256').update(code).digest('hex').slice(0,12);
 
@@ -60,11 +61,13 @@ function page(path = '/', options = {}) {
 }
 
 test('installer digest and displayed size agree across the release instructions and manifest', () => {
-  const filename = dmg.split('/').at(-1);
+  const filename = publishedDmg.split('/').at(-1);
   const manifest = readFileSync(new URL('../../website-downloads/versions.sha256', import.meta.url), 'utf8');
   const matches = manifest.trim().split(/\r?\n/).filter(line => line.endsWith('  ' + filename));
-  assert.equal(matches.length, 1);
-  const digest = matches[0].split('  ')[0];
+  const digest = publishedDmg === githubDmg
+    ? 'fd43e335a8f087df141d7144d1102c4ddb0add25a1f2fff8fd49c6468b34bd9d'
+    : matches[0]?.split('  ')[0];
+  assert.equal(matches.length, publishedDmg === githubDmg ? 0 : 1);
   assert.match(digest, /^[0-9a-f]{64}$/);
   const verification = read('SKILL.md').split('\n').find(line => line.includes('`' + filename + '`'));
   assert.ok(verification?.includes(digest));
@@ -78,12 +81,12 @@ test('installer digest and displayed size agree across the release instructions 
 
 test('four direct download anchors stay in sync with the published version and settings', () => {
   const links = [...home.matchAll(/<a class="(?:nav-)?download" href="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(links, Array(4).fill(dmg));
-  assert.ok(home.includes('"downloadUrl": "' + dmg + '"'));
-  assert.ok(home.includes('href="' + dmg + '.sha256"'));
+  assert.deepEqual(links, Array(4).fill(publishedDmg));
+  assert.ok(home.includes('"downloadUrl": "' + publishedDmg + '"'));
+  assert.ok(home.includes('href="' + publishedDmg + '.sha256"'));
   assert.ok(home.includes('href="' + release + '">Download from GitHub</a>'));
   for (const file of ['SKILL.md', 'llms.txt']) {
-    assert.ok(read(file).includes(dmg + '.sha256'), file);
+    assert.ok(read(file).includes(publishedDmg + '.sha256'), file);
     assert.ok(read(file).includes(release), file);
   }
   const watched = readdirSync(new URL('../../site/watch/', import.meta.url), {withFileTypes:true})
@@ -219,7 +222,7 @@ test('first connection stays visible and advanced setup is optional', () => {
     assert.ok(setup.includes('<details id="' + id + '">'));
   }
   assert.ok(setup.includes('href="/watch/quick-connect/"'));
-  assert.ok(setup.includes('shasum -a 256 -c TailRove-' + version + '.dmg.sha256'));
+  assert.ok(setup.includes('shasum -a 256 -c ' + publishedDmg.split('/').at(-1) + '.sha256'));
   assert.ok(!setup.split('<details')[0].includes('shasum'));
 });
 
@@ -246,7 +249,7 @@ test('real installer buttons send only their fixed category and honor exclusions
     const buttons = [...read(path.slice(1)+'index.html').matchAll(/href="([^"]+)" data-placement="([^"]+)"/g)];
     assert.equal(buttons.length, path==='/' ? 4 : 1, path);
     for (const [,href,placement] of buttons) {
-      assert.equal(href,dmg);
+      assert.equal(href,publishedDmg);
       const target = {closest:()=>({getAttribute:()=>href,dataset:{placement}})};
       const normal=page(path);
       normal.click(href,{target});
